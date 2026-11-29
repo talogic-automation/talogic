@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Label } from '@talogic-automation/react'
-import { Checkbox } from '@talogic-automation/react'
-import { RadioGroup, RadioGroupItem } from '@talogic-automation/react'
-import { Slider } from '@talogic-automation/react'
-import { Switch } from '@talogic-automation/react'
-import { ToggleGroup, ToggleGroupItem } from '@talogic-automation/react'
+import { Label } from '@talogic/react'
+import { Checkbox } from '@talogic/react'
+import { RadioGroup, RadioGroupItem } from '@talogic/react'
+import { Slider } from '@talogic/react'
+import { Switch } from '@talogic/react'
+import { ToggleGroup, ToggleGroupItem } from '@talogic/react'
 
 const meta = {
   title: 'Primitives/Choice',

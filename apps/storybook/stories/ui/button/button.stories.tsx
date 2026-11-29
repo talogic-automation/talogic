@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Play, Plus } from 'lucide-react'
-import { Button } from '@talogic-automation/react'
+import { Button } from '@talogic/react'
 
 const meta = {
   title:     'Primitives/Button',

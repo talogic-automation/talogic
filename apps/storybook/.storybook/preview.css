@@ -1,7 +1,7 @@
 /* Storybook styles: Tailwind, the Talogic tokens and fonts, the component sources and the stories. */
 @import "tailwindcss";
-@import "@talogic-automation/react/tokens.css";
-@import "@talogic-automation/react/fonts.css";
+@import "@talogic/react/tokens.css";
+@import "@talogic/react/fonts.css";
 
 @source "../../../packages/react/src";
 @source "../stories";

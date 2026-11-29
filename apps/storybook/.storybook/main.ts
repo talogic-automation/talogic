@@ -16,7 +16,7 @@ const config: StorybookConfig = {
     plugins: [...(viteConfig.plugins ?? []), react(), tailwindcss()],
     resolve: {
       ...viteConfig.resolve,
-      alias: [{ find: /^@talogic-automation\/react$/, replacement: packageSource }],
+      alias: [{ find: /^@talogic\/react$/, replacement: packageSource }],
     },
   }),
 }

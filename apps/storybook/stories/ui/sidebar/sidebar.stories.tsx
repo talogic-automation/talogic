@@ -16,7 +16,7 @@ import {
   SidebarItem,
   SidebarSheet,
   fadingLabelClassName,
-} from '@talogic-automation/react'
+} from '@talogic/react'
 import { Calendar, FileText, FolderKanban, LayoutGrid, Link2, List, Play, Settings, Shield, Star, Users, Workflow } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 

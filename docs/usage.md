@@ -3,83 +3,30 @@
 This guide sets up a product (pargic, daygic, ingic, loregic, loomgic or the website) to use the Talogic design
 system. The last part replaces Chakra UI in an app that uses it today, such as the pargic Studio and portal.
 
-The package is `@talogic-automation/react` on the GitHub Packages npm registry. GitHub Packages names a package by
-the organisation that owns the repository, so the scope must be `@talogic-automation`. Products install it under
-the alias `@talogic/react`, so code imports `@talogic/react` and the short name stays the same everywhere.
+The package is `@talogic/react`, public on the npm registry. It needs no token or registry setting.
 
-## 1. Get read access to the registry
-
-GitHub Packages asks for a token on every install, also for reads.
-
-1. Create a classic personal access token with the `read:packages` scope at
-   <https://github.com/settings/tokens>. GitHub Packages does not accept fine-grained tokens for npm.
-   If the organisation uses SSO, authorise the token for `talogic-automation`.
-2. Put the token in your user `.npmrc` (`~/.npmrc` or `%USERPROFILE%\.npmrc`), never in the project:
-
-   ```ini
-   //npm.pkg.github.com/:_authToken=ghp_your_token
-   ```
-
-3. In the product repository, add the registry for the scope to the project `.npmrc`:
-
-   ```ini
-   @talogic-automation:registry=https://npm.pkg.github.com
-   ```
-
-**Warning:** do not put the GitHub token in `NODE_AUTH_TOKEN` in a repository whose `.npmrc` already reads
-`NODE_AUTH_TOKEN` for `registry.npmjs.org` (pargic does). npm then sends the GitHub token to npmjs.org. Keep the
-GitHub token in the user `.npmrc`, or use a separate variable such as `GH_PACKAGES_TOKEN`:
-
-```ini
-//npm.pkg.github.com/:_authToken=${GH_PACKAGES_TOKEN}
-```
-
-### In GitHub Actions
-
-1. On the package page (talogic-automation > Packages > react > Package settings), under "Manage Actions access",
-   add the product repository with the Read role.
-2. Give the workflow `packages: read` and pass the built-in token:
-
-   ```yaml
-   permissions:
-     contents: read
-     packages: read
-   steps:
-     - uses: actions/setup-node@v5
-       with:
-         node-version: 24
-         registry-url: https://npm.pkg.github.com
-         scope: '@talogic-automation'
-     - run: npm ci
-       env:
-         NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-   ```
-
-   `setup-node` writes its own `.npmrc` for this step, so the npmjs.org token line of the repository does not apply.
-
-## 2. Install
+## 1. Install
 
 ```sh
-npm install @talogic/react@npm:@talogic-automation/react
+npm install @talogic/react
 ```
 
-This writes `"@talogic/react": "npm:@talogic-automation/react@^0.1.0"` to `package.json`. The package needs
-React 19 and React DOM 19 as peers.
+The package needs React 19 and React DOM 19 as peers.
 
 **Before the first release**, link the sibling checkout and build it once:
 
 ```jsonc
 // package.json of the product
-"@talogic/react": "file:../talogic-react/packages/react"
+"@talogic/react": "file:../talogic/packages/react"
 ```
 
 ```sh
-cd ../talogic-react && npm install && smith build -p react
+cd ../talogic && npm install && smith build -p react
 ```
 
-Run `smith build -p react` in talogic-react again after each change you want the product to see.
+Run `smith build -p react` in the talogic repo again after each change you want the product to see.
 
-## 3. Add the styles
+## 2. Add the styles
 
 ### With Tailwind CSS v4 (recommended)
 
@@ -128,7 +75,7 @@ import '@talogic/react/fonts.css'
 The compiled stylesheet holds every class the components use, but no more. Product code then styles itself with
 the CSS variables (`var(--background)`, `var(--brand)`).
 
-## 4. Set the product, theme and density
+## 3. Set the product, theme and density
 
 Set the switches on `<html>`, so menus, dialogs and toasts (which render in a portal under `<body>`) follow them.
 
@@ -159,7 +106,7 @@ import { ThemeRoot } from '@talogic/react'
 <ThemeRoot product='ingic' scheme='light' density='app'>…</ThemeRoot>
 ```
 
-## 5. Use the components
+## 4. Use the components
 
 ```tsx
 import { Button, Field, Input, PageHeader, StatusBadge } from '@talogic/react'
@@ -176,10 +123,10 @@ export function RecipeHeader () {
 ```
 
 Browse every component, its props and full example screens in the Storybook at
-<https://talogic-automation.github.io/talogic-react/>, or run it locally with `smith dev -p storybook` in
-talogic-react. Each story has the code that renders it.
+<https://talogic-automation.github.io/talogic/>, or run it locally with `smith dev -p storybook` in
+the talogic repo. Each story has the code that renders it.
 
-## 6. Replace Chakra UI
+## 5. Replace Chakra UI
 
 pargic Studio uses Chakra UI v3 in about 375 files, with its own theme in `src/shared/pargic-theme`. Replace it
 slice by slice, not in one change. Chakra and the Talogic components can run side by side while you move.
@@ -282,14 +229,14 @@ Example:
 3. Replace the JetBrains Mono font with Fira Code: remove `@fontsource-variable/jetbrains-mono`, because
    `@talogic/react/fonts.css` loads Inter, DM Sans and Fira Code.
 4. In Storybook, replace the `withPargicTheme` decorator with one that sets `data-product`, `dark` and the density
-   class on `document.documentElement`. The decorator in talogic-react's `apps/storybook/.storybook/preview.tsx` is a template.
+   class on `document.documentElement`. The decorator in the talogic repo's `apps/storybook/.storybook/preview.tsx` is a template.
 
 ### Step 4: remove Chakra
 
 When a search for `@chakra-ui` in `src` finds nothing:
 
 1. Remove `ChakraProvider` from the root and from test wrappers.
-2. Switch the stylesheet to the full Tailwind import from section 3, with the preflight.
+2. Switch the stylesheet to the full Tailwind import from section 2, with the preflight.
 3. Uninstall the packages and the type generation step:
 
    ```sh
@@ -300,9 +247,9 @@ When a search for `@chakra-ui` in `src` finds nothing:
 4. Delete the unused files of `src/shared/pargic-theme`. Move each file as its own commit if a slice still needs it.
 5. Run the typecheck, lint, tests and the Storybook build of the app.
 
-## 7. Get help from the source
+## 6. Get help from the source
 
 - Components and props: the Storybook, and the TSDoc on every export (your editor shows it on hover).
-- Tokens: `packages/react/src/tokens/tokens.css` in talogic-react.
-- A component you need and do not find: add it to talogic-react, in the slice it belongs to, with tests and a
+- Tokens: `packages/react/src/tokens/tokens.css` in the talogic repo.
+- A component you need and do not find: add it to the talogic repo, in the slice it belongs to, with tests and a
   story, and merge it with a `feat:` title. The merge releases a new version.

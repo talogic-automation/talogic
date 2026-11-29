@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@talogic-automation/react'
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@talogic-automation/react'
-import { Kbd } from '@talogic-automation/react'
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@talogic-automation/react'
-import { ScrollArea } from '@talogic-automation/react'
-import { Separator } from '@talogic-automation/react'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@talogic-automation/react'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@talogic/react'
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@talogic/react'
+import { Kbd } from '@talogic/react'
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@talogic/react'
+import { ScrollArea } from '@talogic/react'
+import { Separator } from '@talogic/react'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@talogic/react'
 
 const meta = {
   title: 'Primitives/Layout',

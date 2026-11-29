@@ -4,7 +4,7 @@
 schema = 1
 
 [workspace]
-name = "talogic-react"
+name = "talogic"
 # The defaults vintage this workspace was made with; a newer smith keeps it
 # until smith upgrade --defaults adopts a newer one.
 defaults = "2026.11"
@@ -12,9 +12,9 @@ defaults = "2026.11"
 # Acme.Core). Default: the workspace name. The scope and module_prefix derive from it.
 # namespace = "adopt"
 # npm scope for Node packages. Default: @ and the namespace.
-scope = "@talogic-automation"
+scope = "@talogic"
 # Go module path prefix for Go projects
-module_prefix = "github.com/talogic-automation/talogic-react"
+module_prefix = "github.com/talogic-automation/talogic"
 
 [ci]
 # Pipelines to generate: "github", "azure", "gitlab", "circleci", "bitbucket", or several.
@@ -50,15 +50,9 @@ node = "node-jest"     # ESLint with @monosmith/eslint-config, and Jest
 # config loads the same rules. See https://github.com/monosmith-app/monosmith/blob/main/docs/reference/conventions.md.
 [conventions.vertical-slices]
 
-# The package is published to the GitHub Packages npm registry of the organisation, with the workflow's GITHUB_TOKEN.
-[registries.github]
-npm = "https://npm.pkg.github.com"
-auth = "github-packages"
-
 # Every merge to main releases from the conventional commits: smith sets the version, tags, publishes and writes
-# the GitHub Release.
+# the GitHub Release. The package goes to the public npm registry, with the NODE_AUTH_TOKEN secret.
 [release]
-registry = "github"
 github_releases = true
 
 # [cache]

@@ -1,29 +1,28 @@
-# @talogic-automation/react
+# @talogic/react
 
 The Talogic design system in React: design tokens for Tailwind CSS v4 and shadcn/ui, the shadcn/ui primitives
 drawn with those tokens, and patterns for each surface of the product family. The source design is the approved
 "Talogic Component System" canvas.
 
-**[Read the usage guide](docs/usage.md)** for the registry token, the install, the setup of a product, and how to
-replace Chakra UI. The Storybook, with every component, is at https://talogic-automation.github.io/talogic-react/.
+**[Read the usage guide](docs/usage.md)** for the install, the setup of a product, and how to
+replace Chakra UI. The Storybook, with every component, is at https://talogic-automation.github.io/talogic/.
 
 ## Install and set up
 
-The package is published to the GitHub Packages npm registry of the `talogic-automation` organisation, and products
-install it under the alias `@talogic/react`:
+The package is public on the npm registry:
 
 ```sh
-npm install @talogic/react@npm:@talogic-automation/react
+npm install @talogic/react
 ```
 
-Until the first release, link a sibling checkout with `"@talogic/react": "file:../talogic-react/packages/react"`.
+Until the first release, link a sibling checkout with `"@talogic/react": "file:../talogic/packages/react"`.
 
 ## Releases
 
 Nobody sets a version or a tag by hand. On every merge to `main`, the CI pipeline that MonoSmith generates
 (`.github/workflows/ci.yml`) runs `smith ci release`: it reads the conventional commits since the last release
 (`feat:` gives a minor version, `fix:` a patch, a breaking change a major), sets the version, builds, publishes to
-GitHub Packages, pushes the tag and writes the GitHub Release. A pull request shows the release it will make in a
+npm, pushes the tag and writes the GitHub Release. A pull request shows the release it will make in a
 comment. Squash-merge with a `feat:` or `fix:` title when the change must release; a `chore:` or `docs:` title
 releases nothing. The same merge also deploys the Storybook to GitHub Pages (`.github/workflows/deploy-pages.yml`).
 
@@ -33,7 +32,7 @@ With Tailwind CSS v4 in the consuming app:
 @import "tailwindcss";
 @import "@talogic/react/tokens.css";
 @import "@talogic/react/fonts.css";
-@source "../node_modules/@talogic/react/dist";
+@source "../node_modules/@talogic/react";
 ```
 
 Without Tailwind, import the compiled stylesheet and the fonts:
@@ -78,7 +77,7 @@ the file and the rule disagree. `--primary-foreground`, `--sidebar-primary-foreg
 | Slice | Contents |
 |---|---|
 | `tokens` | `tokens.css`, `fonts.css`, `ThemeRoot`, `themeAttributes`, product and hue lists, `PRODUCT_HUES`, `FAMILY_PALETTE`, `HUE_FILL` |
-| `ui` | shadcn/ui primitives: button, badge, avatar, field (label, input, textarea, select), choice (checkbox, radio group, switch, slider, toggle group), navigation (tabs, breadcrumb, pagination, navigation menu, menubar), overlay (dialog, alert dialog, sheet, drawer, popover, tooltip), menu (dropdown menu, context menu, command), feedback (alert, toaster, progress, skeleton, spinner, empty state), layout (card, separator, scroll area, resizable, accordion, table, kbd) |
+| `ui` | shadcn/ui primitives: button, badge, avatar, field (label, input, textarea, select), choice (checkbox, radio group, switch, slider, toggle group), navigation (tabs, breadcrumb, pagination, stepper, navigation menu, menubar), overlay (dialog, alert dialog, sheet, drawer, popover, tooltip), menu (dropdown menu, context menu, command), feedback (alert, toaster, progress, skeleton, spinner, empty state), layout (card, separator, scroll area, resizable, accordion, table, kbd) |
 | `product` | `ProductLogo`, `ProductSwitcher`, `PRODUCT_CATALOGUE` |
 | `status` | `StatusBadge` and the run statuses, with the same word and colour in every product |
 | `web` | `SiteHeader`, `Hero`, `ProductCard`, `FeatureGrid`, `HowItWorks`, `PricingTable`, `Faq`, `CtaBand`, `SiteFooter` |
