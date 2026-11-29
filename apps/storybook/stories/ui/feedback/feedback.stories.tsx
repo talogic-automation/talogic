@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { toast } from 'sonner'
-import { Button } from '@talogic-automation/react'
-import { Alert } from '@talogic-automation/react'
-import { EmptyState } from '@talogic-automation/react'
-import { Progress } from '@talogic-automation/react'
-import { Skeleton } from '@talogic-automation/react'
-import { Spinner } from '@talogic-automation/react'
-import { Toaster } from '@talogic-automation/react'
+import { Button } from '@talogic/react'
+import { Alert } from '@talogic/react'
+import { EmptyState } from '@talogic/react'
+import { Progress } from '@talogic/react'
+import { Skeleton } from '@talogic/react'
+import { Spinner } from '@talogic/react'
+import { Toaster } from '@talogic/react'
 
 const meta = {
   title: 'Primitives/Feedback',

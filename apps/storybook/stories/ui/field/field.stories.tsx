@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Search } from 'lucide-react'
-import { Field } from '@talogic-automation/react'
-import { Input } from '@talogic-automation/react'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@talogic-automation/react'
-import { Textarea } from '@talogic-automation/react'
+import { Field } from '@talogic/react'
+import { Input } from '@talogic/react'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@talogic/react'
+import { Textarea } from '@talogic/react'
 
 const meta = {
   title:     'Primitives/Field',

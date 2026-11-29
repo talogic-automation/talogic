@@ -12,7 +12,7 @@ import {
   PRODUCTS,
   readableLabel,
   ThemeRoot,
-} from '@talogic-automation/react'
+} from '@talogic/react'
 
 const meta = {
   title:      'Foundations/Tokens',

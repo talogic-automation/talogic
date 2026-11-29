@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Button } from '@talogic-automation/react'
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@talogic-automation/react'
-import { MenuIcon } from '@talogic-automation/react'
-import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from '@talogic-automation/react'
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@talogic-automation/react'
-import { Pagination } from '@talogic-automation/react'
-import { Stepper } from '@talogic-automation/react'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@talogic-automation/react'
+import { Button } from '@talogic/react'
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@talogic/react'
+import { MenuIcon } from '@talogic/react'
+import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from '@talogic/react'
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@talogic/react'
+import { Pagination } from '@talogic/react'
+import { Stepper } from '@talogic/react'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@talogic/react'
 
 const meta = {
   title: 'Primitives/Navigation',

@@ -1,5 +1,5 @@
 {
-  "name": "talogic-react-workspace",
+  "name": "talogic-workspace",
   "private": true,
   "workspaces": [
     "packages/*",

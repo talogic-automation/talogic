@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Bell, Calendar, CircleHelp, CreditCard, Download, FileText, LayoutGrid, Link2, List, Play, Shield, Users } from 'lucide-react'
 import { useState } from 'react'
-import { type RunStatus, StatusBadge } from '@talogic-automation/react'
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, Button, DropdownMenuItem, Field, Input, Pagination, Progress, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Switch, Tabs, TabsList, TabsTrigger, Label, ToggleGroup, ToggleGroupItem } from '@talogic-automation/react'
-import { AppShell, type AppNavItem } from '@talogic-automation/react'
-import { FilterBar, FilterChip } from '@talogic-automation/react'
-import { FormSection } from '@talogic-automation/react'
-import { PageHeader } from '@talogic-automation/react'
-import { type RecordsColumn, RecordsTable } from '@talogic-automation/react'
-import { StatCard } from '@talogic-automation/react'
+import { type RunStatus, StatusBadge } from '@talogic/react'
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, Button, DropdownMenuItem, Field, Input, Pagination, Progress, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Switch, Tabs, TabsList, TabsTrigger, Label, ToggleGroup, ToggleGroupItem } from '@talogic/react'
+import { AppShell, type AppNavItem } from '@talogic/react'
+import { FilterBar, FilterChip } from '@talogic/react'
+import { FormSection } from '@talogic/react'
+import { PageHeader } from '@talogic/react'
+import { type RecordsColumn, RecordsTable } from '@talogic/react'
+import { StatCard } from '@talogic/react'
 
 const meta = {
   title:      'App/Patterns',
