@@ -226,6 +226,8 @@ Example:
    Keep those as a `.style.ts` file in the slice that draws the canvas.
 2. Replace the portal shell with `AppShell` and `ProductSwitcher`, and the Studio window chrome with `TitleBar`,
    `Inspector`, `TimelineLanes` and `StatusBar` where they fit.
+   A single-product app, such as daygic, passes `brand='logo'` to `AppShell`: no product switcher, and the
+   product's symbol is the collapse button (a collapsed sidebar shows the symbol only).
 3. Replace the JetBrains Mono font with Fira Code: remove `@fontsource-variable/jetbrains-mono`, because
    `@talogic/react/fonts.css` loads Inter, DM Sans and Fira Code.
 4. In Storybook, replace the `withPargicTheme` decorator with one that sets `data-product`, `dark` and the density

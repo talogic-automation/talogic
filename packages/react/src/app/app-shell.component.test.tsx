@@ -27,6 +27,16 @@ describe('AppShell', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('shows the product symbol as the collapse button, and no switcher, for a single-product app', async () => {
+    render(<AppShell product='daygic' brand='logo' nav={nav}>page</AppShell>)
+
+    const toggle = screen.getByRole('button', { name: 'daygic: collapse sidebar' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.queryByRole('button', { name: /switch product/i })).not.toBeInTheDocument()
+    await userEvent.click(toggle)
+    expect(screen.getByRole('button', { name: 'daygic: expand sidebar' })).toHaveAttribute('aria-expanded', 'false')
+  })
+
   it('hides search when there are no commands', () => {
     render(<AppShell product='pargic' nav={nav}>page</AppShell>)
 

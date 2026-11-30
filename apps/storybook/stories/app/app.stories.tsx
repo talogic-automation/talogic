@@ -136,6 +136,16 @@ export const Settings: Story = {
   ),
 }
 
+/** A single-product app such as daygic: no product switcher; the symbol collapses the sidebar, and collapsed shows only the symbol. */
+export const SingleProductApp: Story = {
+  parameters: { layout: 'fullscreen' },
+  render:     () => (
+    <AppShell product='daygic' brand='logo' nav={NAV}>
+      <PageHeader title='Today' description='Click the daygic symbol to collapse the sidebar.' />
+    </AppShell>
+  ),
+}
+
 /** The whole portal page: shell, header, stats and the runs table. Press ⌘K or Ctrl K for the palette. */
 export const Portal: Story = {
   parameters: { layout: 'fullscreen' },

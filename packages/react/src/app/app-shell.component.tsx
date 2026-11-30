@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react'
 import { type ReactNode, useCallback, useState } from 'react'
 import { cn } from '../class-names'
-import { ProductSwitcher } from '../product'
+import { ProductSwitcher, SidebarBrand } from '../product'
 import type { Product } from '../tokens'
 import {
   Avatar,
@@ -46,8 +46,14 @@ export interface AppCommand {
 
 /** Props of {@link AppShell}. */
 export interface AppShellProps {
-  /** The product, for the switcher. Theme the accent with ThemeRoot or `<html data-product>`. */
+  /** The product, for the switcher or the brand. Theme the accent with ThemeRoot or `<html data-product>`. */
   product:          Product
+  /**
+   * The top of the sidebar: `switcher` (default) is the product switcher of a portal; `logo` is the product's
+   * symbol and name, for a single-product app. With `logo` the symbol is the collapse button, and a collapsed
+   * sidebar shows the symbol only.
+   */
+  brand?:           'switcher' | 'logo'
   workspace?:       string
   onProductChange?: (product: Product) => void
   /** The main sidebar entries. */
@@ -70,14 +76,15 @@ export interface AppShellProps {
 }
 
 /**
- * The AppShell pattern of a web portal: the `nav` Sidebar with the product switcher, search, navigation, a footer
+ * The AppShell pattern of a web portal: the `nav` Sidebar with the product switcher (or, with `brand='logo'`, the
+ * product's symbol as the collapse button), search, navigation, a footer
  * card and the user, beside a top bar and the page. The sidebar collapses to its icons; on a phone it opens in a
  * sheet from the top bar. ⌘K or Ctrl+K opens the command palette; the search shows the one for the user's system.
  *
  * @param props - Product, navigation, user, top bar, commands and the page.
  * @returns The shell.
  */
-export function AppShell ({ product, workspace, onProductChange, nav, secondaryNav, sidebarFooter, user, breadcrumb, topActions, commands, children, className }: AppShellProps) {
+export function AppShell ({ product, brand = 'switcher', workspace, onProductChange, nav, secondaryNav, sidebarFooter, user, breadcrumb, topActions, commands, children, className }: AppShellProps) {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const openPalette = useCallback(() => setPaletteOpen(true), [])
   useCommandShortcut(openPalette, Boolean(commands?.length))
@@ -91,7 +98,9 @@ export function AppShell ({ product, workspace, onProductChange, nav, secondaryN
   const sidebarBody = (
     <>
       <SidebarHeader className='h-12'>
-        <ProductSwitcher product={product} workspace={workspace} onProductChange={onProductChange} className='px-2.5' />
+        {brand === 'logo'
+          ? <SidebarBrand product={product} />
+          : <ProductSwitcher product={product} workspace={workspace} onProductChange={onProductChange} className='px-2.5' />}
       </SidebarHeader>
       <SidebarContent>
         {commands?.length
