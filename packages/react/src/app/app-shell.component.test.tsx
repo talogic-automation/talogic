@@ -37,6 +37,14 @@ describe('AppShell', () => {
     expect(screen.getByRole('button', { name: 'daygic: expand sidebar' })).toHaveAttribute('aria-expanded', 'false')
   })
 
+  it('puts the note last in the sidebar foot, under the collapse button', () => {
+    render(<AppShell product='daygic' brand='logo' nav={nav} sidebarNote='version 0.6.4'>page</AppShell>)
+    const note = screen.getByText('version 0.6.4').closest('[data-slot="sidebar-note"]')
+
+    expect(note).not.toBeNull()
+    expect(note?.parentElement?.lastElementChild).toBe(note)
+  })
+
   it('hides search when there are no commands', () => {
     render(<AppShell product='pargic' nav={nav}>page</AppShell>)
 

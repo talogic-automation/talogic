@@ -18,6 +18,7 @@ import {
   SidebarCollapseButton,
   SidebarContent,
   SidebarFooter,
+  SidebarNote,
   SidebarGroup,
   SidebarHeader,
   SidebarItem,
@@ -62,6 +63,11 @@ export interface AppShellProps {
   secondaryNav?:    { title: string, items: readonly AppNavItem[] }
   /** A card at the bottom of the sidebar, such as plan usage. */
   sidebarFooter?:   ReactNode
+  /**
+   * A short line under the user and the collapse button, such as the version. On collapse it fades and slides down,
+   * and the parts above it slide down into its place.
+   */
+  sidebarNote?:     ReactNode
   /** The signed-in user. */
   user?:            { name: string, role?: string, initials: string }
   /** The breadcrumb at the start of the top bar. */
@@ -84,7 +90,7 @@ export interface AppShellProps {
  * @param props - Product, navigation, user, top bar, commands and the page.
  * @returns The shell.
  */
-export function AppShell ({ product, brand = 'switcher', workspace, onProductChange, nav, secondaryNav, sidebarFooter, user, breadcrumb, topActions, commands, children, className }: AppShellProps) {
+export function AppShell ({ product, brand = 'switcher', workspace, onProductChange, nav, secondaryNav, sidebarFooter, sidebarNote, user, breadcrumb, topActions, commands, children, className }: AppShellProps) {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const openPalette = useCallback(() => setPaletteOpen(true), [])
   useCommandShortcut(openPalette, Boolean(commands?.length))
@@ -121,6 +127,7 @@ export function AppShell ({ product, brand = 'switcher', workspace, onProductCha
           </div>
         )}
         <SidebarCollapseButton />
+        {sidebarNote && <SidebarNote>{sidebarNote}</SidebarNote>}
       </SidebarFooter>
     </>
   )

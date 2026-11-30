@@ -136,11 +136,11 @@ export const Settings: Story = {
   ),
 }
 
-/** A single-product app such as daygic: no product switcher; the symbol collapses the sidebar, and collapsed shows only the symbol. */
+/** A single-product app such as daygic: no product switcher; the symbol collapses the sidebar, and collapsed shows only the symbol. The version slides away under the collapse button. */
 export const SingleProductApp: Story = {
   parameters: { layout: 'fullscreen' },
   render:     () => (
-    <AppShell product='daygic' brand='logo' nav={NAV}>
+    <AppShell product='daygic' brand='logo' nav={NAV} user={{ name: 'Ed R.', initials: 'ER' }} sidebarNote='version 0.6.4'>
       <PageHeader title='Today' description='Click the daygic symbol to collapse the sidebar.' />
     </AppShell>
   ),
