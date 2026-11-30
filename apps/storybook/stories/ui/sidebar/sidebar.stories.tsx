@@ -14,6 +14,7 @@ import {
   SidebarGroup,
   SidebarHeader,
   SidebarItem,
+  SidebarNote,
   SidebarSheet,
   fadingLabelClassName,
 } from '@talogic/react'
@@ -117,7 +118,7 @@ function PortalSidebar ({ collapsible = true }: { collapsible?: boolean }) {
           </span>
         </div>
         {collapsible && <SidebarCollapseButton />}
-        <span className={`px-3 text-xs text-muted-foreground ${fadingLabelClassName}`}>version 0.4.0</span>
+        <SidebarNote>version 0.4.0</SidebarNote>
       </SidebarFooter>
     </Sidebar>
   )
