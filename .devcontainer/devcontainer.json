@@ -8,5 +8,5 @@
       "version": "24"
     }
   },
-  "postCreateCommand": "npm install --global --registry https://registry.npmjs.org/ monosmith@^3 && SMITH_VERSION=3.8.0 smith --version && PATH=\"$HOME/.local/bin\":\"$PATH\" smith ci setup"
+  "postCreateCommand": "npm install --global --registry https://registry.npmjs.org/ monosmith@^3 && SMITH_VERSION=3.8.1 smith --version && PATH=\"$HOME/.local/bin\":\"$PATH\" smith ci setup"
 }
