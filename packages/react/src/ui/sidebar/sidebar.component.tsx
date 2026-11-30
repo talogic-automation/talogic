@@ -5,7 +5,7 @@ import { cn } from '../../class-names'
 import { Input } from '../field'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../overlay'
 import { SidebarContext, type SidebarVariant, useSidebar } from './sidebar-context.hook'
-import { fadingLabelClassName, navRowClassName } from './sidebar.recipe'
+import { fadingLabelClassName, navRowClassName, sidebarNoteClassName } from './sidebar.recipe'
 
 /** Props of {@link Sidebar}. */
 export interface SidebarProps extends Omit<ComponentProps<'aside'>, 'aria-label'> {
@@ -78,17 +78,20 @@ export function Sidebar ({ label, variant = 'panel', side = 'start', collapsed, 
 }
 
 /**
- * Shows a tooltip with the name of a part while the sidebar is collapsed, when its label is hidden.
+ * Shows a tooltip with the name of a part while the sidebar is collapsed, when its label is hidden. The part keeps
+ * its element in both states, so its label animates.
  *
  * @param props - The name and the part.
  * @returns The part, with a tooltip when collapsed.
  */
 export function SidebarTooltip ({ label, children }: { label: string, children: ReactNode }) {
   const { collapsed, side } = useSidebar()
-  if (!collapsed) return children
+  const [open, setOpen] = useState(false)
 
+  // The tooltip wraps the part in both states and only stays shut while open: adding the wrapper on collapse would
+  // mount the part again, already collapsed, and its label would vanish instead of sliding out.
   return (
-    <Tooltip>
+    <Tooltip open={collapsed && open} onOpenChange={setOpen}>
       <TooltipTrigger asChild>{children}</TooltipTrigger>
       <TooltipContent side={side === 'start' ? 'right' : 'left'}>{label}</TooltipContent>
     </Tooltip>
@@ -195,6 +198,23 @@ export function SidebarContent ({ className, ...props }: ComponentProps<'div'>) 
   )
 
   return variant === 'nav' ? <nav data-slot='sidebar-content' aria-label={label} className={classes} {...props} /> : <div data-slot='sidebar-content' className={classes} {...props} />
+}
+
+/**
+ * A short line at the bottom of a {@link SidebarFooter}, such as the version. The collapsed sidebar has no room for
+ * it: it fades and slides down while the parts above it slide down into its place.
+ *
+ * @param props - Any `div` props. The children are the line.
+ * @returns The line.
+ */
+export function SidebarNote ({ className, children, ...props }: ComponentProps<'div'>) {
+  const { collapsed } = useSidebar()
+
+  return (
+    <div data-slot='sidebar-note' aria-hidden={collapsed || undefined} className={cn(sidebarNoteClassName, className)} {...props}>
+      <span className='min-h-0 truncate overflow-hidden px-3 text-xs whitespace-nowrap text-muted-foreground'>{children}</span>
+    </div>
+  )
 }
 
 /**

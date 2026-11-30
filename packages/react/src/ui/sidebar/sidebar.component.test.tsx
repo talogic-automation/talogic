@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
-import { Sidebar, SidebarCollapseButton, SidebarContent, SidebarFooter, SidebarHeader } from './sidebar.component'
+import { Sidebar, SidebarCollapseButton, SidebarContent, SidebarFooter, SidebarHeader, SidebarNote } from './sidebar.component'
 import { SidebarGroup } from './sidebar-group.component'
 import { SidebarItem } from './sidebar-item.component'
 
@@ -100,5 +100,42 @@ describe('Sidebar, nav variant', () => {
     expect(screen.getByRole('complementary', { name: 'Portal' })).toHaveAttribute('data-collapsed', 'true')
     expect(screen.getByRole('link', { name: 'Runs' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Expand sidebar' })).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('keeps each link mounted when it collapses, so its label can slide out, and names it in a tooltip', async () => {
+    render(
+      <Sidebar variant='nav' label='Portal'>
+        <SidebarContent><SidebarItem asChild title='Runs' icon={null}><a href='/runs'>Runs</a></SidebarItem></SidebarContent>
+        <SidebarFooter><SidebarCollapseButton /></SidebarFooter>
+      </Sidebar>,
+    )
+    const link = screen.getByRole('link', { name: 'Runs' })
+
+    await userEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }))
+
+    expect(screen.getByRole('link', { name: 'Runs' })).toBe(link)
+
+    await userEvent.hover(link)
+
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Runs')
+  })
+})
+
+describe('SidebarNote', () => {
+  it('shows its line, and hides it from assistive technology on the rail', async () => {
+    render(
+      <Sidebar variant='nav' label='Portal'>
+        <SidebarFooter>
+          <SidebarCollapseButton />
+          <SidebarNote>version 0.4.0</SidebarNote>
+        </SidebarFooter>
+      </Sidebar>,
+    )
+
+    expect(screen.getByText('version 0.4.0')).toBeVisible()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }))
+
+    expect(screen.getByText('version 0.4.0').closest('[data-slot="sidebar-note"]')).toHaveAttribute('aria-hidden', 'true')
   })
 })
