@@ -3,7 +3,7 @@ import { Bell, Calendar, CircleHelp, CreditCard, Download, FileText, LayoutGrid,
 import { useState } from 'react'
 import { type RunStatus, StatusBadge } from '@talogic/react'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, Button, DropdownMenuItem, Field, Input, Pagination, Progress, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Switch, Tabs, TabsList, TabsTrigger, Label, ToggleGroup, ToggleGroupItem } from '@talogic/react'
-import { AppShell, type AppNavItem } from '@talogic/react'
+import { AppShell, AppShellBody, AppShellHeader, Badge, type AppNavItem } from '@talogic/react'
 import { FilterBar, FilterChip } from '@talogic/react'
 import { FormSection } from '@talogic/react'
 import { PageHeader } from '@talogic/react'
@@ -142,6 +142,46 @@ export const SingleProductApp: Story = {
   render:     () => (
     <AppShell product='daygic' brand='logo' nav={NAV} user={{ name: 'Ed R.', initials: 'ER' }} sidebarNote='version 0.6.4'>
       <PageHeader title='Today' description='Click the daygic symbol to collapse the sidebar.' />
+    </AppShell>
+  ),
+}
+
+/**
+ * A desktop app such as daygic: the page header stays at the top and only the body scrolls, and the status bar
+ * stays at the bottom. With no breadcrumb and no top actions, the top bar shows only on small screens.
+ *
+ * ```tsx
+ * <AppShell product='daygic' brand='logo' nav={nav} statusBar={<CaptureStatus />}>
+ *   <AppShellHeader><PageHeader title='Today' actions={…} /></AppShellHeader>
+ *   <AppShellBody>…the page…</AppShellBody>
+ * </AppShell>
+ * ```
+ */
+export const PinnedHeaderAndStatusBar: Story = {
+  parameters: { layout: 'fullscreen' },
+  render:     () => (
+    <AppShell
+      product='daygic'
+      brand='logo'
+      nav={NAV}
+      sidebarNote='daygic 0.6.4'
+      statusBar={(
+        <>
+          <Badge variant='success'>Listening</Badge>
+          <span>Phone</span>
+          <span>No battery</span>
+          <span className='ms-auto'>Synced just now</span>
+        </>
+      )}
+    >
+      <AppShellHeader>
+        <PageHeader title='Today' description='Thursday 3 December' actions={<><Button variant='outline'>Mark a moment</Button><Button>Pause listening</Button></>} />
+      </AppShellHeader>
+      <AppShellBody>
+        {Array.from({ length: 30 }, (_, index) => (
+          <p key={index} className='m-0 text-muted-foreground'>Line {index + 1} of the page. Scroll: the header and the status bar stay in place.</p>
+        ))}
+      </AppShellBody>
     </AppShell>
   ),
 }

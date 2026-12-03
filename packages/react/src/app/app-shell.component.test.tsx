@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { AppShell, type AppNavItem } from './app-shell.component'
+import { AppShell, AppShellBody, AppShellHeader, type AppNavItem } from './app-shell.component'
 
 const nav: AppNavItem[] = [
   { label: 'Recipes', href: '/recipes', icon: null, count: 12 },
@@ -49,5 +49,38 @@ describe('AppShell', () => {
     render(<AppShell product='pargic' nav={nav}>page</AppShell>)
 
     expect(screen.queryByRole('button', { name: /Search/ })).not.toBeInTheDocument()
+  })
+
+  it('puts the status bar under the page, beside the sidebar', () => {
+    render(<AppShell product='daygic' brand='logo' nav={nav} statusBar='Listening'>page</AppShell>)
+    const bar = screen.getByRole('contentinfo', { name: 'Status' })
+
+    expect(bar).toHaveTextContent('Listening')
+    expect(screen.getByRole('main').nextElementSibling).toBe(bar)
+  })
+
+  it('shows the top bar only on small screens when it has nothing but the sidebar button', () => {
+    const { container, rerender } = render(<AppShell product='daygic' nav={nav}>page</AppShell>)
+
+    expect(container.querySelector('[data-slot=app-top-bar]')).toHaveClass('md:hidden')
+
+    rerender(<AppShell product='daygic' nav={nav} topActions={<button type='button'>Help</button>}>page</AppShell>)
+    expect(container.querySelector('[data-slot=app-top-bar]')).not.toHaveClass('md:hidden')
+  })
+
+  it('lays out a pinned header and a scrolling body inside the page', () => {
+    render(
+      <AppShell product='daygic' nav={nav} statusBar='Listening'>
+        <>
+          <AppShellHeader>Today</AppShellHeader>
+          <AppShellBody>Morning briefing</AppShellBody>
+        </>
+      </AppShell>,
+    )
+    const page = screen.getByRole('main')
+
+    expect(page.firstElementChild).toHaveAttribute('data-slot', 'app-shell-header')
+    expect(page.lastElementChild).toHaveAttribute('data-slot', 'app-shell-body')
+    expect(page.lastElementChild).toHaveTextContent('Morning briefing')
   })
 })
