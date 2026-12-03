@@ -397,6 +397,10 @@
   --animate-menu-line-bottom-close: menu-line-bottom-close 400ms var(--ease-emphasised) both;
   --animate-menu-line-middle-open: menu-line-middle-open 260ms var(--ease-emphasised) both;
   --animate-menu-line-middle-close: menu-line-middle-close 300ms var(--ease-emphasised) 120ms both;
+  --animate-tab-in-next: tab-in-next 260ms var(--ease-emphasised) both;
+  --animate-tab-in-previous: tab-in-previous 260ms var(--ease-emphasised) both;
+  --animate-tab-in-below: tab-in-below 260ms var(--ease-emphasised) both;
+  --animate-tab-in-above: tab-in-above 260ms var(--ease-emphasised) both;
 
   @keyframes fade-in {
     from { opacity: 0; }
@@ -404,6 +408,23 @@
 
   @keyframes fade-out {
     to { opacity: 0; }
+  }
+
+  /* A tab panel follows the indicator: it slides in from the side the indicator came from. */
+  @keyframes tab-in-next {
+    from { opacity: 0; translate: 16px 0; }
+  }
+
+  @keyframes tab-in-previous {
+    from { opacity: 0; translate: -16px 0; }
+  }
+
+  @keyframes tab-in-below {
+    from { opacity: 0; translate: 0 12px; }
+  }
+
+  @keyframes tab-in-above {
+    from { opacity: 0; translate: 0 -12px; }
   }
 
   /* Floating content (dialogs, popovers, tooltips, menus) grows from its anchor as it fades in, and shrinks back. */

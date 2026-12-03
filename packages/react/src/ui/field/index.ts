@@ -1,7 +1,7 @@
 export { controlClassName } from './control.recipe'
 export { Field } from './field.component'
 export type { FieldProps } from './field.component'
-export { useFieldControl } from './field-control.hook'
+export { useFieldControl, useFieldLabelId } from './field-control.hook'
 export type { FieldControlProps } from './field-control.hook'
 export { Input } from './input.component'
 export type { InputProps } from './input.component'

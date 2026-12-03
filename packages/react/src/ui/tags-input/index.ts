@@ -1,0 +1,7 @@
+export { addTags, splitTags, TAG_DELIMITERS } from './tag-entry.algorithm'
+export type { TagAddition, TagRules } from './tag-entry.algorithm'
+export { Tag } from './tag.component'
+export type { TagProps } from './tag.component'
+export { tagsFieldClassName, tagsFieldInputClassName } from './tags-field.recipe'
+export { TagsInput } from './tags-input.component'
+export type { TagsInputProps } from './tags-input.component'

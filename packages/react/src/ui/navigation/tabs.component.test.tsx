@@ -1,0 +1,65 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs.component'
+
+function Documents ({ onClose = () => {}, orientation }: { onClose?: () => void, orientation?: 'horizontal' | 'vertical' }) {
+  return (
+    <Tabs defaultValue='brief' orientation={orientation}>
+      <TabsList variant='outline'>
+        <TabsTrigger value='brief'>Brief</TabsTrigger>
+        <TabsTrigger value='runs' count={3}>Runs</TabsTrigger>
+        <TabsTrigger value='notes' onClose={onClose}>Notes</TabsTrigger>
+      </TabsList>
+      <TabsContent value='brief'>Brief panel</TabsContent>
+      <TabsContent value='runs'>Runs panel</TabsContent>
+      <TabsContent value='notes'>Notes panel</TabsContent>
+    </Tabs>
+  )
+}
+
+describe('Tabs', () => {
+  it('records the way the indicator moves, so the panel slides from that side', async () => {
+    render(<Documents />)
+    const root = screen.getByRole('tablist').closest('[data-slot=tabs]')
+
+    expect(root).not.toHaveAttribute('data-direction')
+
+    await userEvent.click(screen.getByRole('tab', { name: /Notes/ }))
+    expect(root).toHaveAttribute('data-direction', 'next')
+
+    await userEvent.click(screen.getByRole('tab', { name: 'Brief' }))
+    expect(root).toHaveAttribute('data-direction', 'previous')
+  })
+
+  it('moves up and down in a vertical list', async () => {
+    render(<Documents orientation='vertical' />)
+
+    await userEvent.click(screen.getByRole('tab', { name: /Runs/ }))
+
+    expect(screen.getByRole('tablist').closest('[data-slot=tabs]')).toHaveAttribute('data-direction', 'below')
+  })
+
+  it('shows the count in the name of the tab', () => {
+    render(<Documents />)
+
+    expect(screen.getByRole('tab', { name: 'Runs 3' })).toBeInTheDocument()
+  })
+
+  it('closes a closable tab with Delete or the cross, without selecting it', async () => {
+    const onClose = jest.fn()
+    const { container } = render(<Documents onClose={onClose} />)
+    const notes = screen.getByRole('tab', { name: /Notes/ })
+
+    expect(notes).toHaveAttribute('aria-keyshortcuts', 'Delete')
+
+    const cross = container.querySelector('[data-slot=tabs-close]')
+    if (!cross) throw new Error('The closable tab has no cross.')
+    await userEvent.click(cross)
+    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(screen.getByText('Brief panel')).toBeInTheDocument()
+
+    notes.focus()
+    await userEvent.keyboard('{Delete}')
+    expect(onClose).toHaveBeenCalledTimes(2)
+  })
+})
