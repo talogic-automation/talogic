@@ -1,0 +1,68 @@
+{
+  "name": "@talogic/i18n",
+  "version": "0.0.0",
+  "description": "Talogic translation and locale formatting for React web apps and Tauri apps: i18next set-up, locale detection, text direction and Intl formatters.",
+  "keywords": [
+    "talogic",
+    "i18n",
+    "i18next",
+    "react",
+    "localization",
+    "intl",
+    "tauri"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "smith": {
+    "kind": "package",
+    "stack": "node-jest"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --declaration --outDir dist && node -e \"for (const f of ['LICENSE','README.md']) require('node:fs').copyFileSync(f, 'dist/' + f)\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "jest"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "i18next": "^27.2.10",
+    "react-i18next": "^18.0.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.13",
+    "@babel/preset-env": "^7.29.14",
+    "@babel/preset-react": "^7.29.7",
+    "@babel/preset-typescript": "^7.29.7",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/talogic-automation/talogic.git",
+    "directory": "packages/i18n"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
