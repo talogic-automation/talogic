@@ -1,0 +1,61 @@
+{
+  "name": "@talogic/icons",
+  "version": "0.0.0",
+  "description": "Talogic duotone icons for React: one tree-shakable component per icon, brand and current-colour tones, themed with CSS variables.",
+  "keywords": [
+    "talogic",
+    "icons",
+    "react",
+    "svg",
+    "duotone",
+    "design-system"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "smith": {
+    "kind": "package",
+    "stack": "node-jest"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./catalogue": {
+      "source": "./src/catalogue.ts",
+      "types": "./dist/catalogue.d.ts",
+      "import": "./dist/catalogue.js",
+      "default": "./dist/catalogue.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "icons": "node tools/build-icons.mjs",
+    "build": "npm run icons && tsc -p tsconfig.build.json && node -e \"for (const f of ['LICENSE','README.md']) require('node:fs').copyFileSync(f, 'dist/' + f)\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --cache",
+    "test": "jest"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/talogic-automation/talogic.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <circle class="s" cx="12" cy="12" r="9.6"/>
+  <path class="pk" stroke-width="2" transform="rotate(0 12 12)" d="M15.1 10.2 6.6 5.3"/>
+  <path class="pk" stroke-width="2" transform="rotate(60 12 12)" d="M15.1 10.2 6.6 5.3"/>
+  <path class="pk" stroke-width="2" transform="rotate(120 12 12)" d="M15.1 10.2 6.6 5.3"/>
+  <path class="pk" stroke-width="2" transform="rotate(180 12 12)" d="M15.1 10.2 6.6 5.3"/>
+  <path class="pk" stroke-width="2" transform="rotate(240 12 12)" d="M15.1 10.2 6.6 5.3"/>
+  <path class="pk" stroke-width="2" transform="rotate(300 12 12)" d="M15.1 10.2 6.6 5.3"/>
+</svg>
