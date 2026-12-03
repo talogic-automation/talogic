@@ -1,0 +1,57 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title='Docs/Getting started' />
+
+# Getting started
+
+## Install
+
+```sh
+npm install @talogic/react @talogic/icons @talogic/i18n
+```
+
+`react` and `react-dom` 19 are peer dependencies.
+
+## Add the styles
+
+With Tailwind CSS v4 in the app:
+
+```css
+@import "tailwindcss";
+@import "@talogic/react/tokens.css";
+@import "@talogic/react/fonts.css";
+@source "../node_modules/@talogic/react";
+```
+
+Without Tailwind, import the compiled stylesheet and the fonts:
+
+```ts
+import '@talogic/react/styles.css'
+import '@talogic/react/fonts.css'
+```
+
+## Set the theme
+
+`ThemeRoot` sets the product, the colour scheme and the density on the page:
+
+```tsx
+import { ThemeRoot } from '@talogic/react'
+
+<ThemeRoot product='daygic' scheme='dark' density='mob'>
+  <App />
+</ThemeRoot>
+```
+
+## Build a page
+
+```tsx
+import { AppShell, AppShellBody, AppShellHeader, PageHeader } from '@talogic/react'
+import { CalendarIcon } from '@talogic/icons'
+
+<AppShell product='daygic' brand='logo' nav={[{ label: 'Today', href: '/', icon: <CalendarIcon />, current: true }]}>
+  <AppShellHeader><PageHeader title='Today' /></AppShellHeader>
+  <AppShellBody>…</AppShellBody>
+</AppShell>
+```
+
+The usage guide in the repository (`docs/usage.md`) also explains how to replace Chakra UI in an app.

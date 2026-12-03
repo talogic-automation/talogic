@@ -77,11 +77,11 @@ the file and the rule disagree. `--primary-foreground`, `--sidebar-primary-foreg
 | Slice | Contents |
 |---|---|
 | `tokens` | `tokens.css`, `fonts.css`, `ThemeRoot`, `themeAttributes`, product and hue lists, `PRODUCT_HUES`, `FAMILY_PALETTE`, `HUE_FILL` |
-| `ui` | shadcn/ui primitives: button, badge, avatar, field (label, input, textarea, select), choice (checkbox, radio group, switch, slider, toggle group), navigation (tabs, breadcrumb, pagination, stepper, navigation menu, menubar), overlay (dialog, alert dialog, sheet, drawer, popover, tooltip), menu (dropdown menu, context menu, command), feedback (alert, toaster, progress, skeleton, spinner, empty state), layout (card, separator, scroll area, resizable, accordion, table, kbd) |
+| `ui` | shadcn/ui primitives: button, badge, avatar, field (label, input, textarea, select), tags input, combobox (eager and lazy, single and multiple), file drop (`usePageDrop`, `FileDropOverlay`), choice (checkbox, radio group, switch, slider, toggle group), navigation (tabs in `pill`, `underline` and `outline`, horizontal or vertical, with counts and closable tabs, breadcrumb, pagination, stepper, navigation menu, menubar), overlay (portal, dialog, alert dialog, sheet, drawer, popover, tooltip), menu (dropdown menu, context menu, command), feedback (alert, toaster, progress, skeleton, spinner, empty state), layout (card, separator, scroll area, resizable, accordion, table, kbd) |
 | `product` | `ProductLogo`, `ProductSwitcher`, `PRODUCT_CATALOGUE` |
 | `status` | `StatusBadge` and the run statuses, with the same word and colour in every product |
 | `web` | `SiteHeader`, `Hero`, `ProductCard`, `FeatureGrid`, `HowItWorks`, `PricingTable`, `Faq`, `CtaBand`, `SiteFooter` |
-| `app` | `AppShell` (with the ⌘K palette), `PageHeader`, `StatCard`, `FilterBar`, `FilterChip`, `RecordsTable`, `FormSection` |
+| `app` | `AppShell` (with the ⌘K palette, a status bar, and the `AppShellHeader` and `AppShellBody` parts that pin a page header), `PageHeader`, `StatCard`, `FilterBar`, `FilterChip`, `RecordsTable`, `FormSection` |
 | `desktop` | `TitleBar` (Tauri drag region), `Inspector`, `FlowNode`, `TimelineLanes`, `StatusBar` |
 | `mobile` | `BottomNav`, `RecordButton`, `CaptureFrame` |
 | `class-names`, `timecode` | `cn` and `formatTimecode` |

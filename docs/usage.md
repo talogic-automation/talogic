@@ -172,12 +172,18 @@ Chakra left.
 | `NativeSelect`, `Select` with `createListCollection` | `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem` |
 | `Checkbox`, `Switch`, `RadioGroup` | `Checkbox`, `Switch`, `RadioGroup` and `RadioGroupItem`, labelled with `Label` |
 | `SegmentGroup` | `ToggleGroup type='single'` |
-| `Tabs` | `Tabs`, `TabsList` (`variant='pill'` in a panel, `'underline'` in a header), `TabsTrigger`, `TabsContent` |
+| `Tabs` | `Tabs`, `TabsList` (`variant='pill'` in a panel, `'underline'` in a header, `'outline'` for documents; `fitted`; `orientation='vertical'` on `Tabs`), `TabsTrigger` (`count`, `onClose`), `TabsContent` |
+| `TagsInput` | `TagsInput` (`validate`, `max`, `onReject`) |
+| `Combobox` | `Combobox` with `options` (eager) or `loadOptions` (lazy), `multiple` for tags, `createOption` for free text |
+| `FileUpload` dropzone over the page | `usePageDrop` and `FileDropOverlay` |
+| `FormatNumber`, `FormatByte`, `LocaleProvider` | `@talogic/i18n`: `FormatNumber`, `FormatDate`, `FormatRelativeTime`, `FormatList`, `I18nProvider` |
+| `For` | `array.map()` |
+| Icons from `react-icons` or `lucide-react` | `@talogic/icons` |
 | `Menu` | `DropdownMenu`; a right-click menu is `ContextMenu` |
 | `Popover` | `Popover` |
 | `Dialog` | `Dialog`; a confirmation that needs an answer is `AlertDialog` |
 | `Drawer` | `Sheet` from a side; on mobile, the bottom-sheet `Drawer` |
-| `Portal` | Remove it: the overlays portal themselves |
+| `Portal` | The overlays portal themselves. For your own top layer, use `Portal` |
 | `Alert` | `Alert tone='info'`, `'success'`, `'warning'` or `'danger'` |
 | `Spinner` | `Spinner`, or `Skeleton` blocks shaped like the content |
 | Chakra toaster (`createToaster`) | Mount `Toaster` once and call `toast()` from `sonner` |

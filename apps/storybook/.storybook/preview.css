@@ -4,4 +4,5 @@
 @import "@talogic/react/fonts.css";
 
 @source "../../../packages/react/src";
+@source "../../../packages/i18n/src";
 @source "../stories";
