@@ -4,6 +4,7 @@ import { DropdownMenuItem } from '../menu'
 import { BulkActionBar } from './bulk-action-bar.component'
 import { SelectAllCheckbox } from './select-all-checkbox.component'
 import { SelectableList, SelectableRow } from './selectable-list.component'
+import { SelectionHeader } from './selection-header.component'
 import { useSelection } from './selection.hook'
 
 const items = [
@@ -30,6 +31,20 @@ function Inbox ({ onOpen = () => {}, onArchive = () => {} }: { onOpen?: () => vo
             <a href={`#${item.id}`} onClick={(event) => { event.preventDefault(); onOpen() }}>{item.title}</a>
           </SelectableRow>
         ))}
+      </SelectableList>
+    </>
+  )
+}
+
+function Header () {
+  const selection = useSelection(items.map((item) => item.id))
+  const dismissed = new Set(items.filter((item) => item.dismissed).map((item) => item.id))
+
+  return (
+    <>
+      <SelectionHeader selection={selection} summary='4 invoices' filters={[{ label: 'Dismissed', match: (id) => dismissed.has(id) }]} actions={<button type='button'>Archive</button>} />
+      <SelectableList selection={selection} aria-label='Invoices'>
+        {items.map((item) => <SelectableRow key={item.id} id={item.id} label={`Select ${item.title}`}>{item.title}</SelectableRow>)}
       </SelectableList>
     </>
   )
@@ -103,6 +118,24 @@ describe('SelectableList', () => {
     await user.click(screen.getByRole('button', { name: 'Selection options' }))
     await user.click(await screen.findByRole('menuitem', { name: 'None' }))
     expect(all).not.toBeChecked()
+  })
+
+  it('keeps the header checkbox in place and shows the actions and filters on its row', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Header />)
+    const row = container.querySelector('[data-slot=selection-header]')
+    const all = screen.getByRole('checkbox', { name: 'Select all' })
+    expect(row).toHaveTextContent('4 invoices')
+
+    await user.click(screen.getByRole('button', { name: 'Selection options' }))
+    await user.click(await screen.findByRole('menuitem', { name: 'Dismissed' }))
+
+    expect(box('Invoice 2')).toBeChecked()
+    expect(box('Invoice 1')).not.toBeChecked()
+    expect(screen.getByRole('checkbox', { name: 'Select all' })).toBe(all)
+    expect(row).toContainElement(all)
+    expect(row).toContainElement(screen.getByRole('button', { name: 'Archive' }))
+    expect(row).toHaveTextContent('2 selected')
   })
 
   it('supports Space, Shift+arrows, Ctrl+A and Esc', async () => {

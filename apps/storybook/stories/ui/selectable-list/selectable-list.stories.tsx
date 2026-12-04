@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Archive, Trash2 } from 'lucide-react'
 import { useState } from 'react'
-import { Badge, BulkActionBar, Button, DropdownMenuItem, SelectableList, SelectableRow, SelectAllCheckbox, useSelection } from '@talogic/react'
+import { Badge, Button, SelectableList, SelectableRow, SelectionHeader, useSelection } from '@talogic/react'
 
 const meta = {
   title: 'Primitives/Selectable list',
@@ -14,12 +14,14 @@ interface Situation {
   id:        string
   title:     string
   dismissed: boolean
+  read:      boolean
 }
 
 const situations: Situation[] = Array.from({ length: 24 }, (_, index) => ({
   id:        `s${index + 1}`,
   title:     `Situation ${index + 1}`,
   dismissed: index % 3 === 0,
+  read:      index % 2 === 1,
 }))
 
 /**
@@ -31,20 +33,28 @@ export const Default: Story = {
   render: function Render () {
     const [items, setItems] = useState(situations)
     const selection = useSelection(items.map((item) => item.id))
+    const byId = new Map(items.map((item) => [item.id, item]))
     const remove = () => setItems((previous) => previous.filter((item) => !selection.selected.has(item.id)))
 
+    const actions = (
+      <>
+        <Button size='sm' variant='outline' onClick={remove}><Archive />Archive</Button>
+        <Button size='sm' variant='outline' onClick={remove}><Trash2 />Delete</Button>
+      </>
+    )
+
     return (
-      <div className='flex h-[420px] max-w-xl flex-col gap-2 overflow-y-auto rounded-md border p-3'>
-        <BulkActionBar selection={selection}>
-          <Button size='sm' variant='outline' onClick={remove}><Archive />Archive</Button>
-          <Button size='sm' variant='outline' onClick={remove}><Trash2 />Delete</Button>
-        </BulkActionBar>
-        <div className='flex items-center gap-2 px-3'>
-          <SelectAllCheckbox selection={selection}>
-            <DropdownMenuItem onSelect={() => selection.set(items.filter((item) => item.dismissed).map((item) => item.id))}>Dismissed</DropdownMenuItem>
-          </SelectAllCheckbox>
-          <span className='text-sm text-muted-foreground'>{items.length} situations</span>
-        </div>
+      <div className='flex h-[420px] max-w-xl flex-col overflow-y-auto rounded-md border'>
+        <SelectionHeader
+          selection={selection}
+          summary={`${items.length} situations`}
+          filters={[
+            { label: 'Read', match: (id) => byId.get(id)?.read === true },
+            { label: 'Unread', match: (id) => byId.get(id)?.read === false },
+            { label: 'Dismissed', match: (id) => byId.get(id)?.dismissed === true },
+          ]}
+          actions={actions}
+        />
         <SelectableList selection={selection} aria-label='Situations'>
           {items.map((item) => (
             <SelectableRow key={item.id} id={item.id} label={`Select ${item.title}`}>
