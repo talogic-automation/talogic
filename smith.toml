@@ -64,3 +64,6 @@ github_releases = true
 # cache = false
 # [projects.web.tasks.build]
 # depends_on = ["^build", "codegen"]
+
+[cache]
+remote = "s3://smith-cache/talogic"
