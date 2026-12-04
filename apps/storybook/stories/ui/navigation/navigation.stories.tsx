@@ -56,13 +56,29 @@ export const OutlineTabs: Story = {
           {tabs.map((tab) => <TabsTrigger key={tab} value={tab} onClose={() => { close(tab) }} closeLabel={`Close ${tab}`}><FileText />{tab}</TabsTrigger>)}
         </TabsList>
         {tabs.map((tab, index) => (
-          <TabsContent key={tab} value={tab} className='rounded-b-md border border-t-0 p-6 text-muted-foreground' bodyClassName='flex flex-col gap-2'>
+          <TabsContent key={tab} value={tab} className='rounded-md border p-6 text-muted-foreground' bodyClassName='flex flex-col gap-2'>
             {Array.from({ length: index + 1 }, (_, line) => <p key={line} className='m-0'>Line {line + 1} of {tab}.</p>)}
           </TabsContent>
         ))}
       </Tabs>
     )
   },
+}
+
+/** The same outline tabs with `flap`: the card folds up from the line, with perspective. */
+export const OutlineTabsFlap: Story = {
+  render: () => (
+    <Tabs defaultValue='brief.md'>
+      <TabsList variant='outline' flap>
+        {['brief.md', 'invoice-0412.pdf', 'run-1127.log', 'notes.txt'].map((tab) => <TabsTrigger key={tab} value={tab}><FileText />{tab}</TabsTrigger>)}
+      </TabsList>
+      {['brief.md', 'invoice-0412.pdf', 'run-1127.log', 'notes.txt'].map((tab, index) => (
+        <TabsContent key={tab} value={tab} className='rounded-md border p-6 text-muted-foreground' bodyClassName='flex flex-col gap-2'>
+          {Array.from({ length: index + 1 }, (_, line) => <p key={line} className='m-0'>Line {line + 1} of {tab}.</p>)}
+        </TabsContent>
+      ))}
+    </Tabs>
+  ),
 }
 
 /** A vertical list beside its panels, with counts. The panel slides up or down with the indicator. */
@@ -76,7 +92,7 @@ export const VerticalTabs: Story = {
             <TabsTrigger value='drafts' count={3}><FileText />Drafts</TabsTrigger>
             <TabsTrigger value='settings'><Settings />Settings</TabsTrigger>
           </TabsList>
-          {['inbox', 'drafts', 'settings'].map((tab) => <TabsContent key={tab} value={tab} className='text-muted-foreground'>The {tab} of the {variant} variant.</TabsContent>)}
+          {['inbox', 'drafts', 'settings'].map((tab) => <TabsContent key={tab} value={tab} className={variant === 'outline' ? 'rounded-md border p-4 text-muted-foreground' : 'text-muted-foreground'}>The {tab} of the {variant} variant.</TabsContent>)}
         </Tabs>
       ))}
     </div>
@@ -86,12 +102,20 @@ export const VerticalTabs: Story = {
 /** `fitted` shares the full width between the tabs. */
 export const FittedTabs: Story = {
   render: () => (
-    <Tabs defaultValue='day'>
-      <TabsList fitted>
-        {['Day', 'Week', 'Month', 'Year'].map((tab) => <TabsTrigger key={tab} value={tab.toLowerCase()}>{tab}</TabsTrigger>)}
-      </TabsList>
-      {['day', 'week', 'month', 'year'].map((tab) => <TabsContent key={tab} value={tab} className='text-muted-foreground'>The {tab} view.</TabsContent>)}
-    </Tabs>
+    <div className='flex flex-col gap-10'>
+      <Tabs defaultValue='day'>
+        <TabsList fitted>
+          {['Day', 'Week', 'Month', 'Year'].map((tab) => <TabsTrigger key={tab} value={tab.toLowerCase()}>{tab}</TabsTrigger>)}
+        </TabsList>
+        {['day', 'week', 'month', 'year'].map((tab) => <TabsContent key={tab} value={tab} className='text-muted-foreground'>The {tab} view.</TabsContent>)}
+      </Tabs>
+      <Tabs defaultValue='week'>
+        <TabsList variant='outline' fitted>
+          {['Day', 'Week', 'Month', 'Year'].map((tab) => <TabsTrigger key={tab} value={tab.toLowerCase()}>{tab}</TabsTrigger>)}
+        </TabsList>
+        {['day', 'week', 'month', 'year'].map((tab) => <TabsContent key={tab} value={tab} className='rounded-md border p-4 text-muted-foreground'>The {tab} view. The last tab reaches the end, so its corner joins the panel too.</TabsContent>)}
+      </Tabs>
+    </div>
   ),
 }
 

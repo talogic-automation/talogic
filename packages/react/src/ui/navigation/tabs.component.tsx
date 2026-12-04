@@ -1,16 +1,34 @@
 import { X } from 'lucide-react'
 import { Tabs as TabsPrimitive } from 'radix-ui'
-import { type ComponentProps, createContext, type CSSProperties, type KeyboardEvent, type RefObject, type SyntheticEvent, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { type ComponentProps, createContext, use, type CSSProperties, type KeyboardEvent, type RefObject, type SyntheticEvent, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { activeIndicatorClassName, useActiveIndicator } from '../active-indicator'
 import { cn } from '../../class-names'
 
-/** What a {@link Tabs} root tells its panels: the open tab, and the height of the panel open before the last change. */
+/** A copy of the content that an `outline` panel replaces: it grows, blurs and fades out over the new content. */
+interface TabsGhost {
+  node:     HTMLElement
+  top:      number
+  left:     number
+  width:    number
+  /** The edge (`start` or `end`) of the tab that closes, if it sits on a corner of the panel. */
+  fromEdge: string | undefined
+  /** The edge of the tab that opens, if it sits on a corner of the panel. */
+  toEdge:   string | undefined
+  /** Whether the list is vertical. */
+  vertical: boolean
+}
+
+/** What a {@link Tabs} root tells its panels: the open tab, the height of the panel open before the last change, and the content it replaces. */
 interface TabsMotion {
   active:        string | undefined
   fromHeightRef: RefObject<number | undefined>
+  ghostRef:      RefObject<TabsGhost | undefined>
 }
 
 const TabsMotionContext = createContext<TabsMotion | null>(null)
+
+/** The variant of the {@link TabsList} around a {@link TabsTrigger}. */
+const TabsVariantContext = createContext<TabsVariant>('pill')
 
 /** The smallest distance a panel travels in, in px, so a move to the next tab still reads as a slide. */
 const MIN_PANEL_SHIFT = 24
@@ -33,7 +51,8 @@ function panelShift (travel: number, listSize: number, panelSize: number, forwar
 }
 
 /**
- * The Tabs root. When the active tab changes, the content of the new panel slides in with the indicator, from the
+ * The Tabs root. With an `outline` list, the old content grows, blurs and fades out while the new content grows
+ * into focus in its place. With the other lists, when the active tab changes, the content of the new panel slides in with the indicator, from the
  * side the indicator came from. It travels further than the indicator, in proportion to the size of the panel, so
  * it moves faster, like a parallax. The panel frame stays in place and grows or shrinks from the old panel's height
  * to the new one's in the same time. The first panel does not move. Reduced motion
@@ -45,8 +64,9 @@ function panelShift (travel: number, listSize: number, panelSize: number, forwar
 export function Tabs ({ className, style, children, value, defaultValue, onValueChange, orientation = 'horizontal', ...props }: ComponentProps<typeof TabsPrimitive.Root>) {
   const rootRef = useRef<HTMLDivElement>(null)
   const currentRef = useRef(value ?? defaultValue)
-  const [shift, setShift] = useState<number>()
+  const [shift, setShift] = useState<{ size: number, direction: 'x' | 'y' | 'z' }>()
   const fromHeightRef = useRef<number>(undefined)
+  const ghostRef = useRef<TabsGhost>(undefined)
   const [active, setActive] = useState(value ?? defaultValue)
 
   const follow = useCallback((next: string) => {
@@ -57,24 +77,33 @@ export function Tabs ({ className, style, children, value, defaultValue, onValue
     currentRef.current = next
     setActive(next)
     if (!root || !from || !to || from === to) return
-    fromHeightRef.current = root.querySelector<HTMLElement>('[data-slot=tabs-content][data-state=active]')?.offsetHeight
+    // The old panel is the one the old tab controls. Radix can mark the new panel active before this runs.
+    const old = root.ownerDocument.getElementById(from.getAttribute('aria-controls') ?? '')
+    fromHeightRef.current = old?.offsetHeight
     const vertical = orientation === 'vertical'
     const list = root.querySelector<HTMLElement>('[data-slot=tabs-list]')
+    if (list?.dataset.variant === 'outline') {
+      const body = old?.querySelector<HTMLElement>(':scope > [data-slot=tabs-content-body]')
+      // The old content grows past the panel and blurs out, while the new content grows into focus in its place.
+      ghostRef.current = old && body ? { node: body.cloneNode(true) as HTMLElement, top: body.offsetTop, left: body.offsetLeft, width: body.offsetWidth, fromEdge: from.dataset.edge, toEdge: to.dataset.edge, vertical } : undefined
+      setShift({ size: 0, direction: 'z' })
+
+      return
+    }
     const travel = vertical ? to.offsetTop - from.offsetTop : to.offsetLeft - from.offsetLeft
     const forward = triggers.indexOf(to) > triggers.indexOf(from)
-    setShift(panelShift(travel, (vertical ? list?.offsetHeight : list?.offsetWidth) ?? 0, vertical ? root.offsetHeight : root.offsetWidth, forward))
+    setShift({ size: panelShift(travel, (vertical ? list?.offsetHeight : list?.offsetWidth) ?? 0, vertical ? root.offsetHeight : root.offsetWidth, forward), direction: vertical ? 'y' : 'x' })
   }, [orientation])
 
-  useEffect(() => {
-    if (value !== undefined && value !== currentRef.current) follow(value)
-  }, [value, follow])
+  // A controlled change must read the old panel before React updates the page, so it runs during the render.
+  if (value !== undefined && value !== currentRef.current) follow(value)
 
   return (
     <TabsPrimitive.Root
       ref={rootRef}
       data-slot='tabs'
-      data-direction={shift === undefined ? undefined : (orientation === 'vertical' ? 'y' : 'x')}
-      style={shift === undefined ? style : { ...style, '--tab-shift': `${String(shift)}px` } as CSSProperties}
+      data-direction={shift?.direction}
+      style={shift === undefined ? style : { ...style, '--tab-shift': `${String(shift.size)}px` } as CSSProperties}
       value={value}
       defaultValue={defaultValue}
       orientation={orientation}
@@ -85,7 +114,7 @@ export function Tabs ({ className, style, children, value, defaultValue, onValue
       className={cn('group/tabs flex gap-3 data-[orientation=horizontal]:flex-col has-[>[data-slot=tabs-list][data-variant=outline]]:gap-0', className)}
       {...props}
     >
-      <TabsMotionContext value={{ active, fromHeightRef }}>{children}</TabsMotionContext>
+      <TabsMotionContext value={{ active, fromHeightRef, ghostRef }}>{children}</TabsMotionContext>
     </TabsPrimitive.Root>
   )
 }
@@ -103,12 +132,17 @@ export interface TabsListProps extends ComponentProps<typeof TabsPrimitive.List>
   variant?: TabsVariant
   /** Stretches the list to its container and shares the width equally between the tabs. */
   fitted?:  boolean
+  /**
+   * Folds an `outline` card up from the panel's line, with perspective, instead of growing it out of the line.
+   * A vertical list always grows its cards. Other variants ignore it.
+   */
+  flap?:    boolean
 }
 
 const listVariantClassName: Record<TabsVariant, string> = {
   pill:      'gap-0.5 rounded-md bg-muted p-[3px]',
   underline: 'w-full gap-5 border-b data-[orientation=vertical]:w-auto data-[orientation=vertical]:gap-1 data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-e',
-  outline:   'w-full gap-1 border-b data-[orientation=vertical]:w-auto data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-e',
+  outline:   'z-1 w-full gap-1 data-[orientation=vertical]:w-auto',
 }
 
 const indicatorVariantClassName: Record<TabsVariant, string> = {
@@ -117,22 +151,19 @@ const indicatorVariantClassName: Record<TabsVariant, string> = {
     'bg-brand group-data-[orientation=horizontal]/tabs-list:top-auto group-data-[orientation=horizontal]/tabs-list:-bottom-px group-data-[orientation=horizontal]/tabs-list:h-0.5',
     'group-data-[orientation=vertical]/tabs-list:left-auto group-data-[orientation=vertical]/tabs-list:-end-px group-data-[orientation=vertical]/tabs-list:w-0.5',
   ].join(' '),
-  // The accent is the card's own 2 px border, on the edge across from the panel, so it follows the rounded corners.
-  outline: [
-    'border bg-background',
-    'group-data-[orientation=horizontal]/tabs-list:h-[calc(var(--indicator-height)+1px)] group-data-[orientation=horizontal]/tabs-list:rounded-t-md group-data-[orientation=horizontal]/tabs-list:border-b-0 group-data-[orientation=horizontal]/tabs-list:border-t-2 group-data-[orientation=horizontal]/tabs-list:border-t-brand',
-    'group-data-[orientation=vertical]/tabs-list:w-[calc(var(--indicator-width)+1px)] group-data-[orientation=vertical]/tabs-list:rounded-s-md group-data-[orientation=vertical]/tabs-list:border-e-0 group-data-[orientation=vertical]/tabs-list:border-s-2 group-data-[orientation=vertical]/tabs-list:border-s-brand',
-  ].join(' '),
+  // Each outline tab draws its own card (see outlineTabClassName), so the list has no sliding indicator.
+  outline: 'hidden',
 }
 
 /**
  * The row of {@link TabsTrigger}s, or the column in a vertical {@link Tabs}. One indicator slides to the active tab
- * and takes its size: the raised background of `pill`, the brand line of `underline`, or the card of `outline`.
+ * and takes its size: the raised background of `pill` or the brand line of `underline`. An `outline` tab raises its
+ * own card instead.
  *
- * @param props - `variant`, `fitted` and Radix Tabs list props.
+ * @param props - `variant`, `fitted`, `flap` and Radix Tabs list props.
  * @returns The tab list.
  */
-export function TabsList ({ className, variant = 'pill', fitted = false, children, ...props }: TabsListProps) {
+export function TabsList ({ className, variant = 'pill', fitted = false, flap = false, children, ...props }: TabsListProps) {
   const indicator = useActiveIndicator<HTMLDivElement>('[data-slot=tabs-trigger][data-state=active]')
 
   return (
@@ -140,6 +171,7 @@ export function TabsList ({ className, variant = 'pill', fitted = false, childre
       ref={indicator}
       data-slot='tabs-list'
       data-variant={variant}
+      data-motion={flap ? 'flap' : 'raise'}
       className={cn(
         'group/tabs-list group/indicator relative inline-flex w-fit items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
         listVariantClassName[variant],
@@ -149,10 +181,34 @@ export function TabsList ({ className, variant = 'pill', fitted = false, childre
       {...props}
     >
       <span aria-hidden='true' data-slot='tabs-indicator' className={cn(activeIndicatorClassName, indicatorVariantClassName[variant])} />
-      {children}
+      <TabsVariantContext value={variant}>{children}</TabsVariantContext>
     </TabsPrimitive.List>
   )
 }
+
+/**
+ * The card of an `outline` tab, drawn by its `before` element. The active card grows out of the panel's top line
+ * (or start line, in a vertical list); its corners round as it grows, and its brand accent fades in.
+ * The card that loses the selection does the same in reverse and sinks back into the line. The card covers the
+ * line under the tab by 1 px, so the tab joins the panel. An outline tab has no focus ring: focus also selects the
+ * tab, so the raised card shows where the focus is.
+ */
+const outlineTabClassName = [
+  'isolate before:absolute before:-z-10 before:rounded-none before:border before:border-border before:bg-background',
+  'before:transition-[top,inset-inline-start,border-width,transform,border-radius,border-top-color,border-inline-start-color,bottom,inset-inline-end] before:duration-250 motion-reduce:before:transition-none',
+  // The card covers the line under the tab from the first frame of its rise to the last frame of its fall.
+  'before:[transition-timing-function:var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),step-end,step-end]',
+  'data-[state=active]:before:[transition-timing-function:var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),step-start,step-start]',
+  'data-[orientation=horizontal]:before:inset-x-0 data-[orientation=horizontal]:before:bottom-0 data-[orientation=horizontal]:before:top-full data-[orientation=horizontal]:before:border-y-0',
+  'data-[orientation=horizontal]:data-[state=active]:before:top-0 data-[orientation=horizontal]:data-[state=active]:before:-bottom-px data-[orientation=horizontal]:data-[state=active]:before:border-t-2 data-[orientation=horizontal]:data-[state=active]:before:rounded-t-md data-[orientation=horizontal]:data-[state=active]:before:border-t-brand',
+  'data-[orientation=vertical]:before:inset-y-0 data-[orientation=vertical]:before:end-0 data-[orientation=vertical]:before:start-full data-[orientation=vertical]:before:border-x-0',
+  'data-[orientation=vertical]:data-[state=active]:before:start-0 data-[orientation=vertical]:data-[state=active]:before:-end-px data-[orientation=vertical]:data-[state=active]:before:border-s-2 data-[orientation=vertical]:data-[state=active]:before:rounded-s-md data-[orientation=vertical]:data-[state=active]:before:border-s-brand',
+  // With `flap`, a horizontal card folds up from the line, with perspective, instead of growing.
+  'data-[orientation=horizontal]:[perspective:300px] data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:top-0! data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:bottom-0! data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:data-[state=active]:before:-bottom-px! data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:border-t-2! data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:origin-bottom',
+  'data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:[transform:rotateX(90deg)] data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:data-[state=active]:before:[transform:rotateX(0deg)]',
+  // A tab on the panel's rounded corner continues that corner, so its outer corner is round from the start.
+  'data-[edge=start]:before:rounded-ss-md data-[edge=end]:data-[orientation=horizontal]:before:rounded-se-md data-[edge=end]:data-[orientation=vertical]:before:rounded-es-md',
+].join(' ')
 
 /** Props of {@link TabsTrigger}. */
 export interface TabsTriggerProps extends ComponentProps<typeof TabsPrimitive.Trigger> {
@@ -184,8 +240,22 @@ function holdEvent (event: SyntheticEvent): void {
  * @returns The tab.
  */
 export function TabsTrigger ({ className, count, onClose, closeLabel = 'Close tab', onKeyDown, children, value, ...props }: TabsTriggerProps) {
+  const variant = use(TabsVariantContext)
+  const edgeRef = useCallback((node: HTMLButtonElement | null) => {
+    if (!node || variant !== 'outline') return
+    const list = node.parentElement
+    const vertical = node.dataset.orientation === 'vertical'
+    const start = vertical ? node.offsetTop : node.offsetLeft
+    const size = vertical ? node.offsetHeight : node.offsetWidth
+    const listSize = (vertical ? list?.clientHeight : list?.clientWidth) ?? 0
+    if (start <= 0) node.dataset.edge = 'start'
+    else if (listSize > 0 && start + size >= listSize - 1) node.dataset.edge = 'end'
+    else delete node.dataset.edge
+  }, [variant])
+
   return (
     <TabsPrimitive.Trigger
+      ref={edgeRef}
       data-slot='tabs-trigger'
       data-value={value}
       value={value}
@@ -207,7 +277,8 @@ export function TabsTrigger ({ className, count, onClose, closeLabel = 'Close ta
         'group-data-[variant=pill]/tabs-list:h-[calc(var(--control-h)-6px)] group-data-[variant=pill]/tabs-list:rounded-sm group-data-[variant=pill]/tabs-list:px-3 group-data-[variant=pill]/tabs-list:text-[13px]',
         'group-data-[variant=underline]/tabs-list:py-2.5 group-data-[variant=underline]/tabs-list:text-sm',
         'group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:justify-start group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:px-3 group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:py-2',
-        'group-data-[variant=outline]/tabs-list:h-(--control-h) group-data-[variant=outline]/tabs-list:rounded-t-md group-data-[variant=outline]/tabs-list:focus-visible:ring-inset group-data-[variant=outline]/tabs-list:px-3.5 group-data-[variant=outline]/tabs-list:text-sm group-data-[variant=outline]/tabs-list:data-[orientation=vertical]:justify-start',
+        'group-data-[variant=outline]/tabs-list:h-(--control-h) group-data-[variant=outline]/tabs-list:rounded-t-md group-data-[variant=outline]/tabs-list:focus-visible:ring-0 group-data-[variant=outline]/tabs-list:px-3.5 group-data-[variant=outline]/tabs-list:text-sm group-data-[variant=outline]/tabs-list:data-[orientation=vertical]:justify-start',
+        variant === 'outline' && outlineTabClassName,
         className,
       )}
       {...props}
@@ -243,6 +314,70 @@ export function TabsTrigger ({ className, count, onClose, closeLabel = 'Close ta
   )
 }
 
+/** The corner radius properties of a panel frame: top left, top right, bottom right, bottom left. */
+const cornerProperties = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'] as const
+
+/**
+ * Finds the panel corner that an edge tab sits on.
+ *
+ * @param edge - The edge of the tab, `start` or `end`, or undefined for a tab inside the list.
+ * @param vertical - Whether the list is vertical.
+ * @param rtl - Whether the text runs right to left.
+ * @returns The index of the corner in {@link cornerProperties}, or undefined.
+ */
+function edgeCorner (edge: string | undefined, vertical: boolean, rtl: boolean): number | undefined {
+  if (edge === 'start') return rtl ? 1 : 0
+  if (edge !== 'end') return undefined
+  if (vertical) return rtl ? 2 : 3
+
+  return rtl ? 0 : 1
+}
+
+/**
+ * Moves the corners of a new `outline` panel frame from where the old frame had them. Each tab has its own frame, so
+ * the new frame would otherwise show its final corners at once. The corner under a rising edge tab squares fast, while
+ * the tab grows from it. The corner under a sinking edge tab rounds only as the tab reaches the line.
+ *
+ * @param frame - The frame of the new panel.
+ * @param ghost - The edges of the tabs that close and open.
+ */
+function easeCorners (frame: HTMLElement, ghost: TabsGhost): void {
+  const style = getComputedStyle(frame)
+  const rtl = style.direction === 'rtl'
+  const radius = Math.max(...cornerProperties.map((property) => Number(style[property].replace('px', ''))))
+  const closes = edgeCorner(ghost.fromEdge, ghost.vertical, rtl)
+  const opens = edgeCorner(ghost.toEdge, ghost.vertical, rtl)
+  if (radius === 0 || closes === opens) return
+  const round = `${String(radius)}px`
+  const ease = (index: number | undefined, from: string, to: string, timing: KeyframeAnimationOptions) => {
+    const property = index === undefined ? undefined : cornerProperties[index]
+    if (property) frame.animate([{ [property]: from }, { [property]: to }], timing)
+  }
+  ease(closes, '0px', round, { delay: 150, duration: 100, easing: 'ease-out', fill: 'backwards' })
+  ease(opens, round, '0px', { duration: 80, easing: 'ease-out' })
+}
+
+/**
+ * Shows the content that an `outline` panel replaced on top of the new content, then grows it to 110 %, blurs it and
+ * fades it out, as the new content grows from 90 % into focus. The copy is inert and leaves the page when it ends.
+ *
+ * @param frame - The frame of the new panel.
+ * @param ghost - The copy of the old content and its place in its own frame.
+ */
+function pushOut (frame: HTMLElement, ghost: TabsGhost): void {
+  for (const old of frame.querySelectorAll('[data-slot=tabs-content-ghost]')) old.remove()
+  const { node } = ghost
+  node.dataset.slot = 'tabs-content-ghost'
+  node.inert = true
+  node.setAttribute('aria-hidden', 'true')
+  Object.assign(node.style, { position: 'absolute', top: `${String(ghost.top)}px`, left: `${String(ghost.left)}px`, width: `${String(ghost.width)}px`, animation: 'none', pointerEvents: 'none' })
+  frame.append(node)
+  easeCorners(frame, ghost)
+  const exit = node.animate([{ opacity: 1, scale: 1, filter: 'blur(0)' }, { opacity: 0, scale: 1.1, filter: 'blur(4px)' }], { duration: 250, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'forwards' })
+  exit.addEventListener('finish', () => { node.remove() })
+  exit.addEventListener('cancel', () => { node.remove() })
+}
+
 /** Props of {@link TabsContent}. */
 export interface TabsContentProps extends ComponentProps<typeof TabsPrimitive.Content> {
   /** Classes for the content inside the panel: its layout, such as `flex flex-col gap-4`. `className` styles the frame. */
@@ -253,13 +388,14 @@ export interface TabsContentProps extends ComponentProps<typeof TabsPrimitive.Co
  * The panel of one tab. The panel itself (its frame, from `className`) stays in place and eases from the old panel's
  * height to its own. After a change, its content
  * slides in with the indicator (see {@link Tabs}) and is clipped by the frame. With the `outline` list, the panel
- * joins the list with no gap, so give it the side and bottom borders.
+ * joins the list with no gap, so give it a full border and rounded corners (`rounded-md border`): the open tab
+ * rises out of its top line, and the panel corner under the first or last tab turns square while that tab is open.
  *
  * @param props - `bodyClassName` and Radix Tabs content props.
  * @returns The panel.
  */
 export function TabsContent ({ className, bodyClassName, children, ...props }: TabsContentProps) {
-  const motion = useContext(TabsMotionContext)
+  const motion = use(TabsMotionContext)
   const frameRef = useRef<HTMLDivElement>(null)
   const isActive = motion?.active === props.value
 
@@ -275,7 +411,11 @@ export function TabsContent ({ className, bodyClassName, children, ...props }: T
     motion.fromHeightRef.current = undefined
     if (typeof frame.animate !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
+    const ghost = motion.ghostRef.current
+    motion.ghostRef.current = undefined
+
     function grow (to: number): void {
+      if (frame && ghost) pushOut(frame, ghost)
       if (frame && Math.abs(to - (from ?? to)) >= 1) frame.animate(
         [{ minHeight: `${String(from)}px`, maxHeight: `${String(from)}px` }, { minHeight: `${String(to)}px`, maxHeight: `${String(to)}px` }],
         { duration: 250, easing: 'cubic-bezier(0.2, 0, 0, 1)' },
@@ -298,11 +438,20 @@ export function TabsContent ({ className, bodyClassName, children, ...props }: T
   }, [isActive, motion])
 
   return (
-    <TabsPrimitive.Content ref={frameRef} data-slot='tabs-content' className={cn('flex-1 overflow-clip outline-none', className)} {...props}>
+    <TabsPrimitive.Content
+      ref={frameRef} data-slot='tabs-content' className={cn(
+        'relative flex-1 overflow-clip outline-none',
+        // The tab on a rounded corner of the panel joins it there, so that corner turns square while the tab is open.
+        'group-has-[[data-variant=outline]>[data-state=active][data-edge=start]]/tabs:rounded-ss-none',
+        'group-data-[orientation=horizontal]/tabs:group-has-[[data-variant=outline]>[data-state=active][data-edge=end]]/tabs:rounded-se-none',
+        'group-data-[orientation=vertical]/tabs:group-has-[[data-variant=outline]>[data-state=active][data-edge=end]]/tabs:rounded-es-none',
+        className,
+      )} {...props}
+    >
       <div
         data-slot='tabs-content-body'
         className={cn(
-          'group-data-[direction=x]/tabs:animate-tab-in-x group-data-[direction=y]/tabs:animate-tab-in-y motion-reduce:animate-none',
+          'group-data-[direction=x]/tabs:animate-tab-in-x group-data-[direction=y]/tabs:animate-tab-in-y group-data-[direction=z]/tabs:animate-tab-in-z motion-reduce:animate-none',
           bodyClassName,
         )}
       >
