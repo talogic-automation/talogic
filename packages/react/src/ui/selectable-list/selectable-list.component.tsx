@@ -130,7 +130,7 @@ export function SelectableRow ({ id, label, className, children, onClickCapture,
       tabIndex={activeId === id ? 0 : -1}
       className={cn(
         'flex items-center gap-3 border-b px-3 py-2.5 outline-none transition-colors hover:bg-muted/60',
-        'focus-visible:ring-3 focus-visible:ring-ring/25 focus-visible:ring-inset data-[state=selected]:bg-muted',
+        'focus-visible:shadow-[inset_3px_0_0_var(--brand)] focus-visible:bg-foreground/6 data-[state=selected]:bg-muted data-[state=selected]:focus-visible:bg-foreground/10',
         selection.count > 0 && 'cursor-pointer',
         className,
       )}

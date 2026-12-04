@@ -272,12 +272,15 @@ export function TabsTrigger ({ className, count, onClose, closeLabel = 'Close ta
       }}
       className={cn(
         'group/tab relative inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-medium text-muted-foreground outline-none',
-        'hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4',
+        'hover:text-foreground disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4',
         'transition-colors duration-150 data-[state=active]:text-foreground motion-reduce:transition-none',
+        // Keyboard focus fades the accent up from the edge that holds the indicator into the tab.
+        'focus-visible:bg-linear-to-t focus-visible:from-brand/30 focus-visible:to-transparent',
+        'group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:focus-visible:bg-linear-to-l rtl:group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:focus-visible:bg-linear-to-r',
         'group-data-[variant=pill]/tabs-list:h-[calc(var(--control-h)-6px)] group-data-[variant=pill]/tabs-list:rounded-sm group-data-[variant=pill]/tabs-list:px-3 group-data-[variant=pill]/tabs-list:text-[13px]',
         'group-data-[variant=underline]/tabs-list:py-2.5 group-data-[variant=underline]/tabs-list:text-sm',
         'group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:justify-start group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:px-3 group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:py-2',
-        'group-data-[variant=outline]/tabs-list:h-(--control-h) group-data-[variant=outline]/tabs-list:rounded-t-md group-data-[variant=outline]/tabs-list:focus-visible:ring-0 group-data-[variant=outline]/tabs-list:px-3.5 group-data-[variant=outline]/tabs-list:text-sm group-data-[variant=outline]/tabs-list:data-[orientation=vertical]:justify-start',
+        'group-data-[variant=outline]/tabs-list:h-(--control-h) group-data-[variant=outline]/tabs-list:rounded-t-md group-data-[variant=outline]/tabs-list:focus-visible:bg-none group-data-[variant=outline]/tabs-list:px-3.5 group-data-[variant=outline]/tabs-list:text-sm group-data-[variant=outline]/tabs-list:data-[orientation=vertical]:justify-start',
         variant === 'outline' && outlineTabClassName,
         className,
       )}
