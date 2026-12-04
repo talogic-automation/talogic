@@ -2,10 +2,10 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs.component'
 
-function Documents ({ onClose = () => {}, orientation }: { onClose?: () => void, orientation?: 'horizontal' | 'vertical' }) {
+function Documents ({ onClose = () => {}, orientation, variant = 'pill' }: { onClose?: () => void, orientation?: 'horizontal' | 'vertical', variant?: 'pill' | 'outline' }) {
   return (
     <Tabs defaultValue='brief' orientation={orientation}>
-      <TabsList variant='outline'>
+      <TabsList variant={variant}>
         <TabsTrigger value='brief'>Brief</TabsTrigger>
         <TabsTrigger value='runs' count={3}>Runs</TabsTrigger>
         <TabsTrigger value='notes' onClose={onClose}>Notes</TabsTrigger>
@@ -30,6 +30,22 @@ describe('Tabs', () => {
 
     await userEvent.click(screen.getByRole('tab', { name: 'Brief' }))
     expect(root?.style.getPropertyValue('--tab-shift')).toBe('-24px')
+  })
+
+  it('grows the new outline content into focus in place', async () => {
+    render(<Documents variant='outline' />)
+    const root = screen.getByRole('tablist').closest<HTMLElement>('[data-slot=tabs]')
+
+    await userEvent.click(screen.getByRole('tab', { name: /Notes/ }))
+
+    expect(root).toHaveAttribute('data-direction', 'z')
+    expect(screen.getByRole('tab', { name: 'Brief' })).toHaveAttribute('data-edge', 'start')
+  })
+
+  it('raises the outline card unless the list asks for a flap', () => {
+    render(<Documents variant='outline' />)
+
+    expect(screen.getByRole('tablist')).toHaveAttribute('data-motion', 'raise')
   })
 
   it('shows one panel at a time and keeps the frame still', async () => {
