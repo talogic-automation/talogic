@@ -12,9 +12,9 @@ type Story = StoryObj<typeof meta>
 /**
  * Every focus mark in one place. Click into the page, then press Tab to move through it: a mouse click shows only the
  * short press tint, and the keyboard shows the focus. Buttons grow a tint of their label colour. Borderless buttons
- * add a thin outline, outline buttons a darker border and filled buttons a raised shadow. Pill and underline tabs
- * show a ring, and an outline tab card fades from the accent at its cap into the card colour. The checkbox gets a
- * soft halo.
+ * add a thin outline, outline buttons a darker border and filled buttons a ring. A pill tab shows a ring, an
+ * underline tab a soft brand tint, and an outline tab card fades from the accent at its cap into the card colour.
+ * The checkbox gets a soft halo.
  */
 export const States: Story = {
   render: () => (

@@ -6,7 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
  *
  * Hover, focus and press show a state layer instead of a ring: a tint of the label colour (8 %, 12 %, 16 %) that grows
  * in over the button. Keyboard focus adds a mark where the tint alone is weak: a thin outline on borderless buttons,
- * a darker border on outline buttons, a raised shadow on filled ones and a soft brand tint behind a link.
+ * a darker border on outline buttons, a ring around filled ones and a soft brand tint behind a link.
  */
 export const buttonVariants = cva(
   [
@@ -21,11 +21,11 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:     'bg-primary text-primary-foreground shadow-xs focus-visible:shadow-md',
-        secondary:   'bg-secondary text-secondary-foreground focus-visible:shadow-md',
+        default:     'bg-primary text-primary-foreground shadow-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        secondary:   'bg-secondary text-secondary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         outline:     'border-input bg-background text-foreground shadow-xs focus-visible:border-foreground/70',
         ghost:       'bg-transparent text-foreground focus-visible:border-foreground/50',
-        destructive: 'bg-destructive text-destructive-foreground shadow-xs focus-visible:shadow-md',
+        destructive: 'bg-destructive text-destructive-foreground shadow-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         link:        'bg-transparent text-brand-text underline underline-offset-3 before:hidden focus-visible:rounded-sm focus-visible:bg-brand-soft focus-visible:decoration-2',
       },
       size: {

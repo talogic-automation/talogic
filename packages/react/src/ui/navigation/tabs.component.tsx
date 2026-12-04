@@ -276,8 +276,8 @@ export function TabsTrigger ({ className, count, onClose, closeLabel = 'Close ta
         'group/tab relative inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-medium text-muted-foreground outline-none',
         'hover:text-foreground disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4',
         'transition-colors duration-150 data-[state=active]:text-foreground motion-reduce:transition-none',
-        // Pill and underline tabs show a ring on keyboard focus. An outline card shows a gradient instead.
-        'focus-visible:ring-2 focus-visible:ring-ring group-data-[variant=outline]/tabs-list:focus-visible:ring-0',
+        // Keyboard focus: a ring on a pill tab, a soft brand tint behind an underline tab, a gradient on an outline card.
+        'group-data-[variant=pill]/tabs-list:focus-visible:ring-2 group-data-[variant=pill]/tabs-list:focus-visible:ring-ring group-data-[variant=underline]/tabs-list:focus-visible:bg-brand-soft',
         'group-data-[variant=pill]/tabs-list:h-[calc(var(--control-h)-6px)] group-data-[variant=pill]/tabs-list:rounded-sm group-data-[variant=pill]/tabs-list:px-3 group-data-[variant=pill]/tabs-list:text-[13px]',
         'group-data-[variant=underline]/tabs-list:rounded-sm group-data-[variant=underline]/tabs-list:py-2.5 group-data-[variant=underline]/tabs-list:text-sm',
         'group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:justify-start group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:px-3 group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:py-2',
