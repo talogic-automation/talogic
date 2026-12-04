@@ -72,14 +72,24 @@ export function AppShellHeader ({ children, className }: AppShellPartProps) {
 }
 
 /**
+ * The body scrolls with padding. When it holds a {@link SplitView}, it stops its own scroll and padding, so each pane
+ * of the view scrolls on its own and the view fills the body.
+ */
+const bodyClassName = [
+  'flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-6 [scrollbar-gutter:stable] [&>*]:shrink-0',
+  'has-[>[data-slot=split-view]]:gap-0 has-[>[data-slot=split-view]]:overflow-hidden has-[>[data-slot=split-view]]:p-0',
+].join(' ')
+
+/**
  * The scrolling content of a page in an {@link AppShell}. With it, the page area stops scrolling as a whole, so an
- * {@link AppShellHeader} above it and the shell's status bar below it stay in view.
+ * {@link AppShellHeader} above it and the shell's status bar below it stay in view. With a {@link SplitView} as its
+ * child, the body does not scroll: each pane of the view scrolls on its own.
  *
  * @param props - The content.
  * @returns The scrolling area.
  */
 export function AppShellBody ({ children, className }: AppShellPartProps) {
-  return <div data-slot='app-shell-body' className={cn('flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-6 [scrollbar-gutter:stable] [&>*]:shrink-0', className)}>{children}</div>
+  return <div data-slot='app-shell-body' className={cn(bodyClassName, className)}>{children}</div>
 }
 
 /** Props of {@link AppShell}. */
