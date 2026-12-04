@@ -45,7 +45,7 @@ export const Tables: Story = {
 export const Accordions: Story = {
   render: () => (
     <Accordion type='single' collapsible defaultValue='data' className='max-w-md'>
-      <AccordionItem value='data'><AccordionTrigger>Where does my data live?</AccordionTrigger><AccordionContent>In your own storage. Talogic products write to your bucket or database.</AccordionContent></AccordionItem>
+      <AccordionItem value='data'><AccordionTrigger>Where does my data live?</AccordionTrigger><AccordionContent>In your own storage. talogic products write to your bucket or database.</AccordionContent></AccordionItem>
       <AccordionItem value='onprem'><AccordionTrigger>Can I run it on-premises?</AccordionTrigger><AccordionContent>Yes. Every engine runs in Docker.</AccordionContent></AccordionItem>
     </Accordion>
   ),

@@ -1,6 +1,6 @@
-# Use the Talogic components in a product
+# Use the talogic components in a product
 
-This guide sets up a product (pargic, daygic, ingic, loregic, loomgic or the website) to use the Talogic design
+This guide sets up a product (pargic, daygic, ingic, loregic, loomgic or the website) to use the talogic design
 system. The last part replaces Chakra UI in an app that uses it today, such as the pargic Studio and portal.
 
 The package is `@talogic/react`, public on the npm registry. It needs no token or registry setting.
@@ -129,7 +129,7 @@ the talogic repo. Each story has the code that renders it.
 ## 5. Replace Chakra UI
 
 pargic Studio uses Chakra UI v3 in about 375 files, with its own theme in `src/shared/pargic-theme`. Replace it
-slice by slice, not in one change. Chakra and the Talogic components can run side by side while you move.
+slice by slice, not in one change. Chakra and the talogic components can run side by side while you move.
 
 ### Step 1: run both side by side
 
@@ -157,7 +157,7 @@ change only the imports and markup, and keep behaviour and tests the same. Testi
 label, so most tests stay as they are. Remove the `ChakraProvider` wrapper from a test once its subject has no
 Chakra left.
 
-| Chakra UI | Talogic |
+| Chakra UI | talogic |
 |---|---|
 | `Box`, `Flex`, `Stack`, `HStack`, `VStack`, `Grid`, `SimpleGrid`, `Group`, `ButtonGroup` | A `div` (or a semantic element) with Tailwind classes: `flex gap-2`, `flex flex-col gap-4`, `grid grid-cols-3 gap-4` |
 | `Text`, `Heading`, `Code`, `List` | `p`, `span`, `h1` to `h4`, `code`, `ul` with `type-h1` to `type-h4`, `type-lead`, `text-[13px]`, `font-mono` |
@@ -227,7 +227,7 @@ Example:
 
 ### Step 3: move the theme and the shell
 
-1. Replace the pargic theme tokens with the Talogic tokens. pargic takes the family orange; `tokens.css` already
+1. Replace the pargic theme tokens with the talogic tokens. pargic takes the family orange; `tokens.css` already
    holds it, so `pargic-theme` has nothing left to own except Studio-only parts (such as the canvas colours).
    Keep those as a `.style.ts` file in the slice that draws the canvas.
 2. Replace the portal shell with `AppShell` and `ProductSwitcher`, and the Studio window chrome with `TitleBar`,

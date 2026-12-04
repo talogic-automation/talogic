@@ -31,7 +31,7 @@ export function SiteFooter ({ tagline, columns, legal, className }: SiteFooterPr
         <div className='col-span-2 flex flex-col gap-3'>
           <span className='flex items-center gap-2'>
             <ProductLogo product='talogic' alt='' className='size-7' />
-            <span className='font-display text-xl font-extrabold tracking-tight'>Talogic</span>
+            <span className='font-display text-xl font-extrabold tracking-tight'>talogic</span>
           </span>
           {tagline && <p className='m-0 max-w-[300px] text-[13px] text-muted-foreground'>{tagline}</p>}
         </div>

@@ -1,7 +1,7 @@
 {
   "name": "@talogic/icons",
   "version": "0.0.0",
-  "description": "Talogic duotone icons for React: one tree-shakable component per icon, brand and current-colour tones, themed with CSS variables.",
+  "description": "talogic duotone icons for React: one tree-shakable component per icon, brand and current-colour tones, themed with CSS variables.",
   "keywords": [
     "talogic",
     "icons",

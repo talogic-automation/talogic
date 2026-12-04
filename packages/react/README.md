@@ -1,8 +1,8 @@
 # @talogic/react
 
-The Talogic design system in React: design tokens for Tailwind CSS v4 and shadcn/ui, the shadcn/ui primitives
+The talogic design system in React: design tokens for Tailwind CSS v4 and shadcn/ui, the shadcn/ui primitives
 drawn with those tokens, and patterns for each surface of the product family. The source design is the approved
-"Talogic Component System" canvas.
+"talogic Component System" canvas.
 
 **[Read the usage guide](docs/usage.md)** for the install, the setup of a product, and how to
 replace Chakra UI. The Storybook, with every component, is at https://talogic-automation.github.io/talogic/.
@@ -61,7 +61,7 @@ Every switch is an attribute or a class, on `<html>` for a whole app or on any e
 Menus, dialogs and toasts render in a portal under `<body>`, so they follow the switches on `<html>`.
 
 Tokens use the shadcn/ui variable names (`--background`, `--primary`, `--muted-foreground`, `--sidebar-*`,
-`--chart-1` to `--chart-5`) plus Talogic roles (`--brand`, `--brand-text`, `--brand-soft`, `--canvas`, the status
+`--chart-1` to `--chart-5`) plus talogic roles (`--brand`, `--brand-text`, `--brand-soft`, `--canvas`, the status
 colours and their `-soft` backgrounds). The family palette replaces the default Tailwind colours, so `bg-pink-500`
 and `text-orange-700` are family steps. Fonts: DM Sans for headlines (`font-display`, `type-display`, `type-h1`,
 `type-h2`), Inter for content (`font-sans`), Fira Code for code (`font-mono`).

@@ -5,11 +5,11 @@ import { Textarea } from './textarea.component'
 
 describe('Field', () => {
   it('labels the control and describes it with the hint', () => {
-    render(<Field label='Start URL' hint='Pargic opens this page first.'><Input /></Field>)
+    render(<Field label='Start URL' hint='pargic opens this page first.'><Input /></Field>)
 
     const input = screen.getByRole('textbox', { name: 'Start URL' })
 
-    expect(input).toHaveAccessibleDescription('Pargic opens this page first.')
+    expect(input).toHaveAccessibleDescription('pargic opens this page first.')
     expect(input).not.toHaveAttribute('aria-invalid')
   })
 

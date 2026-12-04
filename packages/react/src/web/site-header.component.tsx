@@ -32,7 +32,7 @@ export interface SiteHeaderProps {
   nav:        readonly SiteNavEntry[]
   /** The actions at the end, such as Sign in and Talk to us. */
   actions?:   ReactNode
-  /** The brand at the start. Default the Talogic symbol and name, linking home. */
+  /** The brand at the start. Default the talogic symbol and name, linking home. */
   brand?:     ReactNode
   className?: string
 }
@@ -46,9 +46,9 @@ export interface SiteHeaderProps {
  */
 export function SiteHeader ({ nav, actions, brand, className }: SiteHeaderProps) {
   const home = brand ?? (
-    <a href='/' className='flex items-center gap-2 no-underline' aria-label='Talogic home'>
+    <a href='/' className='flex items-center gap-2 no-underline' aria-label='talogic home'>
       <ProductLogo product='talogic' alt='' className='size-7' />
-      <span className='font-display text-xl font-extrabold tracking-tight text-foreground'>Talogic</span>
+      <span className='font-display text-xl font-extrabold tracking-tight text-foreground'>talogic</span>
     </a>
   )
 

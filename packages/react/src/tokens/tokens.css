@@ -1,5 +1,5 @@
 /*
- * Talogic design tokens for Tailwind CSS v4 and shadcn/ui.
+ * talogic design tokens for Tailwind CSS v4 and shadcn/ui.
  *
  * Consumers that run Tailwind import this file after Tailwind itself:
  *   @import "tailwindcss";
@@ -560,7 +560,7 @@
   }
 }
 
-/* Light theme. Neutrals lean slightly toward the Talogic violet. */
+/* Light theme. Neutrals lean slightly toward the talogic violet. */
 :root {
   --background: #ffffff;
   --foreground: #14121a;
@@ -611,7 +611,7 @@
   --control-px: 14px;
   --control-fs: 14px;
 
-  /* The accent hue: Talogic violet unless data-product or data-hue says otherwise. */
+  /* The accent hue: talogic violet unless data-product or data-hue says otherwise. */
   --hue-100: var(--color-violet-100);
   --hue-300: var(--color-violet-300);
   --hue-400: var(--color-violet-400);

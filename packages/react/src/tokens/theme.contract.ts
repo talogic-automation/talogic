@@ -1,7 +1,7 @@
-/** The products of the Talogic family. Each one takes one hue of the family palette. */
+/** The products of the talogic family. Each one takes one hue of the family palette. */
 export const PRODUCTS = ['talogic', 'pargic', 'daygic', 'ingic', 'loregic', 'loomgic'] as const
 
-/** A product of the Talogic family. */
+/** A product of the talogic family. */
 export type Product = typeof PRODUCTS[number]
 
 /** The twelve hues of the family palette, in wheel order. */

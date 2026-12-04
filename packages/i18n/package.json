@@ -1,7 +1,7 @@
 {
   "name": "@talogic/i18n",
   "version": "0.0.0",
-  "description": "Talogic translation and locale formatting for React web apps and Tauri apps: i18next set-up, locale detection, text direction and Intl formatters.",
+  "description": "talogic translation and locale formatting for React web apps and Tauri apps: i18next set-up, locale detection, text direction and Intl formatters.",
   "keywords": [
     "talogic",
     "i18n",

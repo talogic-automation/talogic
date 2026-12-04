@@ -66,7 +66,7 @@ const PLANS: PricingPlan[] = [
 ]
 
 const FAQ = [
-  { question: 'Where does my data live?', answer: 'In your own storage. Talogic products write to your bucket or database.' },
+  { question: 'Where does my data live?', answer: 'In your own storage. talogic products write to your bucket or database.' },
   { question: 'Can I run it on-premises?', answer: 'Yes. Every engine runs in Docker, on your servers or your laptop.' },
   { question: 'Do I need to write code?', answer: 'No. Recipes are JSON you can edit in Studio, and we can build the first one with you.' },
 ]
@@ -92,7 +92,7 @@ export const MobileMenu: Story = {
       <Hero
         eyebrow='Human focused automations'
         title='Automation people can read, check and trust.'
-        lead='Talogic builds tools that turn messy work into clear records. Every product shows what it did and why.'
+        lead='talogic builds tools that turn messy work into clear records. Every product shows what it did and why.'
         actions={<Button size='lg'>See the products</Button>}
       />
       <div className='grid gap-4 px-6 pb-12'>
@@ -108,7 +108,7 @@ export const HeroSection: Story = {
     <Hero
       eyebrow='Human focused automations'
       title='Automation people can read, check and trust.'
-      lead='Talogic builds tools that turn messy work into clear records: web pages, documents, scans, recordings and code docs. Every product shows what it did and why.'
+      lead='talogic builds tools that turn messy work into clear records: web pages, documents, scans, recordings and code docs. Every product shows what it did and why.'
       actions={<><Button size='lg'>See the products</Button><Button size='lg' variant='outline'>Book an automation review</Button></>}
     />
   ),
@@ -141,7 +141,7 @@ export const Questions: Story = { render: () => <Faq title='Questions' items={FA
 export const CallToAction: Story = { render: () => <CtaBand title='Tell us the task you repeat every week.' body='We reply with which product fits, or what a custom automation would take.' onSubmit={() => {}} /> }
 
 /** The site footer. */
-export const Footer: Story = { render: () => <SiteFooter tagline='Human focused automations.' columns={COLUMNS} legal={<><span>© 2026 Talogic</span><span>Privacy · Terms</span></>} /> }
+export const Footer: Story = { render: () => <SiteFooter tagline='Human focused automations.' columns={COLUMNS} legal={<><span>© 2026 talogic</span><span>Privacy · Terms</span></>} /> }
 
 /** The whole institutional website, composed from the patterns. */
 export const Website: Story = {
@@ -151,7 +151,7 @@ export const Website: Story = {
       <Hero
         eyebrow='Human focused automations'
         title='Automation people can read, check and trust.'
-        lead='Talogic builds tools that turn messy work into clear records: web pages, documents, scans, recordings and code docs. Every product shows what it did and why.'
+        lead='talogic builds tools that turn messy work into clear records: web pages, documents, scans, recordings and code docs. Every product shows what it did and why.'
         actions={<><Button size='lg'>See the products</Button><Button size='lg' variant='outline'>Book an automation review</Button></>}
       />
       <div className='mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-4 px-6 pb-22'>
@@ -162,7 +162,7 @@ export const Website: Story = {
       <PricingTable title='Pricing' lead='Per product, the same three plans.' plans={PLANS} note='Prices are placeholders until plans are set.' />
       <Faq title='Questions' items={FAQ} />
       <CtaBand title='Tell us the task you repeat every week.' body='We reply with which product fits, or what a custom automation would take.' onSubmit={() => {}} />
-      <SiteFooter tagline='Human focused automations.' columns={COLUMNS} legal={<><span>© 2026 Talogic</span><span>Privacy · Terms</span></>} />
+      <SiteFooter tagline='Human focused automations.' columns={COLUMNS} legal={<><span>© 2026 talogic</span><span>Privacy · Terms</span></>} />
     </div>
   ),
 }

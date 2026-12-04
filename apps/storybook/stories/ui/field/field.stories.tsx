@@ -8,7 +8,7 @@ import { Textarea } from '@talogic/react'
 const meta = {
   title:     'Primitives/Field',
   component: Field,
-  args:      { label: 'Start URL', hint: 'Pargic opens this page first.', error: '', children: null },
+  args:      { label: 'Start URL', hint: 'pargic opens this page first.', error: '', children: null },
   render:    (args) => <div className='max-w-sm'><Field {...args}><Input defaultValue='https://supplier.example/invoices' /></Field></div>,
 } satisfies Meta<typeof Field>
 
