@@ -1,8 +1,16 @@
 import { X } from 'lucide-react'
 import { Tabs as TabsPrimitive } from 'radix-ui'
-import { type ComponentProps, type CSSProperties, type KeyboardEvent, type SyntheticEvent, useCallback, useEffect, useRef, useState } from 'react'
+import { type ComponentProps, createContext, type CSSProperties, type KeyboardEvent, type RefObject, type SyntheticEvent, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { activeIndicatorClassName, useActiveIndicator } from '../active-indicator'
 import { cn } from '../../class-names'
+
+/** What a {@link Tabs} root tells its panels: the open tab, and the height of the panel open before the last change. */
+interface TabsMotion {
+  active:        string | undefined
+  fromHeightRef: RefObject<number | undefined>
+}
+
+const TabsMotionContext = createContext<TabsMotion | null>(null)
 
 /** The smallest distance a panel travels in, in px, so a move to the next tab still reads as a slide. */
 const MIN_PANEL_SHIFT = 24
@@ -27,16 +35,19 @@ function panelShift (travel: number, listSize: number, panelSize: number, forwar
 /**
  * The Tabs root. When the active tab changes, the content of the new panel slides in with the indicator, from the
  * side the indicator came from. It travels further than the indicator, in proportion to the size of the panel, so
- * it moves faster, like a parallax. The panel frame stays still, and the first panel does not move. Reduced motion
+ * it moves faster, like a parallax. The panel frame stays in place and grows or shrinks from the old panel's height
+ * to the new one's in the same time. The first panel does not move. Reduced motion
  * keeps panels still.
  *
  * @param props - Radix Tabs root props. `orientation="vertical"` puts the list beside the panels.
  * @returns The tabs.
  */
-export function Tabs ({ className, style, value, defaultValue, onValueChange, orientation = 'horizontal', ...props }: ComponentProps<typeof TabsPrimitive.Root>) {
+export function Tabs ({ className, style, children, value, defaultValue, onValueChange, orientation = 'horizontal', ...props }: ComponentProps<typeof TabsPrimitive.Root>) {
   const rootRef = useRef<HTMLDivElement>(null)
   const currentRef = useRef(value ?? defaultValue)
   const [shift, setShift] = useState<number>()
+  const fromHeightRef = useRef<number>(undefined)
+  const [active, setActive] = useState(value ?? defaultValue)
 
   const follow = useCallback((next: string) => {
     const root = rootRef.current
@@ -44,7 +55,9 @@ export function Tabs ({ className, style, value, defaultValue, onValueChange, or
     const from = triggers.find((trigger) => trigger.dataset.value === currentRef.current)
     const to = triggers.find((trigger) => trigger.dataset.value === next)
     currentRef.current = next
+    setActive(next)
     if (!root || !from || !to || from === to) return
+    fromHeightRef.current = root.querySelector<HTMLElement>('[data-slot=tabs-content][data-state=active]')?.offsetHeight
     const vertical = orientation === 'vertical'
     const list = root.querySelector<HTMLElement>('[data-slot=tabs-list]')
     const travel = vertical ? to.offsetTop - from.offsetTop : to.offsetLeft - from.offsetLeft
@@ -71,7 +84,9 @@ export function Tabs ({ className, style, value, defaultValue, onValueChange, or
       }}
       className={cn('group/tabs flex gap-3 data-[orientation=horizontal]:flex-col has-[>[data-slot=tabs-list][data-variant=outline]]:gap-0', className)}
       {...props}
-    />
+    >
+      <TabsMotionContext value={{ active, fromHeightRef }}>{children}</TabsMotionContext>
+    </TabsPrimitive.Root>
   )
 }
 
@@ -102,12 +117,11 @@ const indicatorVariantClassName: Record<TabsVariant, string> = {
     'bg-brand group-data-[orientation=horizontal]/tabs-list:top-auto group-data-[orientation=horizontal]/tabs-list:-bottom-px group-data-[orientation=horizontal]/tabs-list:h-0.5',
     'group-data-[orientation=vertical]/tabs-list:left-auto group-data-[orientation=vertical]/tabs-list:-end-px group-data-[orientation=vertical]/tabs-list:w-0.5',
   ].join(' '),
+  // The accent is the card's own 2 px border, on the edge across from the panel, so it follows the rounded corners.
   outline: [
-    'border bg-background before:absolute before:bg-brand',
-    'group-data-[orientation=horizontal]/tabs-list:h-[calc(var(--indicator-height)+1px)] group-data-[orientation=horizontal]/tabs-list:rounded-t-md group-data-[orientation=horizontal]/tabs-list:border-b-0',
-    'group-data-[orientation=horizontal]/tabs-list:before:inset-x-[-1px] group-data-[orientation=horizontal]/tabs-list:before:-top-px group-data-[orientation=horizontal]/tabs-list:before:h-0.5 group-data-[orientation=horizontal]/tabs-list:before:rounded-t-md',
-    'group-data-[orientation=vertical]/tabs-list:w-[calc(var(--indicator-width)+1px)] group-data-[orientation=vertical]/tabs-list:rounded-s-md group-data-[orientation=vertical]/tabs-list:border-e-0',
-    'group-data-[orientation=vertical]/tabs-list:before:inset-y-[-1px] group-data-[orientation=vertical]/tabs-list:before:-start-px group-data-[orientation=vertical]/tabs-list:before:w-0.5 group-data-[orientation=vertical]/tabs-list:before:rounded-s-md',
+    'border bg-background',
+    'group-data-[orientation=horizontal]/tabs-list:h-[calc(var(--indicator-height)+1px)] group-data-[orientation=horizontal]/tabs-list:rounded-t-md group-data-[orientation=horizontal]/tabs-list:border-b-0 group-data-[orientation=horizontal]/tabs-list:border-t-2 group-data-[orientation=horizontal]/tabs-list:border-t-brand',
+    'group-data-[orientation=vertical]/tabs-list:w-[calc(var(--indicator-width)+1px)] group-data-[orientation=vertical]/tabs-list:rounded-s-md group-data-[orientation=vertical]/tabs-list:border-e-0 group-data-[orientation=vertical]/tabs-list:border-s-2 group-data-[orientation=vertical]/tabs-list:border-s-brand',
   ].join(' '),
 }
 
@@ -236,7 +250,8 @@ export interface TabsContentProps extends ComponentProps<typeof TabsPrimitive.Co
 }
 
 /**
- * The panel of one tab. The panel itself (its frame, from `className`) stays still. After a change, its content
+ * The panel of one tab. The panel itself (its frame, from `className`) stays in place and eases from the old panel's
+ * height to its own. After a change, its content
  * slides in with the indicator (see {@link Tabs}) and is clipped by the frame. With the `outline` list, the panel
  * joins the list with no gap, so give it the side and bottom borders.
  *
@@ -244,8 +259,46 @@ export interface TabsContentProps extends ComponentProps<typeof TabsPrimitive.Co
  * @returns The panel.
  */
 export function TabsContent ({ className, bodyClassName, children, ...props }: TabsContentProps) {
+  const motion = useContext(TabsMotionContext)
+  const frameRef = useRef<HTMLDivElement>(null)
+  const isActive = motion?.active === props.value
+
+  // When this panel opens, it takes over the height of the panel it replaces, then eases to its own height together
+  // with the content slide. Radix shows the panel a moment after the tab changes, so the panel waits for its first
+  // real size; a ResizeObserver reports it after layout and before paint, so no frame shows the wrong height. The
+  // animation sets min-height and max-height, which a flex layout respects where it ignores height. Web Animations
+  // work in every browser and need no height: auto keyword.
+  useLayoutEffect(() => {
+    const frame = frameRef.current
+    const from = motion?.fromHeightRef.current
+    if (!isActive || !frame || !motion || from === undefined) return
+    motion.fromHeightRef.current = undefined
+    if (typeof frame.animate !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    function grow (to: number): void {
+      if (frame && Math.abs(to - (from ?? to)) >= 1) frame.animate(
+        [{ minHeight: `${String(from)}px`, maxHeight: `${String(from)}px` }, { minHeight: `${String(to)}px`, maxHeight: `${String(to)}px` }],
+        { duration: 250, easing: 'cubic-bezier(0.2, 0, 0, 1)' },
+      )
+    }
+
+    if (frame.offsetHeight > 0) {
+      grow(frame.offsetHeight)
+
+      return
+    }
+    const sizes = new ResizeObserver(() => {
+      if (frame.offsetHeight === 0) return
+      sizes.disconnect()
+      grow(frame.offsetHeight)
+    })
+    sizes.observe(frame)
+
+    return () => { sizes.disconnect() }
+  }, [isActive, motion])
+
   return (
-    <TabsPrimitive.Content data-slot='tabs-content' className={cn('flex-1 overflow-clip outline-none', className)} {...props}>
+    <TabsPrimitive.Content ref={frameRef} data-slot='tabs-content' className={cn('flex-1 overflow-clip outline-none', className)} {...props}>
       <div
         data-slot='tabs-content-body'
         className={cn(

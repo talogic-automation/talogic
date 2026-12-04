@@ -55,7 +55,11 @@ export const OutlineTabs: Story = {
         <TabsList variant='outline'>
           {tabs.map((tab) => <TabsTrigger key={tab} value={tab} onClose={() => { close(tab) }} closeLabel={`Close ${tab}`}><FileText />{tab}</TabsTrigger>)}
         </TabsList>
-        {tabs.map((tab) => <TabsContent key={tab} value={tab} className='rounded-b-md border border-t-0 p-6 text-muted-foreground'>The content of {tab}.</TabsContent>)}
+        {tabs.map((tab, index) => (
+          <TabsContent key={tab} value={tab} className='rounded-b-md border border-t-0 p-6 text-muted-foreground' bodyClassName='flex flex-col gap-2'>
+            {Array.from({ length: index + 1 }, (_, line) => <p key={line} className='m-0'>Line {line + 1} of {tab}.</p>)}
+          </TabsContent>
+        ))}
       </Tabs>
     )
   },
