@@ -27,6 +27,15 @@ describe('AppShell', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('shows the palette texts the product passes in', async () => {
+    render(<AppShell product='daygic' nav={nav} commands={[{ label: 'Check now', group: 'Actions', onSelect: () => {} }]} commandPlaceholder='Search situations' commandEmpty='Nothing found.'>page</AppShell>)
+    await userEvent.keyboard('{Control>}k{/Control}')
+    const input = await screen.findByPlaceholderText('Search situations')
+    await userEvent.type(input, 'zzz')
+
+    expect(await screen.findByText('Nothing found.')).toBeInTheDocument()
+  })
+
   it('shows the product symbol as the collapse button, and no switcher, for a single-product app', async () => {
     render(<AppShell product='daygic' brand='logo' nav={nav}>page</AppShell>)
 
