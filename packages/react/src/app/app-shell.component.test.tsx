@@ -83,4 +83,10 @@ describe('AppShell', () => {
     expect(page.lastElementChild).toHaveAttribute('data-slot', 'app-shell-body')
     expect(page.lastElementChild).toHaveTextContent('Morning briefing')
   })
+
+  it('keeps the children of the body at their content height, so a tall card scrolls and is not cut', () => {
+    render(<AppShell product='daygic' nav={nav}><AppShellBody>Morning briefing</AppShellBody></AppShell>)
+
+    expect(screen.getByText('Morning briefing')).toHaveClass('[&>*]:shrink-0')
+  })
 })

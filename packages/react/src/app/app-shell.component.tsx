@@ -50,7 +50,7 @@ export interface AppCommand {
  * scrolling and lays the parts out, so an {@link AppShellHeader} stays in place and only the body scrolls.
  */
 const pageClassName = [
-  'flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-6 [scrollbar-gutter:stable]',
+  'flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-6 [scrollbar-gutter:stable] [&>*]:shrink-0',
   'has-[>[data-slot=app-shell-body]]:gap-0 has-[>[data-slot=app-shell-body]]:overflow-hidden has-[>[data-slot=app-shell-body]]:p-0',
 ].join(' ')
 
@@ -79,7 +79,7 @@ export function AppShellHeader ({ children, className }: AppShellPartProps) {
  * @returns The scrolling area.
  */
 export function AppShellBody ({ children, className }: AppShellPartProps) {
-  return <div data-slot='app-shell-body' className={cn('flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-6 [scrollbar-gutter:stable]', className)}>{children}</div>
+  return <div data-slot='app-shell-body' className={cn('flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-6 [scrollbar-gutter:stable] [&>*]:shrink-0', className)}>{children}</div>
 }
 
 /** Props of {@link AppShell}. */
