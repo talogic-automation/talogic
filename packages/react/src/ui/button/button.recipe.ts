@@ -3,24 +3,30 @@ import { cva, type VariantProps } from 'class-variance-authority'
 /**
  * The Button recipe. Sizes read the surface density (`--control-h`, `--control-px`, `--control-fs`), so the same
  * button is 44 px on the web, 36 px in an app, 28 px on desktop and 48 px on mobile.
+ *
+ * Hover, focus and press show a state layer instead of a ring: a tint of the label colour (8 %, 12 %, 16 %) that grows
+ * in over the button. Keyboard focus adds a mark where the tint alone is weak: a thin outline on borderless buttons,
+ * a darker border on outline buttons, a ring around filled ones and a soft brand tint behind a link.
  */
 export const buttonVariants = cva(
   [
     'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent font-medium no-underline',
-    'transition-[background-color,border-color,box-shadow,color] duration-150 ease-out outline-none motion-reduce:transition-none',
-    'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+    'relative isolate transition-[background-color,border-color,box-shadow,color] duration-150 ease-out outline-none motion-reduce:transition-none',
+    'before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-current before:opacity-0 before:scale-90',
+    'before:transition-[opacity,scale] before:duration-150 before:ease-out motion-reduce:before:transition-none',
+    'hover:before:scale-100 hover:before:opacity-8 focus-visible:before:scale-100 focus-visible:before:opacity-12 active:before:opacity-16',
     'disabled:pointer-events-none disabled:opacity-50 aria-busy:cursor-progress',
     '[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
   ],
   {
     variants: {
       variant: {
-        default:     'bg-primary text-primary-foreground shadow-xs hover:bg-[color-mix(in_oklab,var(--primary)_88%,var(--foreground))]',
-        secondary:   'bg-secondary text-secondary-foreground hover:bg-accent',
-        outline:     'border-input bg-background text-foreground shadow-xs hover:bg-accent',
-        ghost:       'bg-transparent text-foreground hover:bg-accent',
-        destructive: 'bg-destructive text-destructive-foreground shadow-xs hover:bg-[color-mix(in_oklab,var(--destructive)_88%,var(--foreground))]',
-        link:        'bg-transparent text-brand-text underline underline-offset-3',
+        default:     'bg-primary text-primary-foreground shadow-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        secondary:   'bg-secondary text-secondary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        outline:     'border-input bg-background text-foreground shadow-xs focus-visible:border-foreground/70',
+        ghost:       'bg-transparent text-foreground focus-visible:border-foreground/50',
+        destructive: 'bg-destructive text-destructive-foreground shadow-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        link:        'bg-transparent text-brand-text underline underline-offset-3 before:hidden focus-visible:rounded-sm focus-visible:bg-brand-soft focus-visible:decoration-2',
       },
       size: {
         'default': 'h-(--control-h) px-(--control-px) text-(length:--control-fs)',
