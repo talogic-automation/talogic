@@ -10,10 +10,12 @@ blocks input.
 | Element | Motion | Duration and easing |
 |---|---|---|
 | Tab indicator | Slides to the new tab and takes its size: the pill, the underline or the outline card | 250 ms, `ease-emphasised` |
-| Tab panel | Slides in from the side the indicator came from: right or left, or below or above in a vertical list | 260 ms, `ease-emphasised` |
+| Tab panel | The frame stays still. The content slides in with the indicator, further and so faster (a parallax), from the side the indicator came from | 250 ms, `ease-emphasised` |
 | Popover, menu, dialog | Grows from its anchor while it fades in | 180 ms in, 140 ms out |
 | Sheet | Slides in from its edge | 320 ms in, 240 ms out |
 | Tag | Grows in when added | 180 ms |
+| `Presence` | Content that appears in place fades, grows (`scale`) or drops 6 px (`drop`) in, and leaves after its exit animation | 160 to 200 ms |
+| Navigation menu | The panel box drops into place while it fades in, and the content grows inside it | 200 ms |
 | File drop overlay | The page blurs under a brand tint, the message grows in with a small overshoot, and a pulse rings its icon | 200 ms fade, 300 ms `ease-overshoot` |
 
 Reduced motion (`prefers-reduced-motion: reduce`) keeps the fades and removes every slide, scale and pulse.
