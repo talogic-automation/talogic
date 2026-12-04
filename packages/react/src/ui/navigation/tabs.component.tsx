@@ -190,8 +190,8 @@ export function TabsList ({ className, variant = 'pill', fitted = false, flap = 
  * The card of an `outline` tab, drawn by its `before` element. The active card grows out of the panel's top line
  * (or start line, in a vertical list); its corners round as it grows, and its brand accent fades in.
  * The card that loses the selection does the same in reverse and sinks back into the line. The card covers the
- * line under the tab by 1 px, so the tab joins the panel. An outline tab has no focus ring: focus also selects the
- * tab, so the raised card shows where the focus is.
+ * line under the tab by 1 px, so the tab joins the panel. An outline tab has no focus ring: keyboard focus fades
+ * the card from the accent at its cap into the card colour.
  */
 const outlineTabClassName = [
   'isolate before:absolute before:-z-10 before:rounded-none before:border before:border-border before:bg-background',
@@ -206,6 +206,8 @@ const outlineTabClassName = [
   // With `flap`, a horizontal card folds up from the line, with perspective, instead of growing.
   'data-[orientation=horizontal]:[perspective:300px] data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:top-0! data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:bottom-0! data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:data-[state=active]:before:-bottom-px! data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:border-t-2! data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:origin-bottom',
   'data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:[transform:rotateX(90deg)] data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:data-[state=active]:before:[transform:rotateX(0deg)]',
+  // Keyboard focus fades the card from the accent at its brand cap into the card colour.
+  'data-[orientation=horizontal]:focus-visible:before:bg-linear-to-b data-[orientation=vertical]:focus-visible:before:bg-linear-to-r rtl:data-[orientation=vertical]:focus-visible:before:bg-linear-to-l focus-visible:before:from-brand/25 focus-visible:before:to-background',
   // A tab on the panel's rounded corner continues that corner, so its outer corner is round from the start.
   'data-[edge=start]:before:rounded-ss-md data-[edge=end]:data-[orientation=horizontal]:before:rounded-se-md data-[edge=end]:data-[orientation=vertical]:before:rounded-es-md',
 ].join(' ')
@@ -274,13 +276,12 @@ export function TabsTrigger ({ className, count, onClose, closeLabel = 'Close ta
         'group/tab relative inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-medium text-muted-foreground outline-none',
         'hover:text-foreground disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4',
         'transition-colors duration-150 data-[state=active]:text-foreground motion-reduce:transition-none',
-        // Keyboard focus fades the accent up from the edge that holds the indicator into the tab.
-        'focus-visible:bg-linear-to-t focus-visible:from-brand/30 focus-visible:to-transparent',
-        'group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:focus-visible:bg-linear-to-l rtl:group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:focus-visible:bg-linear-to-r',
+        // Pill and underline tabs show a ring on keyboard focus. An outline card shows a gradient instead.
+        'focus-visible:ring-2 focus-visible:ring-ring group-data-[variant=outline]/tabs-list:focus-visible:ring-0',
         'group-data-[variant=pill]/tabs-list:h-[calc(var(--control-h)-6px)] group-data-[variant=pill]/tabs-list:rounded-sm group-data-[variant=pill]/tabs-list:px-3 group-data-[variant=pill]/tabs-list:text-[13px]',
-        'group-data-[variant=underline]/tabs-list:py-2.5 group-data-[variant=underline]/tabs-list:text-sm',
+        'group-data-[variant=underline]/tabs-list:rounded-sm group-data-[variant=underline]/tabs-list:py-2.5 group-data-[variant=underline]/tabs-list:text-sm',
         'group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:justify-start group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:px-3 group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:py-2',
-        'group-data-[variant=outline]/tabs-list:h-(--control-h) group-data-[variant=outline]/tabs-list:rounded-t-md group-data-[variant=outline]/tabs-list:focus-visible:bg-none group-data-[variant=outline]/tabs-list:px-3.5 group-data-[variant=outline]/tabs-list:text-sm group-data-[variant=outline]/tabs-list:data-[orientation=vertical]:justify-start',
+        'group-data-[variant=outline]/tabs-list:h-(--control-h) group-data-[variant=outline]/tabs-list:rounded-t-md group-data-[variant=outline]/tabs-list:px-3.5 group-data-[variant=outline]/tabs-list:text-sm group-data-[variant=outline]/tabs-list:data-[orientation=vertical]:justify-start',
         variant === 'outline' && outlineTabClassName,
         className,
       )}
