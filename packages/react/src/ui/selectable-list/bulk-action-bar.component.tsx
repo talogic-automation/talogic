@@ -14,6 +14,8 @@ export interface BulkActionBarProps {
   countLabel?: (count: number) => ReactNode
   /** The accessible name of the toolbar. */
   label?:      string
+  /** Shows a button that clears the selection. Turn it off where the select-all checkbox is beside the bar. */
+  clearable?:  boolean
   /** The accessible name of the button that clears the selection. */
   clearLabel?: string
   /** Extra classes for the root. */
@@ -21,14 +23,14 @@ export interface BulkActionBarProps {
 }
 
 /**
- * The toolbar of a selectable list while some items are selected: the count, the actions the product passes in, and a
- * button that clears the selection. It sticks to the top of the scrolling area, so it stays in view while the list
- * scrolls. It shows nothing when no item is selected.
+ * The toolbar of a selectable list while some items are selected: the count, the actions the product passes in, and
+ * (unless `clearable` is off) a button that clears the selection. It sticks to the top of the scrolling area, so it
+ * stays in view while the list scrolls. It shows nothing when no item is selected.
  *
  * @param props - The selection, the actions and the labels.
  * @returns The toolbar, or nothing.
  */
-export function BulkActionBar ({ selection, children, countLabel = (count) => `${count} selected`, label = 'Bulk actions', clearLabel = 'Clear selection', className }: BulkActionBarProps) {
+export function BulkActionBar ({ selection, children, countLabel = (count) => `${count} selected`, label = 'Bulk actions', clearable = true, clearLabel = 'Clear selection', className }: BulkActionBarProps) {
   if (selection.count === 0) return null
 
   return (
@@ -40,7 +42,7 @@ export function BulkActionBar ({ selection, children, countLabel = (count) => `$
     >
       <span className='text-sm font-medium tabular-nums'>{countLabel(selection.count)}</span>
       <div className='flex flex-1 flex-wrap items-center gap-1.5'>{children}</div>
-      <Button variant='ghost' size='icon-sm' aria-label={clearLabel} onClick={selection.clear}><X /></Button>
+      {clearable && <Button variant='ghost' size='icon-sm' aria-label={clearLabel} onClick={selection.clear}><X /></Button>}
     </div>
   )
 }
