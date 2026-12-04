@@ -3,7 +3,7 @@ import { Bell, Calendar, CircleHelp, CreditCard, Download, FileText, LayoutGrid,
 import { useState } from 'react'
 import { type RunStatus, StatusBadge } from '@talogic/react'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, Button, DropdownMenuItem, Field, Input, Pagination, Progress, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Switch, Tabs, TabsList, TabsTrigger, Label, ToggleGroup, ToggleGroupItem } from '@talogic/react'
-import { AppShell, AppShellBody, AppShellHeader, Badge, type AppNavItem } from '@talogic/react'
+import { AppShell, AppShellBody, AppShellHeader, Badge, SplitView, type AppNavItem } from '@talogic/react'
 import { FilterBar, FilterChip } from '@talogic/react'
 import { FormSection } from '@talogic/react'
 import { PageHeader } from '@talogic/react'
@@ -186,6 +186,57 @@ export const PinnedHeaderAndStatusBar: Story = {
       </AppShellBody>
     </AppShell>
   ),
+}
+
+/**
+ * The SplitView pattern: a list and a detail side by side under a pinned page header. Put the view as the only child
+ * of an AppShellBody. Each pane scrolls on its own, and the header with its action stays in place. Drag the handle,
+ * or focus it and press the arrow keys: the list keeps 280 px at least, the detail 360 px. `onListSizeChange` gives
+ * the new width, so the app can keep it and pass it back as `listDefaultSize`.
+ *
+ * ```tsx
+ * <AppShellHeader><PageHeader title='Situations' actions={<Button>Check now</Button>} /></AppShellHeader>
+ * <AppShellBody>
+ *   <SplitView listLabel='Situations' detailLabel='Situation' list={…} detail={…}
+ *     listDefaultSize={saved ?? 352} onListSizeChange={save} />
+ * </AppShellBody>
+ * ```
+ */
+export const MasterDetail: Story = {
+  // The shell fills its window, so on the Docs page it gets its own frame.
+  parameters: { layout: 'fullscreen', docs: { story: { inline: false, iframeHeight: 640 } } },
+  render:     function Render () {
+    const [chosen, setChosen] = useState(1)
+    const [width, setWidth] = useState<number | null>(null)
+
+    return (
+      <AppShell product='daygic' brand='logo' nav={NAV} sidebarNote={width === null ? 'Drag the handle' : `List width ${width} px`}>
+        <AppShellHeader>
+          <PageHeader title='Situations' description='Open matters, and what each one waits for' actions={<Button variant='outline'>Check now</Button>} />
+        </AppShellHeader>
+        <AppShellBody>
+          <SplitView
+            listLabel='Situations'
+            detailLabel='Situation'
+            onListSizeChange={setWidth}
+            list={Array.from({ length: 40 }, (_, index) => (
+              <Button key={index} variant={chosen === index + 1 ? 'secondary' : 'ghost'} className='justify-start' onClick={() => setChosen(index + 1)}>
+                Situation {index + 1}
+              </Button>
+            ))}
+            detail={(
+              <>
+                <h2 className='m-0 text-lg font-semibold'>Situation {chosen}</h2>
+                {Array.from({ length: 60 }, (_, index) => (
+                  <p key={index} className='m-0 text-muted-foreground'>Fact {index + 1}. The detail scrolls apart from the list, and the header stays in place.</p>
+                ))}
+              </>
+            )}
+          />
+        </AppShellBody>
+      </AppShell>
+    )
+  },
 }
 
 /** The whole portal page: shell, header, stats and the runs table. Press ⌘K or Ctrl K for the palette. */

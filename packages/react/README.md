@@ -81,7 +81,7 @@ the file and the rule disagree. `--primary-foreground`, `--sidebar-primary-foreg
 | `product` | `ProductLogo`, `ProductSwitcher`, `PRODUCT_CATALOGUE` |
 | `status` | `StatusBadge` and the run statuses, with the same word and colour in every product |
 | `web` | `SiteHeader`, `Hero`, `ProductCard`, `FeatureGrid`, `HowItWorks`, `PricingTable`, `Faq`, `CtaBand`, `SiteFooter` |
-| `app` | `AppShell` (with the ⌘K palette, a status bar, and the `AppShellHeader` and `AppShellBody` parts that pin a page header), `PageHeader`, `StatCard`, `FilterBar`, `FilterChip`, `RecordsTable`, `FormSection` |
+| `app` | `AppShell` (with the ⌘K palette, a status bar, and the `AppShellHeader` and `AppShellBody` parts that pin a page header), `SplitView` (a list and a detail that scroll apart under the pinned header), `PageHeader`, `StatCard`, `FilterBar`, `FilterChip`, `RecordsTable`, `FormSection` |
 | `desktop` | `TitleBar` (Tauri drag region), `Inspector`, `FlowNode`, `TimelineLanes`, `StatusBar` |
 | `mobile` | `BottomNav`, `RecordButton`, `CaptureFrame` |
 | `class-names`, `timecode` | `cn` and `formatTimecode` |
