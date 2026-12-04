@@ -1,6 +1,6 @@
 # @talogic/i18n
 
-The standard way for every Talogic web app and Tauri app to translate text and to format numbers,
+The standard way for every talogic web app and Tauri app to translate text and to format numbers,
 dates, relative times and lists. It uses [i18next](https://www.i18next.com) and
 [react-i18next](https://react.i18next.com) with the native i18next JSON v4 plurals. The fallback locale
 is `en-GB`.
@@ -29,6 +29,17 @@ src/locales/
 
 Plurals use the i18next JSON v4 suffixes. Each language uses the categories of its own plural rules:
 `en-GB` uses `_one` and `_other`, `ar-EG` uses `_zero`, `_one`, `_two`, `_few`, `_many` and `_other`.
+
+The plural rules of `Intl` put 0 in the `one` category for Portuguese, but Portuguese says "0 arquivos". Add a
+`_zero` key to every plural in `pt-BR` and `pt-PT`: i18next uses a `_zero` key for a count of 0 in every language.
+
+```json
+{
+  "files_zero": "{{count}} arquivos exportados",
+  "files_one": "{{count}} arquivo exportado",
+  "files_other": "{{count}} arquivos exportados"
+}
+```
 
 ```json
 {
