@@ -2,7 +2,7 @@ import type { Product } from '../tokens'
 
 /** What the family says about one product. */
 export interface ProductEntry {
-  /** The product's name. It is always lower case, except Talogic. */
+  /** The product's name. It is always lower case. */
   name:         string
   /** One sentence on what the product does. */
   tagline:      string
@@ -16,7 +16,7 @@ export interface ProductEntry {
 
 /** The products of the family, with the copy the website shows. */
 export const PRODUCT_CATALOGUE: Readonly<Record<Product, ProductEntry>> = {
-  talogic: { name: 'Talogic', tagline: 'Human focused automations.', stage: 'Company', logoColor: '#753edd' },
+  talogic: { name: 'talogic', tagline: 'Human focused automations.', stage: 'Company', logoColor: '#753edd' },
   pargic:  { name: 'pargic', tagline: 'Turns websites and documents into clean, checked records on a schedule.', stage: 'In use', logoColor: '#dd773e' },
   daygic:  { name: 'daygic', tagline: 'A wearable that listens through the day and writes your summary and to-dos.', stage: 'Concept', logoColor: '#c8902e', logoAccents: ['#9a6a1c'] },
   ingic:   { name: 'ingic', tagline: 'Checks a returned scan against the PDF you sent, field by field.', stage: 'Preview', logoColor: '#3e63dd', logoAccents: ['#e5484d', '#979797'] },

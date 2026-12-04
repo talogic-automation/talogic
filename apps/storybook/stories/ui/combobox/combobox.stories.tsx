@@ -17,12 +17,12 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const products: ComboboxOption[] = [
-  { value: 'talogic', label: 'Talogic', description: 'The family portal' },
-  { value: 'pargic', label: 'Pargic', description: 'Web automation' },
-  { value: 'daygic', label: 'Daygic', description: 'Day capture' },
-  { value: 'ingic', label: 'Ingic', description: 'Document intake' },
-  { value: 'loomgic', label: 'Loomgic', description: 'Weaving data' },
-  { value: 'loregic', label: 'Loregic', description: 'Knowledge' },
+  { value: 'talogic', label: 'talogic', description: 'The family portal' },
+  { value: 'pargic', label: 'pargic', description: 'Web automation' },
+  { value: 'daygic', label: 'daygic', description: 'Day capture' },
+  { value: 'ingic', label: 'ingic', description: 'Document intake' },
+  { value: 'loomgic', label: 'loomgic', description: 'Weaving data' },
+  { value: 'loregic', label: 'loregic', description: 'Knowledge' },
 ]
 
 const people: [name: string, mail: string][] = [

@@ -4,7 +4,8 @@ import type { ComponentProps } from 'react'
 import { cn } from '../../class-names'
 
 /**
- * The shadcn/ui NavigationMenu: the main navigation of a website, with drop-down panels.
+ * The shadcn/ui NavigationMenu: the main navigation of a website, with drop-down panels. The box of a panel drops
+ * into place while it fades in, and the panel content grows in it.
  *
  * @param props - Radix NavigationMenu root props.
  * @returns The navigation menu.
@@ -14,7 +15,7 @@ export function NavigationMenu ({ className, children, ...props }: ComponentProp
     <NavigationMenuPrimitive.Root data-slot='navigation-menu' className={cn('relative flex items-center', className)} {...props}>
       {children}
       <div className='absolute start-0 top-full flex justify-center'>
-        <NavigationMenuPrimitive.Viewport className='relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full origin-top overflow-hidden rounded-xl border bg-popover text-popover-foreground transition-[width,height] duration-200 motion-reduce:transition-none shadow-lg md:w-(--radix-navigation-menu-viewport-width)' />
+        <NavigationMenuPrimitive.Viewport className='relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full origin-top overflow-hidden rounded-xl border bg-popover text-popover-foreground transition-[width,height] duration-200 motion-reduce:transition-none shadow-lg md:w-(--radix-navigation-menu-viewport-width) data-[state=open]:animate-drop-in data-[state=closed]:animate-drop-out motion-reduce:data-[state=open]:animate-fade-in motion-reduce:data-[state=closed]:animate-fade-out' />
       </div>
     </NavigationMenuPrimitive.Root>
   )

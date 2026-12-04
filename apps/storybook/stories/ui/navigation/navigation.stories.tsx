@@ -117,7 +117,8 @@ export const Pages: Story = {
 
 /** The website's main navigation, with a products panel. */
 export const SiteNavigation: Story = {
-  parameters: { density: 'web' },
+  // On the Docs page the story gets its own frame, so the open panel has room.
+  parameters: { density: 'web', docs: { story: { inline: false, iframeHeight: 360 } } },
   render:     () => (
     <NavigationMenu>
       <NavigationMenuList>

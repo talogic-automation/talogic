@@ -18,17 +18,27 @@ function Documents ({ onClose = () => {}, orientation }: { onClose?: () => void,
 }
 
 describe('Tabs', () => {
-  it('records the way the indicator moves, so the panel slides from that side', async () => {
+  it('slides the new content in from the side the indicator came from', async () => {
     render(<Documents />)
-    const root = screen.getByRole('tablist').closest('[data-slot=tabs]')
+    const root = screen.getByRole('tablist').closest<HTMLElement>('[data-slot=tabs]')
 
     expect(root).not.toHaveAttribute('data-direction')
 
     await userEvent.click(screen.getByRole('tab', { name: /Notes/ }))
-    expect(root).toHaveAttribute('data-direction', 'next')
+    expect(root).toHaveAttribute('data-direction', 'x')
+    expect(root?.style.getPropertyValue('--tab-shift')).toBe('24px')
 
     await userEvent.click(screen.getByRole('tab', { name: 'Brief' }))
-    expect(root).toHaveAttribute('data-direction', 'previous')
+    expect(root?.style.getPropertyValue('--tab-shift')).toBe('-24px')
+  })
+
+  it('shows one panel at a time and keeps the frame still', async () => {
+    render(<Documents />)
+
+    await userEvent.click(screen.getByRole('tab', { name: /Runs/ }))
+
+    expect(screen.queryByText('Brief panel')).not.toBeInTheDocument()
+    expect(screen.getByText('Runs panel')).toHaveAttribute('data-slot', 'tabs-content-body')
   })
 
   it('moves up and down in a vertical list', async () => {
@@ -36,7 +46,7 @@ describe('Tabs', () => {
 
     await userEvent.click(screen.getByRole('tab', { name: /Runs/ }))
 
-    expect(screen.getByRole('tablist').closest('[data-slot=tabs]')).toHaveAttribute('data-direction', 'below')
+    expect(screen.getByRole('tablist').closest('[data-slot=tabs]')).toHaveAttribute('data-direction', 'y')
   })
 
   it('shows the count in the name of the tab', () => {

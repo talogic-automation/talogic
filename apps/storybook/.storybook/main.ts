@@ -13,16 +13,18 @@ import remarkGfm from 'remark-gfm'
 const source = (path: string): string => fileURLToPath(new URL(`../../../packages/${path}`, import.meta.url))
 
 /**
- * Storybook for the Talogic design system: the guides under `docs`, then every story under `stories`, against the
+ * Storybook for the talogic design system: the guides under `docs`, then every story under `stories`, against the
  * package source. Every component gets a Docs page with its props table.
  */
 const config: StorybookConfig = {
-  framework: '@storybook/react-vite',
-  stories:   ['../docs/**/*.mdx', '../stories/**/*.stories.@(ts|tsx)'],
+  framework:  '@storybook/react-vite',
+  stories:    ['../docs/**/*.mdx', '../stories/**/*.stories.@(ts|tsx)'],
   // GitHub-flavoured Markdown, for the tables of the guides.
-  addons:    [{ name: '@storybook/addon-docs', options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } } }],
-  core:      { disableTelemetry: true },
-  viteFinal: (viteConfig) => ({
+  addons:     [{ name: '@storybook/addon-docs', options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } } }],
+  core:       { disableTelemetry: true },
+  // The talogic logo of the Storybook frame.
+  staticDirs: ['../public'],
+  viteFinal:  (viteConfig) => ({
     ...viteConfig,
     plugins: [...(viteConfig.plugins ?? []), react(), tailwindcss()],
     resolve: {

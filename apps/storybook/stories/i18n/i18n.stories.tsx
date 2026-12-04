@@ -15,7 +15,7 @@ import { useState } from 'react'
 /** The story's translations, in the i18next JSON v4 plural form. Arabic has six plural categories. */
 const resources = {
   'en-GB': { demo: { title: 'Run summary', files_one: '{{count}} file exported', files_other: '{{count}} files exported', locale: 'Locale' } },
-  'pt-BR': { demo: { title: 'Resumo da execução', files_one: '{{count}} arquivo exportado', files_other: '{{count}} arquivos exportados', locale: 'Idioma' } },
+  'pt-BR': { demo: { title: 'Resumo da execução', files_zero: '{{count}} arquivos exportados', files_one: '{{count}} arquivo exportado', files_other: '{{count}} arquivos exportados', locale: 'Idioma' } },
   'de-DE': { demo: { title: 'Laufübersicht', files_one: '{{count}} Datei exportiert', files_other: '{{count}} Dateien exportiert', locale: 'Sprache' } },
   'ar-EG': {
     demo: {

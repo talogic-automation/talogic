@@ -1,6 +1,6 @@
 # @talogic/icons
 
-Talogic duotone icons for React. Each icon is one component. Bundlers keep only the icons that you import.
+talogic duotone icons for React. Each icon is one component. Bundlers keep only the icons that you import.
 
 ## Install
 
@@ -114,7 +114,7 @@ Do not edit the generated files. Run `npm run icons` instead.
 - Rule waived: only `index.ts` and `main.ts` sit at the root of `src` (`vertical-slices/file-role`).
 - Constraint: the file is the second package entry, `@talogic/icons/catalogue`. The package export map and
   the Storybook alias name this path. It only re-exports the `icon-catalogue` slice.
-- Owner: the Talogic design system. Permanent while the package has two entries.
+- Owner: the talogic design system. Permanent while the package has two entries.
 
 ## License
 

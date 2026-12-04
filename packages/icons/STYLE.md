@@ -1,6 +1,6 @@
-# Talogic icon style
+# talogic icon style
 
-The Talogic icons come from the family symbols (pargic, talogic, loomgic, ingic, loregic). The symbols use heavy
+The talogic icons come from the family symbols (pargic, talogic, loomgic, ingic, loregic). The symbols use heavy
 flat shapes, round bar ends, sharp wedge arrowheads and clean gaps between parts. They have no outlines, no
 gloss and no gradients. The icons use the same rules at 24 px.
 

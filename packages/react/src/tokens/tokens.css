@@ -1,5 +1,5 @@
 /*
- * Talogic design tokens for Tailwind CSS v4 and shadcn/ui.
+ * talogic design tokens for Tailwind CSS v4 and shadcn/ui.
  *
  * Consumers that run Tailwind import this file after Tailwind itself:
  *   @import "tailwindcss";
@@ -397,10 +397,10 @@
   --animate-menu-line-bottom-close: menu-line-bottom-close 400ms var(--ease-emphasised) both;
   --animate-menu-line-middle-open: menu-line-middle-open 260ms var(--ease-emphasised) both;
   --animate-menu-line-middle-close: menu-line-middle-close 300ms var(--ease-emphasised) 120ms both;
-  --animate-tab-in-next: tab-in-next 260ms var(--ease-emphasised) both;
-  --animate-tab-in-previous: tab-in-previous 260ms var(--ease-emphasised) both;
-  --animate-tab-in-below: tab-in-below 260ms var(--ease-emphasised) both;
-  --animate-tab-in-above: tab-in-above 260ms var(--ease-emphasised) both;
+  --animate-drop-in: drop-in 200ms var(--ease-emphasised) both;
+  --animate-drop-out: drop-out 140ms ease-in both;
+  --animate-tab-in-x: tab-in-x 250ms var(--ease-emphasised) both;
+  --animate-tab-in-y: tab-in-y 250ms var(--ease-emphasised) both;
 
   @keyframes fade-in {
     from { opacity: 0; }
@@ -410,21 +410,26 @@
     to { opacity: 0; }
   }
 
-  /* A tab panel follows the indicator: it slides in from the side the indicator came from. */
-  @keyframes tab-in-next {
-    from { opacity: 0; translate: 16px 0; }
+  /* A box that opens under its trigger (the navigation menu viewport) drops 6 px into place while it fades in. It
+     never scales: a scale on the viewport left its panel blank in Chromium. */
+  @keyframes drop-in {
+    from { opacity: 0; translate: 0 -6px; }
   }
 
-  @keyframes tab-in-previous {
-    from { opacity: 0; translate: -16px 0; }
+  @keyframes drop-out {
+    to { opacity: 0; translate: 0 -6px; }
   }
 
-  @keyframes tab-in-below {
-    from { opacity: 0; translate: 0 12px; }
+  /* The content of a tab panel slides in with the indicator, further and so faster (a parallax): Tabs sets
+     --tab-shift from the distance the indicator travels and the size of the panel. */
+  @keyframes tab-in-x {
+    from { opacity: 0; translate: var(--tab-shift, 24px) 0; }
+    60% { opacity: 1; }
   }
 
-  @keyframes tab-in-above {
-    from { opacity: 0; translate: 0 -12px; }
+  @keyframes tab-in-y {
+    from { opacity: 0; translate: 0 var(--tab-shift, 24px); }
+    60% { opacity: 1; }
   }
 
   /* Floating content (dialogs, popovers, tooltips, menus) grows from its anchor as it fades in, and shrinks back. */
@@ -560,7 +565,7 @@
   }
 }
 
-/* Light theme. Neutrals lean slightly toward the Talogic violet. */
+/* Light theme. Neutrals lean slightly toward the talogic violet. */
 :root {
   --background: #ffffff;
   --foreground: #14121a;
@@ -611,7 +616,7 @@
   --control-px: 14px;
   --control-fs: 14px;
 
-  /* The accent hue: Talogic violet unless data-product or data-hue says otherwise. */
+  /* The accent hue: talogic violet unless data-product or data-hue says otherwise. */
   --hue-100: var(--color-violet-100);
   --hue-300: var(--color-violet-300);
   --hue-400: var(--color-violet-400);

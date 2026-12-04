@@ -5,9 +5,9 @@ import { Combobox } from './combobox.component'
 import type { ComboboxOption } from './combobox-option.contract'
 
 const products: ComboboxOption[] = [
-  { value: 'pargic', label: 'Pargic', description: 'Web automation' },
-  { value: 'daygic', label: 'Daygic', description: 'Day capture' },
-  { value: 'loomgic', label: 'Loomgic', description: 'Weaving' },
+  { value: 'pargic', label: 'pargic', description: 'Web automation' },
+  { value: 'daygic', label: 'daygic', description: 'Day capture' },
+  { value: 'loomgic', label: 'loomgic', description: 'Weaving' },
 ]
 
 const contacts: ComboboxOption[] = [
@@ -25,13 +25,13 @@ describe('Combobox', () => {
 
     await userEvent.type(input, 'day')
 
-    expect(screen.getByRole('option', { name: /Daygic/ })).toBeInTheDocument()
-    expect(screen.queryByRole('option', { name: /Pargic/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('option', { name: /daygic/ })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: /pargic/ })).not.toBeInTheDocument()
 
     await userEvent.keyboard('{Enter}')
 
     expect(onValueChange).toHaveBeenCalledWith(products[1])
-    expect(input).toHaveValue('Daygic')
+    expect(input).toHaveValue('daygic')
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
 

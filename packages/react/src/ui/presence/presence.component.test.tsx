@@ -1,0 +1,55 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { Presence } from './presence.component'
+
+/** jsdom computes no animation, so these tests give the box one, as the stylesheet does in a browser. */
+function withAnimation (name: string): () => void {
+  const original = getComputedStyle
+  globalThis.getComputedStyle = (element: Element) => ({ ...original(element), animationName: name })
+
+  return () => { globalThis.getComputedStyle = original }
+}
+
+describe('Presence', () => {
+  it('mounts the content open and keeps it until the exit animation ends', () => {
+    const restore = withAnimation('fade-out')
+    const { rerender } = render(<Presence present animation='drop'>Filters</Presence>)
+    const box = screen.getByText('Filters')
+
+    expect(box).toHaveAttribute('data-state', 'open')
+
+    rerender(<Presence present={false} animation='drop'>Filters</Presence>)
+    expect(box).toHaveAttribute('data-state', 'closed')
+    expect(box).toBeInTheDocument()
+
+    fireEvent.animationEnd(box)
+    expect(screen.queryByText('Filters')).not.toBeInTheDocument()
+    restore()
+  })
+
+  it('leaves at once when there is no exit animation', () => {
+    const restore = withAnimation('none')
+    const { rerender } = render(<Presence present>Notice</Presence>)
+
+    rerender(<Presence present={false}>Notice</Presence>)
+
+    expect(screen.queryByText('Notice')).not.toBeInTheDocument()
+    restore()
+  })
+
+  it('hides the content instead of removing it when unmountOnExit is false', () => {
+    const restore = withAnimation('fade-out')
+    const { rerender } = render(<Presence present unmountOnExit={false}>Details</Presence>)
+
+    rerender(<Presence present={false} unmountOnExit={false}>Details</Presence>)
+    fireEvent.animationEnd(screen.getByText('Details'))
+
+    expect(screen.getByText('Details')).not.toBeVisible()
+    restore()
+  })
+
+  it('renders nothing before it is first shown', () => {
+    render(<Presence present={false}>Later</Presence>)
+
+    expect(screen.queryByText('Later')).not.toBeInTheDocument()
+  })
+})
