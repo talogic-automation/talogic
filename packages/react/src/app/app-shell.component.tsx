@@ -95,45 +95,49 @@ export function AppShellBody ({ children, className }: AppShellPartProps) {
 /** Props of {@link AppShell}. */
 export interface AppShellProps {
   /** The product, for the switcher or the brand. Theme the accent with ThemeRoot or `<html data-product>`. */
-  product:          Product
+  product:             Product
   /**
    * The top of the sidebar: `switcher` (default) is the product switcher of a portal; `logo` is the product's
    * symbol and name, for a single-product app. With `logo` the symbol is the collapse button, and a collapsed
    * sidebar shows the symbol only.
    */
-  brand?:           'switcher' | 'logo'
-  workspace?:       string
-  onProductChange?: (product: Product) => void
+  brand?:              'switcher' | 'logo'
+  workspace?:          string
+  onProductChange?:    (product: Product) => void
   /** The main sidebar entries. */
-  nav:              readonly AppNavItem[]
+  nav:                 readonly AppNavItem[]
   /** A titled second group, such as Workspace settings. */
-  secondaryNav?:    { title: string, items: readonly AppNavItem[] }
+  secondaryNav?:       { title: string, items: readonly AppNavItem[] }
   /** A card at the bottom of the sidebar, such as plan usage. */
-  sidebarFooter?:   ReactNode
+  sidebarFooter?:      ReactNode
   /**
    * A short line under the user and the collapse button, such as the version. On collapse it fades and slides down,
    * and the parts above it slide down into its place.
    */
-  sidebarNote?:     ReactNode
+  sidebarNote?:        ReactNode
   /** The signed-in user. */
-  user?:            { name: string, role?: string, initials: string }
+  user?:               { name: string, role?: string, initials: string }
   /** The breadcrumb at the start of the top bar. */
-  breadcrumb?:      ReactNode
+  breadcrumb?:         ReactNode
   /**
    * Icon buttons at the end of the top bar. Without `topActions` and `breadcrumb`, the top bar shows only below
    * the md breakpoint, where it holds the button that opens the sidebar.
    */
-  topActions?:      ReactNode
+  topActions?:         ReactNode
   /**
    * A 40 px bar at the bottom of the content column, beside the sidebar, such as a capture state, a device and the
    * last sync. It stays in place: only the page above it scrolls.
    */
-  statusBar?:       ReactNode
+  statusBar?:          ReactNode
   /** The commands of the palette, opened with ⌘K or Ctrl+K. Without commands, the search button and shortcut are hidden. */
-  commands?:        readonly AppCommand[]
+  commands?:           readonly AppCommand[]
+  /** The placeholder of the palette's search field. Default: "Type a command or search…". */
+  commandPlaceholder?: string
+  /** The text the palette shows when no command matches. Default: "No results.". */
+  commandEmpty?:       ReactNode
   /** The page. */
-  children:         ReactNode
-  className?:       string
+  children:            ReactNode
+  className?:          string
 }
 
 /**
@@ -142,10 +146,10 @@ export interface AppShellProps {
  * card and the user, beside a top bar and the page. The sidebar collapses to its icons; on a phone it opens in a
  * sheet from the top bar. ⌘K or Ctrl+K opens the command palette; the search shows the one for the user's system.
  *
- * @param props - Product, navigation, user, top bar, commands and the page.
+ * @param props - Product, navigation, user, top bar, commands with their palette texts, and the page.
  * @returns The shell.
  */
-export function AppShell ({ product, brand = 'switcher', workspace, onProductChange, nav, secondaryNav, sidebarFooter, sidebarNote, user, breadcrumb, topActions, statusBar, commands, children, className }: AppShellProps) {
+export function AppShell ({ product, brand = 'switcher', workspace, onProductChange, nav, secondaryNav, sidebarFooter, sidebarNote, user, breadcrumb, topActions, statusBar, commands, commandPlaceholder = 'Type a command or search…', commandEmpty = 'No results.', children, className }: AppShellProps) {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const openPalette = useCallback(() => setPaletteOpen(true), [])
   useCommandShortcut(openPalette, Boolean(commands?.length))
@@ -210,9 +214,9 @@ export function AppShell ({ product, brand = 'switcher', workspace, onProductCha
       {commands?.length
         ? (
             <CommandDialog open={paletteOpen} onOpenChange={setPaletteOpen}>
-              <CommandInput placeholder='Search recipes, runs and settings' />
+              <CommandInput placeholder={commandPlaceholder} />
               <CommandList>
-                <CommandEmpty>No results.</CommandEmpty>
+                <CommandEmpty>{commandEmpty}</CommandEmpty>
                 {groups.map((group) => (
                   <CommandGroup key={group} heading={group}>
                     {commands.filter((command) => command.group === group).map((command) => (
