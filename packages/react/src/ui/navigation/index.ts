@@ -6,6 +6,6 @@ export { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 export { Pagination } from './pagination.component'
 export type { PaginationProps } from './pagination.component'
 export { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs.component'
-export type { TabsListProps, TabsTriggerProps, TabsVariant } from './tabs.component'
+export type { TabsContentProps, TabsListProps, TabsTriggerProps, TabsVariant } from './tabs.component'
 export { Stepper } from './stepper.component'
 export type { StepperProps, StepperStep } from './stepper.component'

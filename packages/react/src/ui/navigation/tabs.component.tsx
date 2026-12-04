@@ -1,32 +1,55 @@
 import { X } from 'lucide-react'
 import { Tabs as TabsPrimitive } from 'radix-ui'
-import { type ComponentProps, type KeyboardEvent, type SyntheticEvent, useCallback, useEffect, useRef, useState } from 'react'
+import { type ComponentProps, type CSSProperties, type KeyboardEvent, type SyntheticEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { activeIndicatorClassName, useActiveIndicator } from '../active-indicator'
 import { cn } from '../../class-names'
 
+/** The smallest distance a panel travels in, in px, so a move to the next tab still reads as a slide. */
+const MIN_PANEL_SHIFT = 24
+
 /**
- * The Tabs root. When the active tab changes, it records on `data-direction` which way the indicator moved, so the
- * new panel slides in from that side: from the right for a tab further on, from the left for an earlier one, and
- * from below or above in a vertical list. The first panel does not move, and reduced motion keeps panels still.
+ * How far the new panel starts from its place: the distance the indicator travels, scaled by how much bigger the
+ * panel is than the list (a parallax), at least {@link MIN_PANEL_SHIFT} and at most half the panel.
+ *
+ * @param travel - The signed distance between the old and the new tab, in px.
+ * @param listSize - The width (or height, in a vertical list) of the tab list.
+ * @param panelSize - The width (or height) of the tabs root.
+ * @param forward - True when the new tab comes after the old one.
+ * @returns The signed start offset of the panel content, in px.
+ */
+function panelShift (travel: number, listSize: number, panelSize: number, forward: boolean): number {
+  const scaled = Math.abs(travel) * (listSize > 0 ? panelSize / listSize : 1)
+  const size = Math.min(Math.max(scaled, MIN_PANEL_SHIFT), Math.max(panelSize / 2, MIN_PANEL_SHIFT))
+
+  return Math.round(forward ? size : -size)
+}
+
+/**
+ * The Tabs root. When the active tab changes, the content of the new panel slides in with the indicator, from the
+ * side the indicator came from. It travels further than the indicator, in proportion to the size of the panel, so
+ * it moves faster, like a parallax. The panel frame stays still, and the first panel does not move. Reduced motion
+ * keeps panels still.
  *
  * @param props - Radix Tabs root props. `orientation="vertical"` puts the list beside the panels.
  * @returns The tabs.
  */
-export function Tabs ({ className, value, defaultValue, onValueChange, orientation = 'horizontal', ...props }: ComponentProps<typeof TabsPrimitive.Root>) {
-  /** Where the new panel comes from, relative to the old one. */
-  type TabTravel = 'next' | 'previous' | 'below' | 'above'
+export function Tabs ({ className, style, value, defaultValue, onValueChange, orientation = 'horizontal', ...props }: ComponentProps<typeof TabsPrimitive.Root>) {
   const rootRef = useRef<HTMLDivElement>(null)
   const currentRef = useRef(value ?? defaultValue)
-  const [travel, setTravel] = useState<TabTravel>()
+  const [shift, setShift] = useState<number>()
 
   const follow = useCallback((next: string) => {
-    const order = [...rootRef.current?.querySelectorAll<HTMLElement>('[data-slot=tabs-trigger]') ?? []].map((trigger) => trigger.dataset.value)
-    const from = order.indexOf(currentRef.current)
-    const to = order.indexOf(next)
+    const root = rootRef.current
+    const triggers = [...root?.querySelectorAll<HTMLElement>('[data-slot=tabs-trigger]') ?? []]
+    const from = triggers.find((trigger) => trigger.dataset.value === currentRef.current)
+    const to = triggers.find((trigger) => trigger.dataset.value === next)
     currentRef.current = next
-    if (from === -1 || to === -1 || from === to) return
-    const forward = to > from
-    setTravel(orientation === 'vertical' ? (forward ? 'below' : 'above') : (forward ? 'next' : 'previous'))
+    if (!root || !from || !to || from === to) return
+    const vertical = orientation === 'vertical'
+    const list = root.querySelector<HTMLElement>('[data-slot=tabs-list]')
+    const travel = vertical ? to.offsetTop - from.offsetTop : to.offsetLeft - from.offsetLeft
+    const forward = triggers.indexOf(to) > triggers.indexOf(from)
+    setShift(panelShift(travel, (vertical ? list?.offsetHeight : list?.offsetWidth) ?? 0, vertical ? root.offsetHeight : root.offsetWidth, forward))
   }, [orientation])
 
   useEffect(() => {
@@ -37,7 +60,8 @@ export function Tabs ({ className, value, defaultValue, onValueChange, orientati
     <TabsPrimitive.Root
       ref={rootRef}
       data-slot='tabs'
-      data-direction={travel}
+      data-direction={shift === undefined ? undefined : (orientation === 'vertical' ? 'y' : 'x')}
+      style={shift === undefined ? style : { ...style, '--tab-shift': `${String(shift)}px` } as CSSProperties}
       value={value}
       defaultValue={defaultValue}
       orientation={orientation}
@@ -45,7 +69,7 @@ export function Tabs ({ className, value, defaultValue, onValueChange, orientati
         follow(next)
         onValueChange?.(next)
       }}
-      className={cn('group/tabs flex gap-3 data-[orientation=horizontal]:flex-col', className)}
+      className={cn('group/tabs flex gap-3 data-[orientation=horizontal]:flex-col has-[>[data-slot=tabs-list][data-variant=outline]]:gap-0', className)}
       {...props}
     />
   )
@@ -169,7 +193,7 @@ export function TabsTrigger ({ className, count, onClose, closeLabel = 'Close ta
         'group-data-[variant=pill]/tabs-list:h-[calc(var(--control-h)-6px)] group-data-[variant=pill]/tabs-list:rounded-sm group-data-[variant=pill]/tabs-list:px-3 group-data-[variant=pill]/tabs-list:text-[13px]',
         'group-data-[variant=underline]/tabs-list:py-2.5 group-data-[variant=underline]/tabs-list:text-sm',
         'group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:justify-start group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:px-3 group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:py-2',
-        'group-data-[variant=outline]/tabs-list:h-(--control-h) group-data-[variant=outline]/tabs-list:px-3.5 group-data-[variant=outline]/tabs-list:text-sm group-data-[variant=outline]/tabs-list:data-[orientation=vertical]:justify-start',
+        'group-data-[variant=outline]/tabs-list:h-(--control-h) group-data-[variant=outline]/tabs-list:rounded-t-md group-data-[variant=outline]/tabs-list:focus-visible:ring-inset group-data-[variant=outline]/tabs-list:px-3.5 group-data-[variant=outline]/tabs-list:text-sm group-data-[variant=outline]/tabs-list:data-[orientation=vertical]:justify-start',
         className,
       )}
       {...props}
@@ -205,23 +229,32 @@ export function TabsTrigger ({ className, count, onClose, closeLabel = 'Close ta
   )
 }
 
+/** Props of {@link TabsContent}. */
+export interface TabsContentProps extends ComponentProps<typeof TabsPrimitive.Content> {
+  /** Classes for the content inside the panel: its layout, such as `flex flex-col gap-4`. `className` styles the frame. */
+  bodyClassName?: string
+}
+
 /**
- * The panel of one tab. After a change it slides in from the side the indicator came from (see {@link Tabs}).
+ * The panel of one tab. The panel itself (its frame, from `className`) stays still. After a change, its content
+ * slides in with the indicator (see {@link Tabs}) and is clipped by the frame. With the `outline` list, the panel
+ * joins the list with no gap, so give it the side and bottom borders.
  *
- * @param props - Radix Tabs content props.
+ * @param props - `bodyClassName` and Radix Tabs content props.
  * @returns The panel.
  */
-export function TabsContent ({ className, ...props }: ComponentProps<typeof TabsPrimitive.Content>) {
+export function TabsContent ({ className, bodyClassName, children, ...props }: TabsContentProps) {
   return (
-    <TabsPrimitive.Content
-      data-slot='tabs-content'
-      className={cn(
-        'flex-1 outline-none',
-        'group-data-[direction=next]/tabs:animate-tab-in-next group-data-[direction=previous]/tabs:animate-tab-in-previous',
-        'group-data-[direction=below]/tabs:animate-tab-in-below group-data-[direction=above]/tabs:animate-tab-in-above motion-reduce:animate-none',
-        className,
-      )}
-      {...props}
-    />
+    <TabsPrimitive.Content data-slot='tabs-content' className={cn('flex-1 overflow-clip outline-none', className)} {...props}>
+      <div
+        data-slot='tabs-content-body'
+        className={cn(
+          'group-data-[direction=x]/tabs:animate-tab-in-x group-data-[direction=y]/tabs:animate-tab-in-y motion-reduce:animate-none',
+          bodyClassName,
+        )}
+      >
+        {children}
+      </div>
+    </TabsPrimitive.Content>
   )
 }
