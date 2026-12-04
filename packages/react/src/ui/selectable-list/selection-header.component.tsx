@@ -23,7 +23,8 @@ export interface SelectionHeaderProps {
 
 /**
  * The header row of a selectable list, in the Gmail layout: the header checkbox and its menu always stay at the start
- * of the row, and the count and the actions show to its right while some items are selected. The row does not move or
+ * of the row, and the count and the actions show to its right while some items are selected. The checkbox also clears
+ * the selection, so the row has no separate clear button. The row does not move or
  * change height when the selection changes. It sticks to the top of the scrolling area.
  *
  * @param props - The selection, the actions, the filters and the summary.
@@ -35,7 +36,7 @@ export function SelectionHeader ({ selection, actions, filters, summary, countLa
       <SelectAllCheckbox selection={selection} filters={filters} />
       {selection.count === 0
         ? <div className='text-sm text-muted-foreground'>{summary}</div>
-        : <BulkActionBar selection={selection} countLabel={countLabel} className='static flex-1 rounded-none border-0 bg-transparent p-0 shadow-none'>{actions}</BulkActionBar>}
+        : <BulkActionBar selection={selection} countLabel={countLabel} clearable={false} className='static flex-1 rounded-none border-0 bg-transparent p-0 shadow-none'>{actions}</BulkActionBar>}
     </div>
   )
 }

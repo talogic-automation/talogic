@@ -136,6 +136,7 @@ describe('SelectableList', () => {
     expect(row).toContainElement(all)
     expect(row).toContainElement(screen.getByRole('button', { name: 'Archive' }))
     expect(row).toHaveTextContent('2 selected')
+    expect(screen.queryByRole('button', { name: 'Clear selection' })).not.toBeInTheDocument()
   })
 
   it('supports Space, Shift+arrows, Ctrl+A and Esc', async () => {
