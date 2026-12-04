@@ -72,4 +72,20 @@ describe('Tabs', () => {
     await userEvent.keyboard('{Delete}')
     expect(onClose).toHaveBeenCalledTimes(2)
   })
+
+  it('eases the panel frame from the old panel height to the new one', async () => {
+    const animate = jest.fn()
+    const height = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetHeight')
+    Object.defineProperties(HTMLElement.prototype, {
+      offsetHeight: { configurable: true, get (this: HTMLElement) { return this.textContent.includes('Runs panel') ? 240 : 120 } },
+      animate:      { configurable: true, value: animate },
+    })
+    render(<Documents />)
+
+    await userEvent.click(screen.getByRole('tab', { name: /Runs/ }))
+
+    expect(animate).toHaveBeenCalledWith([{ minHeight: '120px', maxHeight: '120px' }, { minHeight: '240px', maxHeight: '240px' }], expect.objectContaining({ duration: 250 }))
+    if (height) Object.defineProperty(HTMLElement.prototype, 'offsetHeight', height)
+    Reflect.deleteProperty(HTMLElement.prototype, 'animate')
+  })
 })
