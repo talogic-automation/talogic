@@ -78,15 +78,17 @@ const COLUMNS = [
 ]
 
 /** The site header, with a products panel, and the animated mobile menu below 768 px. */
-export const Header: Story = { render: () => <SiteHeader nav={NAV} actions={ACTIONS} /> }
+export const Header: Story = { parameters: { docs: { story: { inline: false, iframeHeight: 480 } } }, render: () => <SiteHeader nav={NAV} actions={ACTIONS} /> }
 
 /**
  * The mobile menu on a phone. Press the toggle: the panel grows out of it while the page blurs and turns grey,
  * and the toggle twirls into an X. With reduced motion turned on in the system, the panel only fades.
  */
 export const MobileMenu: Story = {
-  globals: { viewport: { value: 'mobile2', isRotated: false } },
-  render:  () => (
+  // On the Docs page the story gets its own frame, so the open menu has room.
+  parameters: { docs: { story: { inline: false, iframeHeight: 640 } } },
+  globals:    { viewport: { value: 'mobile2', isRotated: false } },
+  render:     () => (
     <div className='text-base'>
       <SiteHeader nav={NAV} actions={ACTIONS} />
       <Hero

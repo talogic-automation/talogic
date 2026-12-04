@@ -138,7 +138,8 @@ export const Settings: Story = {
 
 /** A single-product app such as daygic: no product switcher; the symbol collapses the sidebar, and collapsed shows only the symbol. The version slides away under the collapse button. */
 export const SingleProductApp: Story = {
-  parameters: { layout: 'fullscreen' },
+  // The shell fills its window, so on the Docs page it gets its own frame.
+  parameters: { layout: 'fullscreen', docs: { story: { inline: false, iframeHeight: 640 } } },
   render:     () => (
     <AppShell product='daygic' brand='logo' nav={NAV} user={{ name: 'Ed R.', initials: 'ER' }} sidebarNote='version 0.6.4'>
       <PageHeader title='Today' description='Click the daygic symbol to collapse the sidebar.' />
@@ -158,7 +159,8 @@ export const SingleProductApp: Story = {
  * ```
  */
 export const PinnedHeaderAndStatusBar: Story = {
-  parameters: { layout: 'fullscreen' },
+  // The shell fills its window, so on the Docs page it gets its own frame.
+  parameters: { layout: 'fullscreen', docs: { story: { inline: false, iframeHeight: 640 } } },
   render:     () => (
     <AppShell
       product='daygic'
@@ -188,7 +190,8 @@ export const PinnedHeaderAndStatusBar: Story = {
 
 /** The whole portal page: shell, header, stats and the runs table. Press ⌘K or Ctrl K for the palette. */
 export const Portal: Story = {
-  parameters: { layout: 'fullscreen' },
+  // The shell fills its window, so on the Docs page it gets its own frame.
+  parameters: { layout: 'fullscreen', docs: { story: { inline: false, iframeHeight: 640 } } },
   render:     () => (
     <AppShell
       product='pargic'
