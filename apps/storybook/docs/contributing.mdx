@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title='Docs/Contributing' />
+
+# Contributing
+
+The repository is a MonoSmith workspace: `packages/react`, `packages/icons`, `packages/i18n` and this Storybook in
+`apps/storybook`.
+
+## Commands
+
+```sh
+smith run lint typecheck test build    # every project
+npm run dev -w @talogic/storybook       # this Storybook on port 6006
+npm run icons -w @talogic/icons         # check and generate the icons
+```
+
+## Rules
+
+- **Vertical slices.** Each folder under `src` is one slice with an `index.ts` barrel, and each file is named
+  `<name>.<role>.ts(x)`: `.component`, `.hook`, `.recipe`, `.policy`, `.algorithm`, `.contract`. ESLint checks it.
+- **Document every export** with TSDoc: the purpose, each parameter and the return value.
+- **Write a story for every state**, and a test for every behaviour.
+- **Use the tokens.** No raw colours, shadows, radii or easing curves in a component.
+
+## Releases
+
+A merge to `main` releases every package that changed, from the conventional commit titles: `feat:` gives a minor
+version and `fix:` a patch. The same merge deploys this Storybook.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <path class="pk" stroke-width="2.8" d="M6 5v14"/>
+  <circle class="p" cx="6" cy="5" r="2.6"/>
+  <circle class="p" cx="6" cy="19" r="2.6"/>
+  <path class="pk" stroke-width="2.8" d="M18 19V9.5A3.5 3.5 0 0 0 14.5 6H13"/>
+  <circle class="p" cx="18" cy="19" r="2.6"/>
+  <path class="p" d="M9 6l4.4-3.4v6.8z"/>
+</svg>

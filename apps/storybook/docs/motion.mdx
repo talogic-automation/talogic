@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title='Docs/Motion' />
+
+# Motion
+
+Motion is part of the identity. It shows where an element comes from and where it goes. It is short and it never
+blocks input.
+
+| Element | Motion | Duration and easing |
+|---|---|---|
+| Tab indicator | Slides to the new tab and takes its size: the pill, the underline or the outline card | 250 ms, `ease-emphasised` |
+| Tab panel | Slides in from the side the indicator came from: right or left, or below or above in a vertical list | 260 ms, `ease-emphasised` |
+| Popover, menu, dialog | Grows from its anchor while it fades in | 180 ms in, 140 ms out |
+| Sheet | Slides in from its edge | 320 ms in, 240 ms out |
+| Tag | Grows in when added | 180 ms |
+| File drop overlay | The page blurs under a brand tint, the message grows in with a small overshoot, and a pulse rings its icon | 200 ms fade, 300 ms `ease-overshoot` |
+
+Reduced motion (`prefers-reduced-motion: reduce`) keeps the fades and removes every slide, scale and pulse.
+
+## Tokens
+
+`--ease-emphasised`, `--ease-overshoot` and the `--animate-*` tokens are in `tokens.css`. Use them in new
+components. Do not add a new curve for one component.

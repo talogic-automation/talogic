@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title='Docs/Introduction' />
+
+# Talogic design system
+
+The Talogic design system gives every product of the family (talogic, pargic, daygic, ingic, loomgic, loregic) the
+same components, the same motion and the same identity. Each product changes only its accent colour.
+
+## Packages
+
+| Package | What it gives | Read |
+|---|---|---|
+| `@talogic/react` | Tokens for Tailwind CSS v4, primitives (buttons, fields, overlays, tabs, combobox, tags input, file drop) and patterns for each surface (web, app, desktop, mobile) | [Getting started](?path=/docs/docs-getting-started--docs) |
+| `@talogic/icons` | About 1000 duotone icons in the family style, as tree-shakable React components | [Icons](?path=/docs/docs-icons--docs) |
+| `@talogic/i18n` | One way to translate and format numbers, dates and lists in web and Tauri apps | [Internationalisation](?path=/docs/docs-internationalisation--docs) |
+
+All three are MIT-licensed and public on npm.
+
+## How this Storybook is organised
+
+- **Docs**: guides like this one. Read them first.
+- **Foundations**: colour, type, density, icons and i18n.
+- **Primitives**: the building blocks. Each has a Docs tab with its props, and stories that show each state.
+- **Shared**, **Web**, **App**, **Desktop**, **Mobile**: the patterns of each surface, such as the app shell.
+
+Use the toolbar to change the product, the hue, the theme (light or dark) and the density. Every story follows the
+toolbar.
+
+## Principles
+
+1. **One identity, many products.** A product changes `data-product`, never a component.
+2. **Motion explains.** An element moves from where it came from: the tab indicator slides, and the panel follows
+   from the same side. Reduced motion keeps only fades.
+3. **Accessible by default.** Every control has a name, a keyboard path and a visible focus ring.
+4. **Colour always comes with a word or an icon.** Some product accents share a hue with a status.

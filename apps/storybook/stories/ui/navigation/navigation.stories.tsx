@@ -8,6 +8,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 import { Pagination } from '@talogic/react'
 import { Stepper } from '@talogic/react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@talogic/react'
+import { FileText, Inbox, Settings } from 'lucide-react'
 
 const meta = {
   title: 'Primitives/Navigation',
@@ -32,6 +33,61 @@ export const TabVariants: Story = {
         </TabsList>
       </Tabs>
     </div>
+  ),
+}
+
+/**
+ * Outline tabs open documents or records: the active tab is a card with a brand cap that joins the panel. The card
+ * slides to the new tab, and the panel follows from the same side. Close a tab with its cross or the Delete key.
+ */
+export const OutlineTabs: Story = {
+  render: function OutlineTabsStory () {
+    const [tabs, setTabs] = useState(['brief.md', 'invoice-0412.pdf', 'run-1127.log', 'notes.txt'])
+    const [active, setActive] = useState('brief.md')
+    const close = (tab: string) => {
+      const rest = tabs.filter((item) => item !== tab)
+      if (tab === active) setActive(rest[Math.max(0, tabs.indexOf(tab) - 1)] ?? '')
+      setTabs(rest)
+    }
+
+    return (
+      <Tabs value={active} onValueChange={setActive}>
+        <TabsList variant='outline'>
+          {tabs.map((tab) => <TabsTrigger key={tab} value={tab} onClose={() => { close(tab) }} closeLabel={`Close ${tab}`}><FileText />{tab}</TabsTrigger>)}
+        </TabsList>
+        {tabs.map((tab) => <TabsContent key={tab} value={tab} className='rounded-b-md border border-t-0 p-6 text-muted-foreground'>The content of {tab}.</TabsContent>)}
+      </Tabs>
+    )
+  },
+}
+
+/** A vertical list beside its panels, with counts. The panel slides up or down with the indicator. */
+export const VerticalTabs: Story = {
+  render: () => (
+    <div className='flex flex-col gap-10'>
+      {(['pill', 'underline', 'outline'] as const).map((variant) => (
+        <Tabs key={variant} defaultValue='inbox' orientation='vertical'>
+          <TabsList variant={variant}>
+            <TabsTrigger value='inbox' count={12}><Inbox />Inbox</TabsTrigger>
+            <TabsTrigger value='drafts' count={3}><FileText />Drafts</TabsTrigger>
+            <TabsTrigger value='settings'><Settings />Settings</TabsTrigger>
+          </TabsList>
+          {['inbox', 'drafts', 'settings'].map((tab) => <TabsContent key={tab} value={tab} className='text-muted-foreground'>The {tab} of the {variant} variant.</TabsContent>)}
+        </Tabs>
+      ))}
+    </div>
+  ),
+}
+
+/** `fitted` shares the full width between the tabs. */
+export const FittedTabs: Story = {
+  render: () => (
+    <Tabs defaultValue='day'>
+      <TabsList fitted>
+        {['Day', 'Week', 'Month', 'Year'].map((tab) => <TabsTrigger key={tab} value={tab.toLowerCase()}>{tab}</TabsTrigger>)}
+      </TabsList>
+      {['day', 'week', 'month', 'year'].map((tab) => <TabsContent key={tab} value={tab} className='text-muted-foreground'>The {tab} view.</TabsContent>)}
+    </Tabs>
   ),
 }
 

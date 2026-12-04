@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <ellipse class="s" cx="10" cy="20.2" rx="4.6" ry="1.6"/>
+  <path class="p" fill-rule="evenodd" d="M10 2.5a6.5 6.5 0 0 1 6.5 6.5c0 4.2-4.4 8.3-5.7 9.4a1.2 1.2 0 0 1-1.6 0C7.9 17.3 3.5 13.2 3.5 9A6.5 6.5 0 0 1 10 2.5zM10 6.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8z"/>
+  <path class="pk" stroke-width="2.6" d="M14.6 17.6l2.2 2.2 4-4.2"/>
+</svg>

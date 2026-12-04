@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title='Docs/Icons' />
+
+# Icons
+
+`@talogic/icons` holds about 1000 original icons in the family style: heavy flat shapes, round bar ends, sharp
+wedge arrowheads, and no outlines. Icons for living things (nature, weather, people, feelings) are built from
+capsules, like the daygic mark. Some curved arrows end in the barbed tip of the pargic `c`.
+
+Browse and search every icon in **Foundations/Icons**. Click an icon to copy its import.
+
+## Use
+
+```tsx
+import { UploadIcon } from '@talogic/icons'
+
+const examples = (
+  <>
+    <UploadIcon />                          {/* 24 px, theme colour and its bleached tint */}
+    <UploadIcon size={16} tone='current' /> {/* follows the text colour, for buttons and menus */}
+    <UploadIcon title='Upload a file' />    {/* a meaningful icon, named for assistive technology */}
+  </>
+)
+```
+
+## Duotone
+
+Every icon has two layers. The primary layer uses the theme colour (`--brand`). The secondary layer uses its
+bleached tint (`--brand-soft`). Set `--icon-primary` and `--icon-secondary` on any parent to change them.
+
+## Pickers
+
+`@talogic/icons/catalogue` exports `ICONS`, `ICON_CATEGORIES` and `DynamicIcon`, for an icon picker such as the
+pargic project icon. It loads every icon, so import it only where a picker needs it.
+
+## Add an icon
+
+Read `packages/icons/STYLE.md`, draw the SVG in `svg/<category>/<name>.svg`, then run `npm run icons -w
+@talogic/icons`. The command checks every rule and generates the components.

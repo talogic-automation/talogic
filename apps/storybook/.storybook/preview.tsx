@@ -44,6 +44,7 @@ const withTalogicTheme: Decorator = (Story, context) => {
 }
 
 const preview: Preview = {
+  tags:        ['autodocs'],
   decorators:  [withTalogicTheme],
   globalTypes: {
     product: {
@@ -79,7 +80,7 @@ const preview: Preview = {
     layout:   'padded',
     controls: { expanded: true },
     options:  {
-      storySort: { order: ['Foundations', 'Primitives', 'Shared', 'Web', 'App', 'Desktop', 'Mobile'] },
+      storySort: { order: ['Docs', ['Introduction', 'Getting started', 'Theming', 'Motion', 'Icons', 'Internationalisation', 'Contributing'], 'Foundations', 'Primitives', 'Shared', 'Web', 'App', 'Desktop', 'Mobile'] },
     },
   },
 }

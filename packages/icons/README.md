@@ -1,0 +1,121 @@
+# @talogic/icons
+
+Talogic duotone icons for React. Each icon is one component. Bundlers keep only the icons that you import.
+
+## Install
+
+```sh
+npm install @talogic/icons
+```
+
+The package needs React 19 (a peer dependency). It needs no stylesheet.
+
+## Use
+
+```tsx
+import { ArrowRightIcon, SettingsIcon } from '@talogic/icons'
+
+<ArrowRightIcon />
+<SettingsIcon size={16} tone='current' title='Settings' />
+```
+
+Every icon takes these props, and all other SVG props (`className`, `onClick`, `ref`, `style` and more):
+
+| Prop | Type | Default | Use |
+|---|---|---|---|
+| `size` | number or CSS length | `24` | The width and height: `16`, `'1.5em'`, `'100%'`. |
+| `tone` | `'brand'` or `'current'` | `'brand'` | The colour scheme. See [Tones](#tones). |
+| `title` | string | none | The accessible name. See [Accessibility](#accessibility). |
+
+The component name is the icon name in PascalCase with an `Icon` suffix: `arrow-right` gives `ArrowRightIcon`.
+
+`Icon` is the base component. It draws a list of shapes. `createIcon(name, nodes)` makes a component from a
+name and a list of shapes. Use them for an icon that is not in the package.
+
+## Tones
+
+Each icon has two layers: a primary layer for the marks that name the icon, and a secondary layer for bodies
+and backgrounds.
+
+- `brand` paints the primary layer in the theme colour `--brand` and the secondary layer in `--brand-soft`.
+  Without these variables, the primary layer uses the text colour and the secondary layer uses 20 % of it.
+- `current` paints the primary layer in the text colour and the secondary layer in 18 % of the text colour.
+  Use it in buttons, menus and text, where the icon must follow the text colour.
+
+## Theming
+
+Set `--icon-primary` and `--icon-secondary` to override the colours of the `brand` tone. They apply to every
+icon inside the element:
+
+```css
+.warning-panel {
+  --icon-primary: #d9480f;
+  --icon-secondary: #ffe8cc;
+}
+```
+
+The colours are inline SVG attributes with CSS variable fallbacks. Thus an icon works with no stylesheet,
+and a stylesheet can change all icons with two variables.
+
+## Accessibility
+
+- Without `title`, the icon has `aria-hidden="true"`. Use this form when text beside the icon gives the meaning.
+- With `title`, the icon has `role="img"` and a `<title>`, which gives its accessible name. Use this form when
+  the icon is alone, for example in an icon button without text.
+
+## The catalogue entry
+
+`@talogic/icons/catalogue` holds every icon in one module. Use it for pickers and galleries, where the icon
+name is data, for example the pargic project-icon picker. It adds every icon to the bundle, so do not use it
+for icons that you know at build time.
+
+```tsx
+import { DynamicIcon, ICON_CATEGORIES, ICONS, isIconName } from '@talogic/icons/catalogue'
+
+<DynamicIcon name={project.icon} size={20} />
+```
+
+| Export | Is |
+|---|---|
+| `DynamicIcon` | Draws the icon with the `name` prop. It draws nothing when no icon has that name. |
+| `ICONS` | Every icon component, by icon name. |
+| `ICON_CATEGORIES` | The icon names of each category, for example `arrows` or `files`. |
+| `ICON_NAMES` | Every icon name. `IconName` is the type of one name. |
+| `isIconName` | Tells if a string is an icon name, for example a stored value. |
+
+## Add an icon
+
+1. Draw the icon in `svg/<category>/<name>.svg`. The name is kebab-case and unique across all categories.
+2. Follow [STYLE.md](STYLE.md): the root element, the four layer classes (`p`, `pk`, `s`, `sk`), the weights
+   and the shape rules.
+3. Run `npm run icons`. The command checks every source against STYLE.md and writes the generated modules.
+   When a source breaks a rule, the command lists every problem and writes nothing.
+4. Review the contact sheet at 16, 24 and 48 px, in both tones and in the dark theme:
+   `node tools/contact-sheet.mjs sheet.png svg/<category>`.
+
+`npm run build` runs `npm run icons` first.
+
+## Package layout
+
+| Path | Holds |
+|---|---|
+| `svg/` | The icon sources, one folder per category. |
+| `tools/build-icons.mjs` | The generator. It imports the validator from `src/glyph-source` (Node 24 strips the types). |
+| `src/glyph-source/` | The source checks of STYLE.md, and the component name of an icon. |
+| `src/icon/` | `Icon`, `createIcon` and the tone colours. |
+| `src/glyphs/` | Generated: one component per icon, in `glyph-icons.component.tsx`. |
+| `src/icon-catalogue/` | `DynamicIcon` and the generated catalogue, `icon-catalogue.content.ts`. |
+
+Do not edit the generated files. Run `npm run icons` instead.
+
+## Exception to the slice rules
+
+- Path: `src/catalogue.ts`.
+- Rule waived: only `index.ts` and `main.ts` sit at the root of `src` (`vertical-slices/file-role`).
+- Constraint: the file is the second package entry, `@talogic/icons/catalogue`. The package export map and
+  the Storybook alias name this path. It only re-exports the `icon-catalogue` slice.
+- Owner: the Talogic design system. Permanent while the package has two entries.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

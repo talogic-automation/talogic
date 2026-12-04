@@ -38,13 +38,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.smith/versions
-          key: smith-versions-${{ runner.os }}-${{ runner.arch }}-3.9.0
+          key: smith-versions-${{ runner.os }}-${{ runner.arch }}-3.11.1
       - name: Install smith
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          npm install --global --registry https://registry.npmjs.org/ monosmith@^3 && SMITH_VERSION=3.9.0 smith --version
+          npm install --global --registry https://registry.npmjs.org/ monosmith@^3 && SMITH_VERSION=3.11.1 smith --version
           smith --version
       # smith:slot before-setup
       # npm reads the publish token from NODE_AUTH_TOKEN, which the Release step passes. The

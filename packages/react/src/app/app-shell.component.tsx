@@ -45,6 +45,43 @@ export interface AppCommand {
   onSelect: () => void
 }
 
+/**
+ * The page area. It scrolls with padding by default. When the page renders an {@link AppShellBody}, the area stops
+ * scrolling and lays the parts out, so an {@link AppShellHeader} stays in place and only the body scrolls.
+ */
+const pageClassName = [
+  'flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-6 [scrollbar-gutter:stable]',
+  'has-[>[data-slot=app-shell-body]]:gap-0 has-[>[data-slot=app-shell-body]]:overflow-hidden has-[>[data-slot=app-shell-body]]:p-0',
+].join(' ')
+
+/** Props of {@link AppShellHeader} and {@link AppShellBody}. */
+export interface AppShellPartProps {
+  children:   ReactNode
+  className?: string
+}
+
+/**
+ * The optional pinned top of a page in an {@link AppShell}, such as a {@link PageHeader} with its actions. It does
+ * not scroll. Render it beside an {@link AppShellBody}, as a direct child of the page (a fragment is fine).
+ *
+ * @param props - The header content.
+ * @returns The header area.
+ */
+export function AppShellHeader ({ children, className }: AppShellPartProps) {
+  return <div data-slot='app-shell-header' className={cn('shrink-0 border-b px-6 py-4', className)}>{children}</div>
+}
+
+/**
+ * The scrolling content of a page in an {@link AppShell}. With it, the page area stops scrolling as a whole, so an
+ * {@link AppShellHeader} above it and the shell's status bar below it stay in view.
+ *
+ * @param props - The content.
+ * @returns The scrolling area.
+ */
+export function AppShellBody ({ children, className }: AppShellPartProps) {
+  return <div data-slot='app-shell-body' className={cn('flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-6 [scrollbar-gutter:stable]', className)}>{children}</div>
+}
+
 /** Props of {@link AppShell}. */
 export interface AppShellProps {
   /** The product, for the switcher or the brand. Theme the accent with ThemeRoot or `<html data-product>`. */
@@ -72,8 +109,16 @@ export interface AppShellProps {
   user?:            { name: string, role?: string, initials: string }
   /** The breadcrumb at the start of the top bar. */
   breadcrumb?:      ReactNode
-  /** Icon buttons at the end of the top bar. */
+  /**
+   * Icon buttons at the end of the top bar. Without `topActions` and `breadcrumb`, the top bar shows only below
+   * the md breakpoint, where it holds the button that opens the sidebar.
+   */
   topActions?:      ReactNode
+  /**
+   * A 40 px bar at the bottom of the content column, beside the sidebar, such as a capture state, a device and the
+   * last sync. It stays in place: only the page above it scrolls.
+   */
+  statusBar?:       ReactNode
   /** The commands of the palette, opened with ⌘K or Ctrl+K. Without commands, the search button and shortcut are hidden. */
   commands?:        readonly AppCommand[]
   /** The page. */
@@ -90,7 +135,7 @@ export interface AppShellProps {
  * @param props - Product, navigation, user, top bar, commands and the page.
  * @returns The shell.
  */
-export function AppShell ({ product, brand = 'switcher', workspace, onProductChange, nav, secondaryNav, sidebarFooter, sidebarNote, user, breadcrumb, topActions, commands, children, className }: AppShellProps) {
+export function AppShell ({ product, brand = 'switcher', workspace, onProductChange, nav, secondaryNav, sidebarFooter, sidebarNote, user, breadcrumb, topActions, statusBar, commands, children, className }: AppShellProps) {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const openPalette = useCallback(() => setPaletteOpen(true), [])
   useCommandShortcut(openPalette, Boolean(commands?.length))
@@ -133,19 +178,24 @@ export function AppShell ({ product, brand = 'switcher', workspace, onProductCha
   )
 
   return (
-    <div data-slot='app-shell' className={cn('flex min-h-screen flex-wrap bg-background', className)}>
-      <Sidebar variant='nav' label='Workspace' className='sticky top-0 h-screen max-md:hidden'>
+    <div data-slot='app-shell' className={cn('flex h-dvh overflow-hidden bg-background', className)}>
+      <Sidebar variant='nav' label='Workspace' className='h-dvh max-md:hidden'>
         {sidebarBody}
       </Sidebar>
-      <div className='relative flex min-w-0 flex-[999_1_560px] flex-col'>
-        <div className='flex h-14 flex-wrap items-center gap-3 border-b px-6'>
+      <div className='relative flex min-h-0 min-w-0 flex-1 flex-col'>
+        <div data-slot='app-top-bar' className={cn('flex h-14 shrink-0 flex-wrap items-center gap-3 border-b px-6', !breadcrumb && !topActions && 'md:hidden')}>
           <SidebarSheet label='Workspace' className='-ms-2 md:hidden'>
             <Sidebar variant='nav' label='Workspace' collapsed={false} className='w-full'>{sidebarBody}</Sidebar>
           </SidebarSheet>
           {breadcrumb}
           {topActions && <div className='ms-auto flex items-center gap-1.5'>{topActions}</div>}
         </div>
-        <main className='flex flex-col gap-5 p-6'>{children}</main>
+        <main data-slot='app-shell-page' className={pageClassName}>{children}</main>
+        {statusBar && (
+          <footer data-slot='app-status-bar' aria-label='Status' className='flex h-10 shrink-0 items-center gap-3 border-t bg-background px-6 text-xs text-muted-foreground'>
+            {statusBar}
+          </footer>
+        )}
       </div>
       {commands?.length
         ? (

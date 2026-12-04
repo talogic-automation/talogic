@@ -32,9 +32,9 @@ export function Field ({ label, hint, error, id, children, className }: FieldPro
   const describedBy = [hintId, errorId].filter(Boolean).join(' ')
 
   return (
-    <FieldControlContext value={{ id: controlId, describedBy, invalid: Boolean(error) }}>
+    <FieldControlContext value={{ id: controlId, describedBy, invalid: Boolean(error), labelId: `${controlId}-label` }}>
       <div data-slot='field' className={cn('flex flex-col gap-1.5', className)}>
-        <Label htmlFor={controlId}>{label}</Label>
+        <Label id={`${controlId}-label`} htmlFor={controlId}>{label}</Label>
         {children}
         {hint && <p id={hintId} className='m-0 text-xs text-muted-foreground'>{hint}</p>}
         {error && <p id={errorId} className='m-0 text-xs text-destructive'>{error}</p>}

@@ -8,6 +8,8 @@ export interface FieldControlState {
   describedBy: string
   /** True when the field shows an error. */
   invalid:     boolean
+  /** The id of the field's label, for a control that cannot take the label's `for` link. */
+  labelId?:    string
 }
 
 /** The context a {@link Field} provides. Null outside a field. */
@@ -36,4 +38,14 @@ export function useFieldControl (own: FieldControlProps = {}): FieldControlProps
     'aria-describedby': own['aria-describedby'] ?? (field.describedBy || undefined),
     'aria-invalid':     own['aria-invalid'] ?? (field.invalid || undefined),
   }
+}
+
+/**
+ * The id of the label of the {@link Field} around a control. A control whose library writes its own `id`, such as
+ * the cmdk input of a combobox, points `aria-labelledby` at it instead of relying on the label's `for` link.
+ *
+ * @returns The label id, or undefined outside a field.
+ */
+export function useFieldLabelId (): string | undefined {
+  return useContext(FieldControlContext)?.labelId
 }

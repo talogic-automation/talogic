@@ -1,5 +1,5 @@
-export { AppShell } from './app-shell.component'
-export type { AppCommand, AppNavItem, AppShellProps } from './app-shell.component'
+export { AppShell, AppShellBody, AppShellHeader } from './app-shell.component'
+export type { AppCommand, AppNavItem, AppShellPartProps, AppShellProps } from './app-shell.component'
 export { commandShortcutLabel, useCommandShortcut, useCommandShortcutLabel } from './command-shortcut.hook'
 export { FilterBar, FilterChip } from './filter-bar.component'
 export type { FilterBarProps, FilterChipProps } from './filter-bar.component'

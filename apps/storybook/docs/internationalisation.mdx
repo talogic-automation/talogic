@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title='Docs/Internationalisation' />
+
+# Internationalisation
+
+`@talogic/i18n` is the one way to translate and format text in every Talogic web and Tauri app. It wraps i18next
+and react-i18next and uses the `Intl` formatters of the browser. The fallback locale is `en-GB`.
+
+```tsx
+import { createI18n, FormatNumber, I18nProvider, useT } from '@talogic/i18n'
+
+const i18n = await createI18n({
+  supportedLocales: ['en-GB', 'pt-BR'],
+  defaultNamespace: 'common',
+  namespaces:       ['common'],
+  loadNamespace:    (locale, ns) => import(`./locales/${locale}/${ns}.json`),
+})
+
+function Basket ({ items, total }) {
+  const t = useT()
+
+  return <p>{t('basket.items', { count: items })} · <FormatNumber value={total} style='currency' currency='EUR' /></p>
+}
+
+<I18nProvider i18n={i18n}><Basket items={3} total={42.5} /></I18nProvider>
+```
+
+The locale comes from the saved choice, then the operating system (a Tauri app passes `getOsLocale`), then the
+browser, then `en-GB`. `I18nProvider` sets `<html lang>` and `dir`, so right-to-left languages work.
+
+See **Foundations/i18n** for a live switcher, and the package README for key types and file layout.
