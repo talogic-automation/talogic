@@ -399,8 +399,6 @@
   --animate-menu-line-middle-close: menu-line-middle-close 300ms var(--ease-emphasised) 120ms both;
   --animate-drop-in: drop-in 200ms var(--ease-emphasised) both;
   --animate-drop-out: drop-out 140ms ease-in both;
-  --animate-tab-in-x: tab-in-x 250ms var(--ease-emphasised) both;
-  --animate-tab-in-y: tab-in-y 250ms var(--ease-emphasised) both;
   --animate-tab-in-z: tab-in-z 250ms var(--ease-emphasised) both;
 
   @keyframes fade-in {
@@ -421,19 +419,7 @@
     to { opacity: 0; translate: 0 -6px; }
   }
 
-  /* The content of a tab panel slides in with the indicator, further and so faster (a parallax): Tabs sets
-     --tab-shift from the distance the indicator travels and the size of the panel. */
-  @keyframes tab-in-x {
-    from { opacity: 0; translate: var(--tab-shift, 24px) 0; }
-    60% { opacity: 1; }
-  }
-
-  @keyframes tab-in-y {
-    from { opacity: 0; translate: 0 var(--tab-shift, 24px); }
-    60% { opacity: 1; }
-  }
-
-  /* The content of an outline panel grows into focus in place, while the old content grows past it and blurs out. */
+  /* The content of a tab panel grows into focus in place, while the old content grows past it and blurs out. */
   @keyframes tab-in-z {
     from { opacity: 0; scale: 0.9; filter: blur(4px); }
   }

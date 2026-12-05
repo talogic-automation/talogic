@@ -35,21 +35,17 @@ function LateTabs () {
 }
 
 describe('Tabs', () => {
-  it('slides the new content in from the side the indicator came from', async () => {
+  it('grows the new content into focus in place with every list variant', async () => {
     render(<Documents />)
     const root = screen.getByRole('tablist').closest<HTMLElement>('[data-slot=tabs]')
 
     expect(root).not.toHaveAttribute('data-direction')
 
     await userEvent.click(screen.getByRole('tab', { name: /Notes/ }))
-    expect(root).toHaveAttribute('data-direction', 'x')
-    expect(root?.style.getPropertyValue('--tab-shift')).toBe('24px')
-
-    await userEvent.click(screen.getByRole('tab', { name: 'Brief' }))
-    expect(root?.style.getPropertyValue('--tab-shift')).toBe('-24px')
+    expect(root).toHaveAttribute('data-direction', 'z')
   })
 
-  it('keeps the old content still until a controlled value arrives, then slides the new content in once', async () => {
+  it('keeps the old content still until a controlled value arrives, then changes the content once', async () => {
     render(<LateTabs />)
     const root = screen.getByRole('tablist').closest<HTMLElement>('[data-slot=tabs]')
 
@@ -58,8 +54,7 @@ describe('Tabs', () => {
     expect(root).not.toHaveAttribute('data-direction')
 
     expect(await screen.findByText('Notes panel')).toBeInTheDocument()
-    expect(root).toHaveAttribute('data-direction', 'x')
-    expect(root?.style.getPropertyValue('--tab-shift')).toBe('24px')
+    expect(root).toHaveAttribute('data-direction', 'z')
   })
 
   it('grows the new outline content into focus in place', async () => {
@@ -87,12 +82,12 @@ describe('Tabs', () => {
     expect(screen.getByText('Runs panel')).toHaveAttribute('data-slot', 'tabs-content-body')
   })
 
-  it('moves up and down in a vertical list', async () => {
+  it('grows the new content in place in a vertical list', async () => {
     render(<Documents orientation='vertical' />)
 
     await userEvent.click(screen.getByRole('tab', { name: /Runs/ }))
 
-    expect(screen.getByRole('tablist').closest('[data-slot=tabs]')).toHaveAttribute('data-direction', 'y')
+    expect(screen.getByRole('tablist').closest('[data-slot=tabs]')).toHaveAttribute('data-direction', 'z')
   })
 
   it('shows the count in the name of the tab', () => {
@@ -120,7 +115,7 @@ describe('Tabs', () => {
   })
 
   it('eases the panel frame from the old panel height to the new one', async () => {
-    const animate = jest.fn()
+    const animate = jest.fn(() => ({ addEventListener: jest.fn() }))
     const height = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetHeight')
     Object.defineProperties(HTMLElement.prototype, {
       offsetHeight: { configurable: true, get (this: HTMLElement) { return this.textContent.includes('Runs panel') ? 240 : 120 } },
