@@ -108,7 +108,9 @@ export function Tabs ({ className, style, children, value, defaultValue, onValue
       defaultValue={defaultValue}
       orientation={orientation}
       onValueChange={(next) => {
-        follow(next)
+        // A controlled root follows when the new value arrives (above). The parent can set it later, as when it
+        // keeps the tab in the location hash, and following here too would run the change twice, once backwards.
+        if (value === undefined) follow(next)
         onValueChange?.(next)
       }}
       className={cn('group/tabs flex gap-3 data-[orientation=horizontal]:flex-col has-[>[data-slot=tabs-list][data-variant=outline]]:gap-0', className)}

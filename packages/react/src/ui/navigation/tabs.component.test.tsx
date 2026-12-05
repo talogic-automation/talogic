@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs.component'
 
 function Documents ({ onClose = () => {}, orientation, variant = 'pill' }: { onClose?: () => void, orientation?: 'horizontal' | 'vertical', variant?: 'pill' | 'outline' }) {
@@ -12,6 +13,22 @@ function Documents ({ onClose = () => {}, orientation, variant = 'pill' }: { onC
       </TabsList>
       <TabsContent value='brief'>Brief panel</TabsContent>
       <TabsContent value='runs'>Runs panel</TabsContent>
+      <TabsContent value='notes'>Notes panel</TabsContent>
+    </Tabs>
+  )
+}
+
+/** Tabs whose parent sets the value later, as an app that keeps the tab in the location hash does. */
+function LateTabs () {
+  const [tab, setTab] = useState('brief')
+
+  return (
+    <Tabs value={tab} onValueChange={(next) => { setTimeout(() => { setTab(next) }, 100) }}>
+      <TabsList>
+        <TabsTrigger value='brief'>Brief</TabsTrigger>
+        <TabsTrigger value='notes'>Notes</TabsTrigger>
+      </TabsList>
+      <TabsContent value='brief'>Brief panel</TabsContent>
       <TabsContent value='notes'>Notes panel</TabsContent>
     </Tabs>
   )
@@ -30,6 +47,19 @@ describe('Tabs', () => {
 
     await userEvent.click(screen.getByRole('tab', { name: 'Brief' }))
     expect(root?.style.getPropertyValue('--tab-shift')).toBe('-24px')
+  })
+
+  it('keeps the old content still until a controlled value arrives, then slides the new content in once', async () => {
+    render(<LateTabs />)
+    const root = screen.getByRole('tablist').closest<HTMLElement>('[data-slot=tabs]')
+
+    await userEvent.click(screen.getByRole('tab', { name: 'Notes' }))
+    expect(screen.getByText('Brief panel')).toBeInTheDocument()
+    expect(root).not.toHaveAttribute('data-direction')
+
+    expect(await screen.findByText('Notes panel')).toBeInTheDocument()
+    expect(root).toHaveAttribute('data-direction', 'x')
+    expect(root?.style.getPropertyValue('--tab-shift')).toBe('24px')
   })
 
   it('grows the new outline content into focus in place', async () => {
