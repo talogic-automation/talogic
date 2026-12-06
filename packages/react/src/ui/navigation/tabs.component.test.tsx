@@ -90,6 +90,21 @@ describe('Tabs', () => {
     expect(screen.getByRole('tablist').closest('[data-slot=tabs]')).toHaveAttribute('data-direction', 'z')
   })
 
+  it('makes its child element the tab with asChild, with the count inside it', () => {
+    render(
+      <Tabs defaultValue='access'>
+        <TabsList>
+          <TabsTrigger value='access' count={3} asChild><a href='#access'>Access</a></TabsTrigger>
+        </TabsList>
+      </Tabs>,
+    )
+
+    const tab = screen.getByRole('tab', { name: /Access/ })
+    expect(tab.tagName).toBe('A')
+    expect(tab).toHaveAttribute('href', '#access')
+    expect(tab).toHaveTextContent('Access3')
+  })
+
   it('shows the count in the name of the tab', () => {
     render(<Documents />)
 
