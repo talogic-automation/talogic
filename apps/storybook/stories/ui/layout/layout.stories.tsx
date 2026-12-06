@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@talogic/react'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@talogic/react'
+import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger, Container } from '@talogic/react'
 import { Kbd } from '@talogic/react'
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@talogic/react'
 import { ScrollArea } from '@talogic/react'
@@ -76,6 +77,38 @@ export const SeparatorsAndKeys: Story = {
       <span className='flex items-center gap-1.5 text-[13px] text-muted-foreground'>Search anything <Kbd>⌘</Kbd><Kbd>K</Kbd></span>
       <Separator />
       <div className='flex h-5 items-center gap-3 text-[13px]'>Engine ready<Separator orientation='vertical' />GPU · CUDA 12</div>
+    </div>
+  ),
+}
+
+/** One panel that shows or hides. The panel grows to its height and fades in, like an Accordion answer. */
+export const Collapsibles: Story = {
+  render: () => (
+    <Collapsible className='flex max-w-sm flex-col gap-2'>
+      <div className='flex items-center justify-between'>
+        <span className='text-sm font-medium'>Retry settings</span>
+        <CollapsibleTrigger asChild><Button variant='outline' size='sm'>Show advanced</Button></CollapsibleTrigger>
+      </div>
+      <CollapsibleContent>
+        <div className='flex flex-col gap-1 rounded-lg border p-3 text-[13px] text-muted-foreground'>
+          <span>Retries: 3</span>
+          <span>Back-off: 2 s, doubled each time</span>
+          <span>Time-out: 30 s</span>
+        </div>
+      </CollapsibleContent>
+    </Collapsible>
+  ),
+}
+
+/** The four container widths. Each one centres its content and keeps a gutter that grows with the screen. */
+export const Containers: Story = {
+  render: () => (
+    <div className='flex flex-col gap-3'>
+      {(['narrow', 'default', 'wide', 'full'] as const).map((size) => (
+        <Container key={size} size={size}>
+          <div className='rounded-md bg-brand-soft px-3 py-2 text-[13px] text-brand-text'>{size}</div>
+        </Container>
+      ))}
     </div>
   ),
 }

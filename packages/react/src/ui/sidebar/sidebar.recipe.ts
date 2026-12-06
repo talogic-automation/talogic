@@ -25,3 +25,13 @@ export const navRowClassName = [
   'hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring [&_svg]:size-4 [&_svg]:shrink-0',
   'aria-[current]:bg-brand-soft aria-[current]:text-brand-text',
 ].join(' ')
+
+/** The product name, written down the collapsed panel. It shows only while the sidebar is collapsed. */
+export const collapsedLabelClassName = [
+  // Layout: centred at the bottom, written top to bottom.
+  'pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 [writing-mode:vertical-rl]',
+  // Type and colour.
+  'text-xs font-semibold tracking-[0.06em] text-muted-foreground uppercase',
+  // Motion: it fades in after the panel collapses.
+  'opacity-0 transition-opacity duration-150 group-data-[collapsed]/sidebar:opacity-100 group-data-[collapsed]/sidebar:delay-100 motion-reduce:transition-none',
+].join(' ')

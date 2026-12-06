@@ -1,3 +1,7 @@
+export { FormatBytes } from './format-bytes.component.tsx'
+export type { FormatBytesProps } from './format-bytes.component.tsx'
+export { useFormatBytes } from './format-bytes.hook.ts'
+export type { FormatBytesFunction, FormatBytesOptions } from './format-bytes.hook.ts'
 export { FormatDate } from './format-date.component.tsx'
 export type { FormatDateProps } from './format-date.component.tsx'
 export { useFormatDate } from './format-date.hook.ts'

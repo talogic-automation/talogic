@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Label } from '@talogic/react'
 import { Checkbox } from '@talogic/react'
 import { RadioGroup, RadioGroupItem } from '@talogic/react'
-import { Slider } from '@talogic/react'
+import { SegmentedControl, SegmentedControlItem, Slider } from '@talogic/react'
 import { Switch } from '@talogic/react'
 import { ToggleGroup, ToggleGroupItem } from '@talogic/react'
 
@@ -50,6 +50,14 @@ export const Sliders: Story = {
     <div className='flex max-w-xs flex-col gap-2'>
       <Label>Match threshold</Label>
       <Slider defaultValue={[85]} aria-label='Match threshold' />
+      <Label className='mt-4'>Price range</Label>
+      <Slider defaultValue={[20, 70]} showValue formatValue={(value) => `€${String(value)}`} aria-label='Price' />
+      <Label className='mt-4'>Pain</Label>
+      <Slider max={10} defaultValue={[4]} marks={[{ value: 0, label: 'None' }, 5, { value: 10, label: 'Worst' }]} aria-label='Pain' />
+      <div className='mt-4 flex h-40 gap-8'>
+        <Slider orientation='vertical' defaultValue={[30]} aria-label='Volume' />
+        <Slider orientation='vertical' defaultValue={[60]} showValue aria-label='Bass' />
+      </div>
     </div>
   ),
 }
@@ -62,5 +70,22 @@ export const Toggles: Story = {
       <ToggleGroupItem value='scheduled'>Scheduled</ToggleGroupItem>
       <ToggleGroupItem value='manual'>Manual</ToggleGroupItem>
     </ToggleGroup>
+  ),
+}
+
+/** A segmented control: one choice is always on, and the thumb slides to it. */
+export const Segmented: Story = {
+  render: () => (
+    <div className='flex max-w-sm flex-col gap-4'>
+      <SegmentedControl defaultValue='week' aria-label='Calendar view'>
+        <SegmentedControlItem value='day'>Day</SegmentedControlItem>
+        <SegmentedControlItem value='week'>Week</SegmentedControlItem>
+        <SegmentedControlItem value='month'>Month</SegmentedControlItem>
+      </SegmentedControl>
+      <SegmentedControl fitted defaultValue='gain' aria-label='Kind'>
+        <SegmentedControlItem value='gain'>Gains spoons</SegmentedControlItem>
+        <SegmentedControlItem value='use'>Uses spoons</SegmentedControlItem>
+      </SegmentedControl>
+    </div>
   ),
 }

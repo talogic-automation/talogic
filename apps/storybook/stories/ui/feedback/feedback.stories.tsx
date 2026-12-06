@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { toast } from 'sonner'
 import { Button } from '@talogic/react'
-import { Alert } from '@talogic/react'
+import { Alert, Banner, Presence, ProgressCircle } from '@talogic/react'
+import { useEffect, useState } from 'react'
 import { EmptyState } from '@talogic/react'
 import { Progress } from '@talogic/react'
 import { Skeleton } from '@talogic/react'
@@ -69,4 +70,44 @@ export const Saving: Story = {
       <SaveStatus state='error' />
     </div>
   ),
+}
+
+/** Round progress: determinate rings with and without the value, the tones, and an indeterminate ring. */
+export const ProgressCircles: Story = {
+  render: function ProgressCirclesStory () {
+    const [value, setValue] = useState(10)
+    useEffect(() => {
+      const timer = setInterval(() => { setValue((current) => (current >= 100 ? 0 : current + 10)) }, 800)
+
+      return () => { clearInterval(timer) }
+    }, [])
+
+    return (
+      <div className='flex flex-wrap items-center gap-6'>
+        <ProgressCircle aria-label='Upload' value={value} size={56} showValue />
+        <ProgressCircle aria-label='Sync' value={72} />
+        <ProgressCircle aria-label='Checks' value={100} tone='success' size={32} />
+        <ProgressCircle aria-label='Storage' value={91} tone='warning' size={32} />
+        <ProgressCircle aria-label='Quota' value={100} tone='danger' size={32} />
+        <ProgressCircle aria-label='Loading' size={24} />
+      </div>
+    )
+  },
+}
+
+/** Page-wide banners for system notices, one per tone. Put one above the page header. */
+export const Banners: Story = {
+  render: function BannersStory () {
+    const [shown, setShown] = useState(true)
+
+    return (
+      <div className='flex flex-col overflow-hidden rounded-lg border'>
+        <Banner tone='brand' action={<Button size='sm' variant='outline'>See what is new</Button>}>Version 2.4 is out: shared recipes and faster runs.</Banner>
+        <Banner>Planned maintenance on Sunday from 02:00 to 03:00 UTC.</Banner>
+        <Banner tone='success'>Your domain is verified.</Banner>
+        <Presence present={shown} animation='expand'><Banner tone='warning' onDismiss={() => { setShown(false) }}>Your trial ends in 3 days.</Banner></Presence>
+        <Banner tone='danger' action={<Button size='sm' variant='outline'>Update card</Button>}>The last payment failed.</Banner>
+      </div>
+    )
+  },
 }

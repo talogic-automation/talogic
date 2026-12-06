@@ -5,7 +5,7 @@ import { cn } from '../../class-names'
 import { Input } from '../field'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../overlay'
 import { SidebarContext, type SidebarVariant, useSidebar } from './sidebar-context.hook'
-import { fadingLabelClassName, navRowClassName, sidebarNoteClassName } from './sidebar.recipe'
+import { collapsedLabelClassName, fadingLabelClassName, navRowClassName, sidebarNoteClassName } from './sidebar.recipe'
 
 /** Props of {@link Sidebar}. */
 export interface SidebarProps extends Omit<ComponentProps<'aside'>, 'aria-label'> {
@@ -67,7 +67,7 @@ export function Sidebar ({ label, variant = 'panel', side = 'start', collapsed, 
         {variant === 'panel' && (
           <span
             aria-hidden='true'
-            className='pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 text-xs font-semibold tracking-[0.06em] text-muted-foreground uppercase opacity-0 transition-opacity duration-150 [writing-mode:vertical-rl] group-data-[collapsed]/sidebar:opacity-100 group-data-[collapsed]/sidebar:delay-100 motion-reduce:transition-none'
+            className={collapsedLabelClassName}
           >
             {label}
           </span>

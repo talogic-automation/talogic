@@ -5,6 +5,7 @@ import { Field, Input } from '@talogic/react'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger } from '@talogic/react'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@talogic/react'
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from '@talogic/react'
+import { Avatar, AvatarFallback, HoverCard, HoverCardContent, HoverCardTrigger } from '@talogic/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@talogic/react'
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@talogic/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@talogic/react'
@@ -95,5 +96,26 @@ export const PopoverAndTooltip: Story = {
         <TooltipContent>Copy record id</TooltipContent>
       </Tooltip>
     </div>
+  ),
+}
+
+/** A preview card on a person's name. Rest the pointer on the name, or move the focus to it. */
+export const HoverPreview: Story = {
+  render: () => (
+    <p className='text-sm'>
+      Last edit by{' '}
+      <HoverCard openDelay={300}>
+        <HoverCardTrigger href='#ana' className='font-medium text-brand-text underline underline-offset-3'>Ana Souza</HoverCardTrigger>
+        <HoverCardContent className='flex gap-3'>
+          <Avatar><AvatarFallback>AS</AvatarFallback></Avatar>
+          <div className='flex flex-col gap-0.5'>
+            <p className='m-0 type-h4'>Ana Souza</p>
+            <p className='m-0 text-[13px] text-muted-foreground'>Editor · São Paulo</p>
+            <p className='m-0 text-[13px] text-muted-foreground'>12 recipes this month</p>
+          </div>
+        </HoverCardContent>
+      </HoverCard>
+      {' '}two hours ago.
+    </p>
   ),
 }

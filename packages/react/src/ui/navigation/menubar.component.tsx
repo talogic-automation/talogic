@@ -1,6 +1,7 @@
 import { Menubar as MenubarPrimitive } from 'radix-ui'
 import type { ComponentProps } from 'react'
 import { cn } from '../../class-names'
+import { menuContentClassName, menuSeparatorClassName } from '../menu'
 
 /**
  * The shadcn/ui Menubar: the File, Edit, View menus of a desktop app.
@@ -44,7 +45,7 @@ export function MenubarContent ({ className, align = 'start', sideOffset = 6, ..
         data-slot='menubar-content'
         align={align}
         sideOffset={sideOffset}
-        className={cn('z-50 min-w-48 origin-(--radix-menubar-content-transform-origin) rounded-lg border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-zoom-in data-[state=closed]:animate-zoom-out motion-reduce:data-[state=open]:animate-fade-in motion-reduce:data-[state=closed]:animate-fade-out', className)}
+        className={cn(menuContentClassName, 'origin-(--radix-menubar-content-transform-origin)', className)}
         {...props}
       />
     </MenubarPrimitive.Portal>
@@ -84,5 +85,5 @@ export function MenubarShortcut ({ className, ...props }: ComponentProps<'span'>
  * @returns The separator.
  */
 export function MenubarSeparator ({ className, ...props }: ComponentProps<typeof MenubarPrimitive.Separator>) {
-  return <MenubarPrimitive.Separator data-slot='menubar-separator' className={cn('-mx-1 my-1 h-px bg-border', className)} {...props} />
+  return <MenubarPrimitive.Separator data-slot='menubar-separator' className={cn(menuSeparatorClassName, className)} {...props} />
 }

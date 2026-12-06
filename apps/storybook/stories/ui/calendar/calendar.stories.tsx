@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import type { DateRange } from 'react-day-picker'
 import { ptBR } from 'react-day-picker/locale'
-import { Calendar, Card, DatePicker, Field } from '@talogic/react'
+import { Calendar, Card, DatePicker, DateRangePicker, Field } from '@talogic/react'
 
 const meta = {
   title: 'Primitives/Calendar',
@@ -37,5 +37,22 @@ export const Picker: Story = {
     const [day, setDay] = useState<Date | undefined>()
 
     return <div className='w-64'><Field label='Due date'><DatePicker value={day} onValueChange={setDay} formatLocale='en-GB' /></Field></div>
+  },
+}
+
+const DAY_MS = 86_400_000
+
+/** The date range picker, with presets beside two months and no day after today. */
+export const RangePicker: Story = {
+  render: function RangePickerStory () {
+    const [range, setRange] = useState<DateRange | undefined>()
+    const presets = [
+      { label: 'Today', range: { from: TODAY, to: TODAY } },
+      { label: 'Last 7 days', range: { from: new Date(TODAY.getTime() - 6 * DAY_MS), to: TODAY } },
+      { label: 'Last 30 days', range: { from: new Date(TODAY.getTime() - 29 * DAY_MS), to: TODAY } },
+      { label: 'This month', range: { from: new Date(2026, 11, 1), to: TODAY } },
+    ]
+
+    return <div className='w-72'><Field label='Period'><DateRangePicker value={range} onValueChange={setRange} presets={presets} max={TODAY} formatLocale='en-GB' /></Field></div>
   },
 }

@@ -1,5 +1,8 @@
 export { Checkbox } from './checkbox.component'
 export { RadioGroup, RadioGroupItem } from './radio-group.component'
+export { SegmentedControl, SegmentedControlItem } from './segmented-control.component'
+export type { SegmentedControlProps } from './segmented-control.component'
 export { Slider } from './slider.component'
+export type { SliderMark, SliderProps } from './slider.component'
 export { Switch } from './switch.component'
 export { ToggleGroup, ToggleGroupItem } from './toggle-group.component'

@@ -1,5 +1,8 @@
 export { acceptsFile, mayAcceptDrag } from './file-accept.policy'
 export { FileDropOverlay } from './file-drop-overlay.component'
 export type { FileDropOverlayProps } from './file-drop-overlay.component'
+export { FileList } from './file-list.component'
+export type { FileListItem, FileListProps } from './file-list.component'
+export { formatFileSize } from './file-size.mapper'
 export { usePageDrop } from './page-drop.hook'
 export type { PageDropOptions, PageDropState } from './page-drop.hook'
