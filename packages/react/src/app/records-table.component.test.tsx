@@ -65,3 +65,47 @@ describe('RecordsTable', () => {
     expect(screen.getByRole('cell', { name: '412' })).toHaveClass('text-end')
   })
 })
+
+describe('RecordsTable sorting and scrolling', () => {
+  const sortable: RecordsColumn<Run>[] = [
+    { key: 'id', header: 'Run', cell: (run) => run.id },
+    { key: 'records', header: 'Records', cell: (run) => run.records, align: 'end', sortable: true },
+  ]
+
+  it('shows the sort on the heading and asks for the other direction', async () => {
+    const onSortChange = jest.fn()
+    render(<RecordsTable label='Runs' rows={rows} columns={sortable} getRowId={(run) => run.id} sort={{ key: 'records', direction: 'asc' }} onSortChange={onSortChange} />)
+
+    expect(screen.getByRole('columnheader', { name: 'Records' })).toHaveAttribute('aria-sort', 'ascending')
+    expect(screen.getByRole('columnheader', { name: 'Run' })).not.toHaveAttribute('aria-sort')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Records' }))
+
+    expect(onSortChange).toHaveBeenCalledWith({ key: 'records', direction: 'desc' })
+  })
+
+  it('starts a new column in ascending order', async () => {
+    const onSortChange = jest.fn()
+    render(<RecordsTable label='Runs' rows={rows} columns={sortable} getRowId={(run) => run.id} onSortChange={onSortChange} />)
+
+    expect(screen.getByRole('columnheader', { name: 'Records' })).toHaveAttribute('aria-sort', 'none')
+    await userEvent.click(screen.getByRole('button', { name: 'Records' }))
+
+    expect(onSortChange).toHaveBeenCalledWith({ key: 'records', direction: 'asc' })
+  })
+
+  it('draws only the rows in view when virtual', () => {
+    // jsdom has no layout: give the scroll container its height.
+    jest.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(410)
+    jest.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(800)
+    const many: Run[] = Array.from({ length: 500 }, (_, index) => ({ id: `run-${String(index)}`, records: index }))
+    render(<RecordsTable label='Runs' rows={many} columns={columns} getRowId={(run) => run.id} maxHeight={410} virtual />)
+
+    const drawn = screen.getAllByRole('row').length - 1
+
+    expect(drawn).toBeGreaterThan(0)
+    expect(drawn).toBeLessThan(40)
+    expect(screen.getByRole('table', { name: 'Runs' })).toHaveAttribute('aria-rowcount', '501')
+    jest.restoreAllMocks()
+  })
+})

@@ -188,11 +188,16 @@ write plain text with no element of their own, so you can put them in any elemen
 | `<FormatDate value={date} dateStyle='medium' timeStyle='short' />` | `useFormatDate()(value, options)` | All `Intl.DateTimeFormatOptions` |
 | `<FormatRelativeTime value={date} />` | `useFormatRelativeTime()(value, options)` | `unit`, `numeric` (default `auto`), `style`, `now` |
 | `<FormatList items={['A', 'B', 'C']} type='disjunction' />` | `useFormatList()(items, options)` | `type` (`conjunction`, `disjunction`, `unit`), `style` |
+| `<FormatBytes value={1_500_000} />` | `useFormatBytes()(bytes, options)` | `binary` (steps of 1024, `KiB`), `maximumFractionDigits` (default 1), `unitDisplay` |
 
 `FormatRelativeTime` measures from now to `value` (a `Date` or epoch milliseconds). Without a `unit`, it
 uses the largest unit that the distance fills: seconds, minutes, hours, days, weeks, months, then years.
 With `numeric='auto'`, it writes "yesterday" in place of "1 day ago". The text does not update as time
 passes. Give a new `now` to update it.
+
+`FormatBytes` uses the largest unit that the size fills, so 1 500 000 bytes is "1.5 MB". By default it
+uses steps of 1000 (kB, MB, GB). With `binary`, it uses steps of 1024 and writes the binary symbols
+(KiB, MiB, GiB).
 
 ```tsx
 const formatNumber = useFormatNumber()

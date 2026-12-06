@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Badge } from '@talogic/react'
+import { Bell, Mail } from 'lucide-react'
+import { Avatar, AvatarFallback, Badge, Button, NotificationBadge } from '@talogic/react'
 
 const meta = {
   title:     'Primitives/Badge',
@@ -26,6 +27,17 @@ export const Variants: Story = {
       <Badge variant='warning' dot>Draft</Badge>
       <Badge variant='danger' dot>Failed</Badge>
       <Badge variant='info' dot>Queued</Badge>
+    </div>
+  ),
+}
+
+/** NotificationBadge: a count on an icon button, a capped count, and a dot on an avatar. */
+export const Notification: Story = {
+  render: () => (
+    <div className='flex items-center gap-6'>
+      <NotificationBadge count={3}><Button variant='ghost' size='icon' aria-label='Notifications, 3 unread'><Bell /></Button></NotificationBadge>
+      <NotificationBadge count={240}><Button variant='ghost' size='icon' aria-label='Mail, 240 unread'><Mail /></Button></NotificationBadge>
+      <NotificationBadge dot label='Online'><Avatar><AvatarFallback>AN</AvatarFallback></Avatar></NotificationBadge>
     </div>
   ),
 }

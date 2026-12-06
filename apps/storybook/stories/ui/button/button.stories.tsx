@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Play, Plus } from 'lucide-react'
-import { Button } from '@talogic/react'
+import { AlignCenter, AlignLeft, AlignRight, Play, Plus } from 'lucide-react'
+import { Button, ButtonGroup, CopyButton, DropdownMenuItem, DropdownMenuSeparator, Input, SplitButton } from '@talogic/react'
 
 const meta = {
   title:     'Primitives/Button',
@@ -42,6 +42,63 @@ export const SizesAndStates: Story = {
       <Button><Play />Run flow</Button>
       <Button disabled>Disabled</Button>
       <Button loading>Running sample</Button>
+    </div>
+  ),
+}
+
+/** Buttons joined edge to edge: a view switch and a vertical zoom control. */
+export const Groups: Story = {
+  render: () => (
+    <div className='flex flex-wrap items-start gap-6'>
+      <ButtonGroup label='Alignment'>
+        <Button variant='outline' size='icon' aria-label='Align left'><AlignLeft /></Button>
+        <Button variant='outline' size='icon' aria-label='Align centre'><AlignCenter /></Button>
+        <Button variant='outline' size='icon' aria-label='Align right'><AlignRight /></Button>
+      </ButtonGroup>
+      <ButtonGroup label='Period'>
+        <Button variant='outline'>Day</Button>
+        <Button variant='outline'>Week</Button>
+        <Button variant='outline'>Month</Button>
+      </ButtonGroup>
+      <ButtonGroup label='Zoom' orientation='vertical'>
+        <Button variant='outline' size='icon' aria-label='Zoom in'><Plus /></Button>
+        <Button variant='outline' size='icon' aria-label='Zoom out'>−</Button>
+      </ButtonGroup>
+    </div>
+  ),
+}
+
+/** A main action with a menu of related actions, in three variants. */
+export const Split: Story = {
+  render: () => (
+    <div className='flex flex-wrap items-center gap-4'>
+      <SplitButton label='Save'>
+        <DropdownMenuItem>Save as draft</DropdownMenuItem>
+        <DropdownMenuItem>Save a copy</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>Save as template</DropdownMenuItem>
+      </SplitButton>
+      <SplitButton label='Run' variant='secondary'>
+        <DropdownMenuItem>Run with a sample</DropdownMenuItem>
+        <DropdownMenuItem>Schedule…</DropdownMenuItem>
+      </SplitButton>
+      <SplitButton label='Export' variant='outline' size='sm'>
+        <DropdownMenuItem>CSV</DropdownMenuItem>
+        <DropdownMenuItem>JSON Lines</DropdownMenuItem>
+      </SplitButton>
+    </div>
+  ),
+}
+
+/** A copy button beside a value, and one with text. The icon turns into a check mark for 2 s. */
+export const Copy: Story = {
+  render: () => (
+    <div className='flex max-w-sm flex-col gap-3'>
+      <div className='flex items-center gap-1'>
+        <Input readOnly value='run_01HX4Z8K2Q' aria-label='Run id' className='font-mono' />
+        <CopyButton value='run_01HX4Z8K2Q' label='Copy run id' />
+      </div>
+      <CopyButton value='https://talogic.app/share/42' variant='outline'>Copy link</CopyButton>
     </div>
   ),
 }

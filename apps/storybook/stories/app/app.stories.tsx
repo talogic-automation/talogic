@@ -7,7 +7,7 @@ import { AppShell, AppShellBody, AppShellHeader, Badge, SplitView, type AppNavIt
 import { FilterBar, FilterChip } from '@talogic/react'
 import { FormSection } from '@talogic/react'
 import { PageHeader } from '@talogic/react'
-import { type RecordsColumn, RecordsTable } from '@talogic/react'
+import { type RecordsColumn, type RecordsSort, RecordsTable } from '@talogic/react'
 import { StatCard } from '@talogic/react'
 
 const meta = {
@@ -279,4 +279,29 @@ export const Portal: Story = {
       <RunsTable />
     </AppShell>
   ),
+}
+
+interface Job { id: string, name: string, records: number }
+
+const JOBS: Job[] = Array.from({ length: 2000 }, (_, index) => ({ id: `job-${String(index + 1)}`, name: `Import ${String((index * 7919) % 2000)}`, records: (index * 104_729) % 5000 }))
+
+const JOB_COLUMNS: RecordsColumn<Job>[] = [
+  { key: 'id', header: 'Job', cell: (job) => job.id, sortable: true },
+  { key: 'name', header: 'Name', cell: (job) => job.name, sortable: true },
+  { key: 'records', header: 'Records', cell: (job) => job.records, align: 'end', sortable: true },
+]
+
+/** Sortable headings, a heading row that stays on top, and 2,000 virtual rows. The story sorts the rows. */
+export const SortedVirtualTable: Story = {
+  render: function Render () {
+    const [sort, setSort] = useState<RecordsSort>({ key: 'records', direction: 'desc' })
+    const sorted = [...JOBS].sort((a, b) => {
+      const key = sort.key as keyof Job
+      const order = a[key] < b[key] ? -1 : (a[key] > b[key] ? 1 : 0)
+
+      return sort.direction === 'asc' ? order : -order
+    })
+
+    return <RecordsTable label='Jobs' rows={sorted} columns={JOB_COLUMNS} getRowId={(job) => job.id} sort={sort} onSortChange={setSort} maxHeight={420} virtual />
+  },
 }

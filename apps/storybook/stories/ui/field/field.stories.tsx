@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Search } from 'lucide-react'
+import { Copy, Search, X } from 'lucide-react'
 import { Field } from '@talogic/react'
 import { Input } from '@talogic/react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@talogic/react'
 import { Textarea } from '@talogic/react'
 import { NumberInput, PasswordInput, PasswordStrength, type PasswordScore } from '@talogic/react'
+import { Button, Editable, InputAddon, InputGroup, PinInput, TimeInput } from '@talogic/react'
 import { useState } from 'react'
 
 const meta = {
@@ -85,4 +86,56 @@ export const Passwords: Story = {
       </div>
     )
   },
+}
+
+/** Start and end elements, and an input group with add-ons and an attached button. */
+export const InputGroups: Story = {
+  render: function Render () {
+    const [query, setQuery] = useState('invoices')
+
+    return (
+      <div className='grid max-w-2xl grid-cols-2 gap-4'>
+        <Field label='Search'>
+          <Input
+            startIcon={<Search />}
+            value={query}
+            endElement={query && <Button variant='ghost' size='icon-sm' aria-label='Clear' onClick={() => { setQuery('') }}><X /></Button>}
+            onChange={(event) => { setQuery(event.target.value) }}
+          />
+        </Field>
+        <Field label='Website'><InputGroup><InputAddon>https://</InputAddon><Input defaultValue='supplier.example' /></InputGroup></Field>
+        <Field label='Weight' error='Use a weight above zero.'><InputGroup><Input defaultValue='0' /><InputAddon>kg</InputAddon></InputGroup></Field>
+        <Field label='API key'>
+          <InputGroup>
+            <Input readOnly defaultValue='tk_live_8f2a…' />
+            <Button variant='secondary'><Copy />Copy</Button>
+          </InputGroup>
+        </Field>
+      </div>
+    )
+  },
+}
+
+/** A six-digit sign-in code. Paste a code into the first cell to fill them all. */
+export const PinCodes: Story = {
+  render: function Render () {
+    const [done, setDone] = useState('')
+
+    return (
+      <div className='flex flex-col gap-4'>
+        <Field label='Sign-in code' hint={done ? `Code ${done} sent.` : 'We sent a code to your email.'}><PinInput onComplete={setDone} /></Field>
+        <Field label='Recovery key' error='The key is wrong.'><PinInput length={4} type='alphanumeric' mask /></Field>
+      </div>
+    )
+  },
+}
+
+/** Text that people edit in place, and a time field. */
+export const InPlaceAndTime: Story = {
+  render: () => (
+    <div className='grid max-w-2xl grid-cols-2 gap-4'>
+      <Field label='Activity'><Editable defaultValue='Cook dinner' placeholder='Name the activity' /></Field>
+      <Field label='Start time' hint='Your local time.'><TimeInput defaultValue='09:30' /></Field>
+    </div>
+  ),
 }

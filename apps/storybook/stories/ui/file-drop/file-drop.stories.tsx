@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Button, FileDropOverlay, usePageDrop } from '@talogic/react'
+import { Button, FileDropOverlay, FileList, type FileListItem, usePageDrop } from '@talogic/react'
 
 const meta = {
   title:      'Primitives/File drop',
@@ -55,5 +55,20 @@ export const Preview: Story = {
         <FileDropOverlay open={state !== 'closed'} accepted={state === 'accepted'} title='Drop the quote to upload it' description='PDF, XLSX or CSV, up to 20 MB.' />
       </div>
     )
+  },
+}
+
+const FILES: FileListItem[] = [
+  { id: 'a', name: 'supplier-invoices-november.pdf', size: 1_480_000 },
+  { id: 'b', name: 'price-list-eu.xlsx', size: 312_000, progress: 45 },
+  { id: 'c', name: 'tender-archive.csv', size: 48_000_000, error: 'Too large: the limit is 20 MB.' },
+]
+
+/** FileList: a finished file, a file that uploads, and a refused file. Remove a file with its button. */
+export const Files: Story = {
+  render: function Render () {
+    const [files, setFiles] = useState(FILES)
+
+    return <FileList aria-label='Chosen files' className='max-w-md' files={files} onRemove={(file) => { setFiles((current) => current.filter((item) => item.id !== file.id)) }} />
   },
 }

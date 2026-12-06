@@ -1,0 +1,8 @@
+export { Blockquote } from './blockquote.component'
+export { Code } from './code.component'
+export { Heading } from './heading.component'
+export type { HeadingLevel, HeadingProps } from './heading.component'
+export { Text } from './text.component'
+export type { TextProps } from './text.component'
+export { headingVariants, LINE_CLAMP_CLASS, textVariants } from './typography.recipe'
+export type { HeadingSize, HeadingVariants, LineClamp, TextVariants } from './typography.recipe'

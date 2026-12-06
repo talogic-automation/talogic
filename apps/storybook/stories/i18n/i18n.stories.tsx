@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   createI18n,
+  FormatBytes,
   FormatDate,
   FormatList,
   FormatNumber,
@@ -66,6 +67,8 @@ function Demo () {
         <dd className='m-0'><FormatNumber value={0.425} style='percent' maximumFractionDigits={1} /></dd>
         <dt className='text-muted-foreground'>Unit</dt>
         <dd className='m-0'><FormatNumber value={12.5} style='unit' unit='kilometer-per-hour' /></dd>
+        <dt className='text-muted-foreground'>Size</dt>
+        <dd className='m-0'><FormatBytes value={1_536_000} />{' · '}<FormatBytes value={1_572_864} binary /></dd>
         <dt className='text-muted-foreground'>Date</dt>
         <dd className='m-0'><FormatDate value={now} dateStyle='full' /></dd>
         <dt className='text-muted-foreground'>Date and time</dt>

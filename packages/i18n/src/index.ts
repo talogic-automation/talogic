@@ -13,10 +13,11 @@ export { Trans } from 'react-i18next'
 
 // Formatting in the current locale.
 export {
-  FormatDate, FormatList, FormatNumber, FormatRelativeTime,
-  useFormatDate, useFormatList, useFormatNumber, useFormatRelativeTime,
+  FormatBytes, FormatDate, FormatList, FormatNumber, FormatRelativeTime,
+  useFormatBytes, useFormatDate, useFormatList, useFormatNumber, useFormatRelativeTime,
 } from './formatting/index.ts'
 export type {
+  FormatBytesFunction, FormatBytesOptions, FormatBytesProps,
   FormatDateFunction, FormatDateProps, FormatListFunction, FormatListProps, FormatNumberFunction, FormatNumberProps,
   FormatRelativeTimeFunction, FormatRelativeTimeOptions, FormatRelativeTimeProps,
 } from './formatting/index.ts'
