@@ -4,7 +4,7 @@ import { PresenceGroup } from './presence-group.component'
 /** jsdom computes no animation, so these tests give each box one, as the stylesheet does in a browser. */
 function withAnimation (name: string): () => void {
   const original = getComputedStyle
-  globalThis.getComputedStyle = (element: Element) => ({ ...original(element), animationName: name })
+  globalThis.getComputedStyle = (element: Element) => ({ ...original(element), animationName: name, animationDuration: name === 'none' ? '0s' : '0.2s' })
 
   return () => { globalThis.getComputedStyle = original }
 }
@@ -59,6 +59,15 @@ describe('PresenceGroup', () => {
     fireEvent.animationEnd(box)
     expect(screen.queryByText('field')).not.toBeInTheDocument()
     restore()
+  })
+
+  it('removes an item at once when no stylesheet gives it an exit animation', () => {
+    const { rerender } = render(list(['title', 'hook', 'rate']))
+
+    rerender(list(['title', 'rate']))
+
+    expect(screen.queryByText('hook')).not.toBeInTheDocument()
+    expect(screen.getAllByText(/title|rate/).map((item) => item.textContent)).toEqual(['title', 'rate'])
   })
 
   it('animates the first items when initial is set', () => {

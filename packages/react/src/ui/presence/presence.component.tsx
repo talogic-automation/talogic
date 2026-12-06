@@ -48,11 +48,11 @@ export function Presence ({ present, animation = 'fade', unmountOnExit = true, i
     if (animation === 'expand' && box) box.style.setProperty('--presence-height', `${box.scrollHeight}px`)
   }, [animation, present, mounted])
 
-  // With no exit animation to wait for (none set, or the box is not rendered), leave at once.
+  // With no exit animation to wait for (none set, no stylesheet as in jsdom, or the box is not rendered), leave at once.
   useLayoutEffect(() => {
     if (present || !mounted) return
     const box = boxRef.current
-    if (!box || getComputedStyle(box).animationName === 'none') leave()
+    if (!box || !hasAnimation(getComputedStyle(box))) leave()
   }, [present, mounted]) // eslint-disable-line react-hooks/exhaustive-deps -- leave only reports the change.
 
   if (!mounted && unmountOnExit) return null
@@ -72,4 +72,17 @@ export function Presence ({ present, animation = 'fade', unmountOnExit = true, i
       {...props}
     />
   )
+}
+
+/**
+ * Whether a style runs an animation that will end with an `animationend` event.
+ *
+ * @param style - The computed style of the box.
+ * @returns False for no animation name (`none`, or empty without a stylesheet) or animations that last no time.
+ */
+function hasAnimation (style: CSSStyleDeclaration): boolean {
+  const names = style.animationName.split(',').map((name) => name.trim())
+  const durations = style.animationDuration.split(',').map((duration) => Number(duration.trim().replace(/s$/, '')) || 0)
+
+  return names.some((name) => name !== '' && name !== 'none') && durations.some((duration) => duration > 0)
 }

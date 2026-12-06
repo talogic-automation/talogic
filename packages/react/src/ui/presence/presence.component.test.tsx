@@ -4,7 +4,7 @@ import { Presence } from './presence.component'
 /** jsdom computes no animation, so these tests give the box one, as the stylesheet does in a browser. */
 function withAnimation (name: string): () => void {
   const original = getComputedStyle
-  globalThis.getComputedStyle = (element: Element) => ({ ...original(element), animationName: name })
+  globalThis.getComputedStyle = (element: Element) => ({ ...original(element), animationName: name, animationDuration: name === 'none' ? '0s' : '0.2s' })
 
   return () => { globalThis.getComputedStyle = original }
 }
