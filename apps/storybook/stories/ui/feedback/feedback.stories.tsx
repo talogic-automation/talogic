@@ -7,6 +7,7 @@ import { Progress } from '@talogic/react'
 import { Skeleton } from '@talogic/react'
 import { Spinner } from '@talogic/react'
 import { Toaster } from '@talogic/react'
+import { SaveStatus } from '@talogic/react'
 
 const meta = {
   title: 'Primitives/Feedback',
@@ -55,5 +56,17 @@ export const Loading: Story = {
 export const Empty: Story = {
   render: () => (
     <EmptyState className='max-w-sm' title='No schedules yet' description='Run a recipe on a timer and send records to your storage.' action={<Button size='sm'>New schedule</Button>} />
+  ),
+}
+
+/** The autosave status in each state, for an app header or an editor footer. */
+export const Saving: Story = {
+  render: () => (
+    <div className='flex flex-col items-start gap-3'>
+      <SaveStatus state='saving' />
+      <SaveStatus state='saved' detail='2 min ago' />
+      <SaveStatus state='offline' detail='Changes stay on this device' />
+      <SaveStatus state='error' />
+    </div>
   ),
 }

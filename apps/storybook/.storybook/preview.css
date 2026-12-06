@@ -5,4 +5,5 @@
 
 @source "../../../packages/react/src";
 @source "../../../packages/i18n/src";
+@source "../../../packages/editor/src";
 @source "../stories";
