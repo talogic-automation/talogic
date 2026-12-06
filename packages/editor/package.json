@@ -1,0 +1,85 @@
+{
+  "name": "@talogic/editor",
+  "version": "0.0.0",
+  "description": "The talogic rich-text editor for React: TipTap with a toolbar you choose tool by tool, talogic icons and Markdown or HTML in and out.",
+  "license": "MIT",
+  "type": "module",
+  "smith": {
+    "kind": "package",
+    "stack": "node-jest"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && vite build && node -e \"for (const f of ['LICENSE','README.md']) require('node:fs').copyFileSync(f, 'dist/' + f)\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --cache",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@tiptap/extension-highlight": "^3.35.1",
+    "@tiptap/extension-list": "^3.35.1",
+    "@tiptap/extension-subscript": "^3.35.1",
+    "@tiptap/extension-superscript": "^3.35.1",
+    "@tiptap/extension-table": "^3.35.1",
+    "@tiptap/extension-text-align": "^3.35.1",
+    "@tiptap/extension-text-style": "^3.35.1",
+    "@tiptap/extensions": "^3.35.1",
+    "@tiptap/markdown": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1"
+  },
+  "keywords": [
+    "talogic",
+    "editor",
+    "rich-text",
+    "tiptap",
+    "markdown",
+    "react"
+  ],
+  "sideEffects": false,
+  "module": "./dist/index.js",
+  "peerDependencies": {
+    "@talogic/icons": "*",
+    "@talogic/react": "*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.13",
+    "@babel/preset-env": "^7.29.14",
+    "@babel/preset-react": "^7.29.7",
+    "@babel/preset-typescript": "^7.29.7",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.0",
+    "@talogic/icons": "*",
+    "@talogic/react": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/talogic-automation/talogic.git",
+    "directory": "packages/editor"
+  }
+}
