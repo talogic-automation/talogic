@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { Tabs as TabsPrimitive } from 'radix-ui'
+import { Slot, Tabs as TabsPrimitive } from 'radix-ui'
 import { type ComponentProps, createContext, use, type KeyboardEvent, type RefObject, type SyntheticEvent, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { activeIndicatorClassName, useActiveIndicator } from '../active-indicator'
 import { cn } from '../../class-names'
@@ -207,7 +207,8 @@ function holdEvent (event: SyntheticEvent): void {
 }
 
 /**
- * One tab. It reads the list's variant and orientation, so it has neither of its own.
+ * One tab. It reads the list's variant and orientation, so it has neither of its own. With `asChild`, its one child
+ * element (such as a router link) is the tab, and the count and the close cross go inside that element.
  *
  * @param props - `count`, `onClose`, `closeLabel` and Radix Tabs trigger props.
  * @returns The tab.
@@ -258,7 +259,8 @@ export function TabsTrigger ({ className, count, onClose, closeLabel = 'Close ta
       )}
       {...props}
     >
-      {children}
+      {/* With asChild, the child (a router link) becomes the tab, and the count and the cross go inside it. */}
+      <Slot.Slottable>{children}</Slot.Slottable>
       {count === undefined
         ? null
         : (
