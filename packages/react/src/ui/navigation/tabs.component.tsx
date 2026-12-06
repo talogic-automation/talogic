@@ -1,10 +1,10 @@
 import { X } from 'lucide-react'
 import { Tabs as TabsPrimitive } from 'radix-ui'
-import { type ComponentProps, createContext, use, type CSSProperties, type KeyboardEvent, type RefObject, type SyntheticEvent, useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { type ComponentProps, createContext, use, type KeyboardEvent, type RefObject, type SyntheticEvent, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { activeIndicatorClassName, useActiveIndicator } from '../active-indicator'
 import { cn } from '../../class-names'
 
-/** A copy of the content that an `outline` panel replaces: it grows, blurs and fades out over the new content. */
+/** A copy of the content that a panel replaces: it grows, blurs and fades out over the new content. */
 interface TabsGhost {
   node:     HTMLElement
   top:      number
@@ -30,33 +30,11 @@ const TabsMotionContext = createContext<TabsMotion | null>(null)
 /** The variant of the {@link TabsList} around a {@link TabsTrigger}. */
 const TabsVariantContext = createContext<TabsVariant>('pill')
 
-/** The smallest distance a panel travels in, in px, so a move to the next tab still reads as a slide. */
-const MIN_PANEL_SHIFT = 24
-
 /**
- * How far the new panel starts from its place: the distance the indicator travels, scaled by how much bigger the
- * panel is than the list (a parallax), at least {@link MIN_PANEL_SHIFT} and at most half the panel.
- *
- * @param travel - The signed distance between the old and the new tab, in px.
- * @param listSize - The width (or height, in a vertical list) of the tab list.
- * @param panelSize - The width (or height) of the tabs root.
- * @param forward - True when the new tab comes after the old one.
- * @returns The signed start offset of the panel content, in px.
- */
-function panelShift (travel: number, listSize: number, panelSize: number, forward: boolean): number {
-  const scaled = Math.abs(travel) * (listSize > 0 ? panelSize / listSize : 1)
-  const size = Math.min(Math.max(scaled, MIN_PANEL_SHIFT), Math.max(panelSize / 2, MIN_PANEL_SHIFT))
-
-  return Math.round(forward ? size : -size)
-}
-
-/**
- * The Tabs root. With an `outline` list, the old content grows, blurs and fades out while the new content grows
- * into focus in its place. With the other lists, when the active tab changes, the content of the new panel slides in with the indicator, from the
- * side the indicator came from. It travels further than the indicator, in proportion to the size of the panel, so
- * it moves faster, like a parallax. The panel frame stays in place and grows or shrinks from the old panel's height
- * to the new one's in the same time. The first panel does not move. Reduced motion
- * keeps panels still.
+ * The Tabs root. When the active tab changes, the old content grows, blurs and fades out while the new content grows
+ * into focus in its place, with every list variant. The panel frame stays in place and grows or shrinks from the old
+ * panel's height to the new one's in the same time. The first panel does not move. Reduced motion keeps panels still.
+ * A controlled root changes when its `value` changes, so the parent can set it later, such as from the location hash.
  *
  * @param props - Radix Tabs root props. `orientation="vertical"` puts the list beside the panels.
  * @returns The tabs.
@@ -64,7 +42,7 @@ function panelShift (travel: number, listSize: number, panelSize: number, forwar
 export function Tabs ({ className, style, children, value, defaultValue, onValueChange, orientation = 'horizontal', ...props }: ComponentProps<typeof TabsPrimitive.Root>) {
   const rootRef = useRef<HTMLDivElement>(null)
   const currentRef = useRef(value ?? defaultValue)
-  const [shift, setShift] = useState<{ size: number, direction: 'x' | 'y' | 'z' }>()
+  const [moved, setMoved] = useState(false)
   const fromHeightRef = useRef<number>(undefined)
   const ghostRef = useRef<TabsGhost>(undefined)
   const [active, setActive] = useState(value ?? defaultValue)
@@ -80,19 +58,10 @@ export function Tabs ({ className, style, children, value, defaultValue, onValue
     // The old panel is the one the old tab controls. Radix can mark the new panel active before this runs.
     const old = root.ownerDocument.getElementById(from.getAttribute('aria-controls') ?? '')
     fromHeightRef.current = old?.offsetHeight
-    const vertical = orientation === 'vertical'
-    const list = root.querySelector<HTMLElement>('[data-slot=tabs-list]')
-    if (list?.dataset.variant === 'outline') {
-      const body = old?.querySelector<HTMLElement>(':scope > [data-slot=tabs-content-body]')
-      // The old content grows past the panel and blurs out, while the new content grows into focus in its place.
-      ghostRef.current = old && body ? { node: body.cloneNode(true) as HTMLElement, top: body.offsetTop, left: body.offsetLeft, width: body.offsetWidth, fromEdge: from.dataset.edge, toEdge: to.dataset.edge, vertical } : undefined
-      setShift({ size: 0, direction: 'z' })
-
-      return
-    }
-    const travel = vertical ? to.offsetTop - from.offsetTop : to.offsetLeft - from.offsetLeft
-    const forward = triggers.indexOf(to) > triggers.indexOf(from)
-    setShift({ size: panelShift(travel, (vertical ? list?.offsetHeight : list?.offsetWidth) ?? 0, vertical ? root.offsetHeight : root.offsetWidth, forward), direction: vertical ? 'y' : 'x' })
+    const body = old?.querySelector<HTMLElement>(':scope > [data-slot=tabs-content-body]')
+    // The old content grows past the panel and blurs out, while the new content grows into focus in its place.
+    ghostRef.current = old && body ? { node: body.cloneNode(true) as HTMLElement, top: body.offsetTop, left: body.offsetLeft, width: body.offsetWidth, fromEdge: from.dataset.edge, toEdge: to.dataset.edge, vertical: orientation === 'vertical' } : undefined
+    setMoved(true)
   }, [orientation])
 
   // A controlled change must read the old panel before React updates the page, so it runs during the render.
@@ -102,13 +71,15 @@ export function Tabs ({ className, style, children, value, defaultValue, onValue
     <TabsPrimitive.Root
       ref={rootRef}
       data-slot='tabs'
-      data-direction={shift?.direction}
-      style={shift === undefined ? style : { ...style, '--tab-shift': `${String(shift.size)}px` } as CSSProperties}
+      data-direction={moved ? 'z' : undefined}
+      style={style}
       value={value}
       defaultValue={defaultValue}
       orientation={orientation}
       onValueChange={(next) => {
-        follow(next)
+        // A controlled root follows when the new value arrives (above). The parent can set it later, as when it
+        // keeps the tab in the location hash, and following here too would run the change twice, once backwards.
+        if (value === undefined) follow(next)
         onValueChange?.(next)
       }}
       className={cn('group/tabs flex gap-3 data-[orientation=horizontal]:flex-col has-[>[data-slot=tabs-list][data-variant=outline]]:gap-0', className)}
@@ -362,7 +333,7 @@ function easeCorners (frame: HTMLElement, ghost: TabsGhost): void {
 }
 
 /**
- * Shows the content that an `outline` panel replaced on top of the new content, then grows it to 110 %, blurs it and
+ * Shows the content that a panel replaced on top of the new content, then grows it to 110 %, blurs it and
  * fades it out, as the new content grows from 90 % into focus. The copy is inert and leaves the page when it ends.
  *
  * @param frame - The frame of the new panel.
@@ -391,7 +362,7 @@ export interface TabsContentProps extends ComponentProps<typeof TabsPrimitive.Co
 /**
  * The panel of one tab. The panel itself (its frame, from `className`) stays in place and eases from the old panel's
  * height to its own. After a change, its content
- * slides in with the indicator (see {@link Tabs}) and is clipped by the frame. With the `outline` list, the panel
+ * grows into focus while the old content blurs out over it (see {@link Tabs}), clipped by the frame. With the `outline` list, the panel
  * joins the list with no gap, so give it a full border and rounded corners (`rounded-md border`): the open tab
  * rises out of its top line, and the panel corner under the first or last tab turns square while that tab is open.
  *
@@ -455,7 +426,7 @@ export function TabsContent ({ className, bodyClassName, children, ...props }: T
       <div
         data-slot='tabs-content-body'
         className={cn(
-          'group-data-[direction=x]/tabs:animate-tab-in-x group-data-[direction=y]/tabs:animate-tab-in-y group-data-[direction=z]/tabs:animate-tab-in-z motion-reduce:animate-none',
+          'group-data-[direction=z]/tabs:animate-tab-in-z motion-reduce:animate-none',
           bodyClassName,
         )}
       >

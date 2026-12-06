@@ -38,7 +38,7 @@ export const TabVariants: Story = {
 
 /**
  * Outline tabs open documents or records: the active tab is a card with a brand cap that joins the panel. The card
- * slides to the new tab, and the panel follows from the same side. Close a tab with its cross or the Delete key.
+ * rises at the new tab, and the new content grows into focus as the old content blurs out. Close a tab with its cross or the Delete key.
  */
 export const OutlineTabs: Story = {
   render: function OutlineTabsStory () {
