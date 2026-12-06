@@ -380,8 +380,17 @@
   --animate-fade-out: fade-out 160ms ease-in both;
   --animate-zoom-in: zoom-in 180ms var(--ease-emphasised) both;
   --animate-zoom-out: zoom-out 140ms ease-in both;
-  --animate-presence-scale-in: presence-scale-in 260ms cubic-bezier(0.3, 0, 0.2, 1) both;
-  --animate-presence-scale-out: presence-scale-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+  /* Presence: content that appears in place moves slower than an overlay, so people see it change. */
+  --ease-presence-in: cubic-bezier(0.3, 0, 0.2, 1);
+  --ease-presence-out: cubic-bezier(0.4, 0, 1, 1);
+  --animate-presence-fade-in: fade-in 300ms var(--ease-presence-in) both;
+  --animate-presence-fade-out: fade-out 300ms var(--ease-presence-out) both;
+  --animate-presence-scale-in: presence-scale-in 300ms var(--ease-presence-in) both;
+  --animate-presence-scale-out: presence-scale-out 300ms var(--ease-presence-out) both;
+  --animate-presence-drop-in: drop-in 300ms var(--ease-presence-in) both;
+  --animate-presence-drop-out: drop-out 300ms var(--ease-presence-out) both;
+  --animate-presence-expand-in: expand-in 300ms var(--ease-presence-in) backwards;
+  --animate-presence-expand-out: expand-out 300ms var(--ease-presence-out) forwards;
   --animate-accordion-down: accordion-down 240ms var(--ease-emphasised) both;
   --animate-accordion-up: accordion-up 200ms var(--ease-emphasised) both;
   --animate-sidebar-label-in: sidebar-label-in 220ms ease-out 140ms both;
