@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, FileTextIcon, GaugeIcon, ImageIcon, InfoIcon, LogOutIcon, PlusIcon, SettingsIcon, ShareIcon, ShieldCheckIcon, SparklesIcon, TableIcon, TrashIcon } from '@talogic/icons'
 import { Triangle, Type } from 'lucide-react'
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger,
   Avatar, AvatarFallback, Badge, Button, Calendar, Card, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger,
   Field, Input, Label, NumberInput, SaveStatus, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator, Slider,
-  SortableHandle, SortableList, Textarea, Toaster, ToggleGroup, ToggleGroupItem,
+  PresenceGroup, SortableHandle, SortableList, Textarea, Toaster, ToggleGroup, ToggleGroupItem,
 } from '@talogic/react'
 import { cn } from '@talogic/react'
 
@@ -200,13 +200,44 @@ function ExportDialog () {
   )
 }
 
+/**
+ * One activity added for the day: a button that switches between taking and giving spoons, its name, a delete
+ * button, and its estimated and used (or gained) spoons.
+ *
+ * @param props - The activity, `onChange` with the changed activity, and `onRemove`.
+ * @returns The row.
+ */
+function OtherActivityRow ({ activity, onChange, onRemove }: { activity: CountedActivity, onChange: (next: CountedActivity) => void, onRemove: () => void }) {
+  const gives = activity.type === 'gives'
+  const name = activity.label || 'New activity'
+
+  return (
+    <div className='flex flex-col gap-1.5 pb-3'>
+      <div className='flex items-center gap-1.5'>
+        <Button variant='ghost' size='icon-sm' aria-label={gives ? `${name} gives spoons. Switch to takes` : `${name} takes spoons. Switch to gives`} onClick={() => { onChange({ ...activity, type: gives ? 'takes' : 'gives' }) }}>
+          <ActivityGlyph type={activity.type} />
+        </Button>
+        <Input aria-label='Activity name' placeholder='Activity name' value={activity.label} onChange={(event) => { onChange({ ...activity, label: event.target.value }) }} />
+        <Button variant='ghost' size='icon-sm' aria-label={`Delete ${name}`} onClick={onRemove}><TrashIcon /></Button>
+      </div>
+      <div className='grid grid-cols-2 gap-3'>
+        <Field label='Estimated'><NumberInput value={activity.estimated} min={0} onValueChange={(value) => { onChange({ ...activity, estimated: value }) }} /></Field>
+        <Field label={gives ? 'Gained' : 'Used'}><NumberInput value={activity.used} min={0} onValueChange={(value) => { onChange({ ...activity, used: value }) }} /></Field>
+      </div>
+    </div>
+  )
+}
+
 /** The day: the balance updates as the spoons of each activity change. */
 export const DailyLog: Story = {
   render: function DailyLogStory () {
     const [wokeWith, setWokeWith] = useState<number | null>(12)
     const [pain, setPain] = useState(4)
-    const [activities, setActivities] = useState<CountedActivity[]>([...DAY_ACTIVITIES, { id: 'o-1', label: 'Doctor appointment', type: 'takes', estimated: 3, used: 4 }])
+    const [activities, setActivities] = useState<CountedActivity[]>(DAY_ACTIVITIES)
+    const [others, setOthers] = useState<CountedActivity[]>([{ id: 'o-1', label: 'Doctor appointment', type: 'takes', estimated: 3, used: 4 }])
+    const nextIdRef = useRef(2)
     const start = wokeWith ?? 0
+    const all = [...activities, ...others]
 
     /**
      * Changes one number of one activity.
@@ -232,7 +263,7 @@ export const DailyLog: Story = {
             <span className='text-sm font-semibold'>Today</span>
             <Button variant='ghost' size='icon-sm' aria-label='Next day' disabled><ChevronRightIcon /></Button>
           </nav>
-          <BalanceCard wokeWith={start} planned={balance(start, activities, 'estimated')} left={balance(start, activities, 'used')} />
+          <BalanceCard wokeWith={start} planned={balance(start, all, 'estimated')} left={balance(start, all, 'used')} />
           <div className='grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-2 text-sm'>
             <Label htmlFor='woke-at'>Woke up at</Label>
             <Input id='woke-at' defaultValue='07:30' inputMode='numeric' className='w-[112px] text-center' />
@@ -258,8 +289,29 @@ export const DailyLog: Story = {
               </div>
             ))}
           </div>
-          <Button variant='ghost' size='sm' className='self-start' onClick={() => { setActivities((current) => [...current, { id: `o-${String(current.length)}`, label: 'Other activity', type: 'takes', estimated: null, used: null }]) }}>
-            <PlusIcon />Add activity
+          <Separator />
+          <h2 className='m-0 text-sm font-semibold'>Other activities</h2>
+          <div className='flex flex-col'>
+            <PresenceGroup>
+              {others.map((activity) => (
+                <OtherActivityRow
+                  key={activity.id}
+                  activity={activity}
+                  onChange={(next) => { setOthers((current) => current.map((item) => (item.id === next.id ? next : item))) }}
+                  onRemove={() => { setOthers((current) => current.filter((item) => item.id !== activity.id)) }}
+                />
+              ))}
+            </PresenceGroup>
+          </div>
+          <Button
+            variant='secondary'
+            className='w-full bg-brand-soft text-brand-text'
+            onClick={() => {
+              const id = `o-${String(nextIdRef.current++)}`
+              setOthers((current) => [...current, { id, label: '', type: 'takes', estimated: null, used: null }])
+            }}
+          >
+            <PlusIcon />Add activity…
           </Button>
           <Separator />
           <Field label='How did I wake up?'><Textarea defaultValue='Woke twice, ok overall' rows={1} className='min-h-0' /></Field>
