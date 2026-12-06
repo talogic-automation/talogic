@@ -25,6 +25,8 @@ const countClassName = [
   'text-[10px] leading-none font-semibold tabular-nums',
   // Colour: the destructive fill, with a ring in the page colour that cuts it from the child.
   'bg-destructive text-destructive-foreground ring-2 ring-background',
+  // Motion: the count zooms in when it shows or changes.
+  'animate-zoom-in motion-reduce:animate-fade-in',
 ]
 
 /**
@@ -42,7 +44,8 @@ export function NotificationBadge ({ count = 0, max = 99, dot = false, showZero 
     <span data-slot='notification-badge' className={cn('relative inline-flex', className)} {...props}>
       {children}
       {visible && (
-        <span aria-hidden='true' data-slot='notification-count' className={cn(countClassName, dot && 'end-0 top-0 size-2.5 min-w-0 p-0')}>
+        // A new key on each change makes the count pop in again, so people notice it.
+        <span key={dot ? 'dot' : text} aria-hidden='true' data-slot='notification-count' className={cn(countClassName, dot && 'end-0 top-0 size-2.5 min-w-0 p-0')}>
           {dot ? null : text}
         </span>
       )}

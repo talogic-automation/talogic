@@ -90,6 +90,31 @@ export function Slider ({ className, value, defaultValue, min = 0, max = 100, ma
 }
 
 /**
+ * Where a horizontal mark label sits: centred under its mark, or lined up with a track end for the first and last
+ * marks, so those labels stay inside the slider.
+ */
+const MARK_LABEL_PLACE = {
+  middle: 'top-3 -translate-x-1/2 rtl:translate-x-1/2',
+  start:  'top-3 -start-2',
+  end:    'top-3 -end-2',
+} as const
+
+/**
+ * Tells whether a mark is at the start or the end of the scale.
+ *
+ * @param value - The mark's value.
+ * @param min - The scale's lowest value.
+ * @param max - The scale's highest value.
+ * @returns `start`, `end` or `middle`.
+ */
+function edgeOf (value: number, min: number, max: number): keyof typeof MARK_LABEL_PLACE {
+  if (value <= min) return 'start'
+  if (value >= max) return 'end'
+
+  return 'middle'
+}
+
+/**
  * The ticks and labels of a {@link Slider}, placed where the thumb stands at each value.
  *
  * @param props - The marks, the scale bounds and the orientation.
@@ -116,7 +141,7 @@ function SliderMarks ({ marks, min, max, vertical }: { marks: readonly (number |
               <span
                 className={cn(
                   'absolute whitespace-nowrap text-xs text-muted-foreground',
-                  vertical ? 'start-3 -translate-y-1/2' : 'top-3 -translate-x-1/2 rtl:translate-x-1/2',
+                  vertical ? 'start-3 -translate-y-1/2' : MARK_LABEL_PLACE[edgeOf(mark.value, min, max)],
                 )}
               >
                 {mark.label}

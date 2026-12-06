@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { toast } from 'sonner'
 import { Button } from '@talogic/react'
-import { Alert, Banner, ProgressCircle } from '@talogic/react'
+import { Alert, Banner, Presence, ProgressCircle } from '@talogic/react'
 import { useEffect, useState } from 'react'
 import { EmptyState } from '@talogic/react'
 import { Progress } from '@talogic/react'
@@ -105,7 +105,7 @@ export const Banners: Story = {
         <Banner tone='brand' action={<Button size='sm' variant='outline'>See what is new</Button>}>Version 2.4 is out: shared recipes and faster runs.</Banner>
         <Banner>Planned maintenance on Sunday from 02:00 to 03:00 UTC.</Banner>
         <Banner tone='success'>Your domain is verified.</Banner>
-        {shown && <Banner tone='warning' onDismiss={() => { setShown(false) }}>Your trial ends in 3 days.</Banner>}
+        <Presence present={shown} animation='expand'><Banner tone='warning' onDismiss={() => { setShown(false) }}>Your trial ends in 3 days.</Banner></Presence>
         <Banner tone='danger' action={<Button size='sm' variant='outline'>Update card</Button>}>The last payment failed.</Banner>
       </div>
     )

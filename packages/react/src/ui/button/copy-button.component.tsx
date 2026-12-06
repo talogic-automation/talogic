@@ -1,6 +1,7 @@
 import { Check, Copy } from 'lucide-react'
 import { type MouseEvent, useEffect, useState } from 'react'
 import { Button, type ButtonProps } from './button.component'
+import { IconSwap } from './icon-swap.component'
 
 /** How long the check mark shows after a copy, in milliseconds. */
 const COPIED_MS = 2000
@@ -47,8 +48,6 @@ export function CopyButton ({ value, label = 'Copy', copiedLabel = 'Copied', onC
     }
   }
 
-  const Icon = copied ? Check : Copy
-
   return (
     <>
       <Button
@@ -60,7 +59,7 @@ export function CopyButton ({ value, label = 'Copy', copiedLabel = 'Copied', onC
         onClick={(event) => { void copy(event) }}
         {...props}
       >
-        <Icon aria-hidden='true' className={copied ? 'text-success' : undefined} />
+        <IconSwap swapped={copied} from={<Copy />} to={<Check className='text-success' />} />
         {children}
       </Button>
       <span role='status' className='sr-only'>{copied ? copiedLabel : ''}</span>

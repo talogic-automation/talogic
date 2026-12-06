@@ -28,7 +28,9 @@ export interface BannerProps extends ComponentProps<'div'> {
 /**
  * A message strip across the full width of the page or app, for system notices such as planned maintenance or an
  * expired plan. Put it above the page header. Danger and warning banners are announced at once (`role="alert"`);
- * the other tones are polite (`role="status"`). For a message inside the content, use an `Alert`.
+ * the other tones are polite (`role="status"`). For a message inside the content, use an `Alert`. To animate a
+ * dismissed banner, wrap it in `<Presence present={shown} animation='expand'>`: it collapses out like the other
+ * talogic rows.
  *
  * @param props - `tone`, `icon`, the text as children, `action`, `onDismiss`, `dismissLabel` and any `div` props.
  * @returns The banner.

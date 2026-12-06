@@ -1,7 +1,7 @@
 import { Moon, Sun } from 'lucide-react'
 import type { ComponentProps } from 'react'
 import type { ColourScheme } from '../../tokens'
-import { Button } from '../button'
+import { Button, IconSwap } from '../button'
 
 /** Props of {@link ColorModeToggle}. */
 export interface ColorModeToggleProps extends Omit<ComponentProps<typeof Button>, 'children' | 'onClick'> {
@@ -16,7 +16,7 @@ export interface ColorModeToggleProps extends Omit<ComponentProps<typeof Button>
 /**
  * A button that switches between the light and the dark scheme. It is a toggle button (`aria-pressed`) and not a
  * menu, because the schemes are only light and dark: one press does the change, and the pressed state tells it.
- * The sun shows in the light scheme, the moon in the dark scheme.
+ * The sun shows in the light scheme, the moon in the dark scheme, and the icons turn into each other.
  *
  * @param props - `scheme`, `onSchemeChange`, `label` and any button props.
  * @returns The toggle.
@@ -35,7 +35,7 @@ export function ColorModeToggle ({ scheme, onSchemeChange, label = 'Dark mode', 
       onClick={() => { onSchemeChange(dark ? 'light' : 'dark') }}
       {...props}
     >
-      {dark ? <Moon aria-hidden='true' /> : <Sun aria-hidden='true' />}
+      <IconSwap swapped={dark} from={<Sun />} to={<Moon />} />
     </Button>
   )
 }
