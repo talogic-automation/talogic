@@ -34,6 +34,7 @@ const config: StorybookConfig = {
         { find: /^@talogic\/icons$/, replacement: source('icons/src/index.ts') },
         { find: /^@talogic\/icons\/catalogue$/, replacement: source('icons/src/catalogue.ts') },
         { find: /^@talogic\/i18n$/, replacement: source('i18n/src/index.ts') },
+        { find: /^@talogic\/editor$/, replacement: source('editor/src/index.ts') },
       ],
     },
   }),

@@ -4,6 +4,8 @@ import { Field } from '@talogic/react'
 import { Input } from '@talogic/react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@talogic/react'
 import { Textarea } from '@talogic/react'
+import { NumberInput, PasswordInput, PasswordStrength, type PasswordScore } from '@talogic/react'
+import { useState } from 'react'
 
 const meta = {
   title:     'Primitives/Field',
@@ -38,4 +40,49 @@ export const Controls: Story = {
       <Field label='Notes' hint='Shown to the team on every run.' className='col-span-2'><Textarea placeholder='What this recipe collects' /></Field>
     </div>
   ),
+}
+
+/** Number inputs with step buttons: arrow keys step too, and typed text is clamped on blur. */
+export const Numbers: Story = {
+  render: () => (
+    <div className='grid max-w-md grid-cols-2 gap-4'>
+      <Field label='Woke up with' hint='Spoons'><NumberInput defaultValue={12} min={0} max={30} /></Field>
+      <Field label='Servings'><NumberInput defaultValue={2} min={1} /></Field>
+      <Field label='Ratio' hint='Steps of 0.1'><NumberInput defaultValue={0.5} step={0.1} min={0} max={1} /></Field>
+      <Field label='Disabled'><NumberInput defaultValue={3} disabled /></Field>
+    </div>
+  ),
+}
+
+/**
+ * A rough score for the story: one point each for length 8+, 12+, mixed case, and a digit or symbol.
+ *
+ * @param password - The typed password.
+ * @returns The score from 0 to 4.
+ */
+function scorePassword (password: string): PasswordScore {
+  if (password === '') return 0
+  const points = [password.length >= 8, password.length >= 12, /[a-z]/.test(password) && /[A-Z]/.test(password), /[\d\W]/.test(password)].filter(Boolean).length
+
+  return Math.max(1, points) as PasswordScore
+}
+
+const STRENGTH_WORDS = ['', 'Weak', 'Fair', 'Good', 'Strong'] as const
+
+/** A password with a show button, and the strength meter under a new password. */
+export const Passwords: Story = {
+  render: function PasswordsStory () {
+    const [password, setPassword] = useState('')
+    const score = scorePassword(password)
+
+    return (
+      <div className='flex max-w-sm flex-col gap-4'>
+        <Field label='Password'><PasswordInput defaultValue='correct horse' /></Field>
+        <Field label='New master password' hint='It cannot be recovered.'>
+          <PasswordInput value={password} onChange={(event) => { setPassword(event.target.value) }} />
+        </Field>
+        <PasswordStrength score={score} label={STRENGTH_WORDS[score]} />
+      </div>
+    )
+  },
 }

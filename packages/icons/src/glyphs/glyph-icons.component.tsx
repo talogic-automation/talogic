@@ -6497,6 +6497,14 @@ export const BoldIcon = /* #__PURE__ */ createIcon('bold', [
   ['path', 'pk', { strokeWidth: 3.2, d: 'M7 4.5h5.2a3.6 3.6 0 0 1 0 7.2H7zM7 11.7h6a3.9 3.9 0 0 1 0 7.8H7z' }],
 ])
 
+/** The `callout` icon, in the text category. */
+export const CalloutIcon = /* #__PURE__ */ createIcon('callout', [
+  ['rect', 's', { x: 2.5, y: 4, width: 19, height: 16, rx: 2.5 }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M7.5 7.5v4' }],
+  ['circle', 'p', { cx: 7.5, cy: 16, r: 1.5 }],
+  ['path', 'pk', { strokeWidth: 2.4, d: 'M12.5 9.5H18M12.5 14.5H16' }],
+])
+
 /** The `case-sensitive` icon, in the text category. */
 export const CaseSensitiveIcon = /* #__PURE__ */ createIcon('case-sensitive', [
   ['path', 'pk', { strokeWidth: 2.8, d: 'M2.5 19.5 7 5l4.5 14.5M4.1 14.6h5.8' }],
@@ -6533,10 +6541,42 @@ export const DropCapIcon = /* #__PURE__ */ createIcon('drop-cap', [
   ['path', 'p', { d: 'M3 5a1.5 1.5 0 0 1 1.5-1.5h6A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 3 11z' }],
 ])
 
+/** The `embed` icon, in the text category. */
+export const EmbedIcon = /* #__PURE__ */ createIcon('embed', [
+  ['rect', 's', { x: 2.5, y: 3.5, width: 19, height: 17, rx: 2.5 }],
+  ['rect', 'p', { x: 12.5, y: 12.5, width: 6.5, height: 5, rx: 1.2 }],
+  ['path', 'pk', { strokeWidth: 2.4, d: 'M4.8 5.8l2.4 2.4' }],
+  ['path', 'p', { d: 'M9.8 10.8 9 6 5 10z' }],
+])
+
+/** The `find-replace` icon, in the text category. */
+export const FindReplaceIcon = /* #__PURE__ */ createIcon('find-replace', [
+  ['circle', 's', { cx: 9, cy: 8.5, r: 5 }],
+  ['circle', 'pk', { strokeWidth: 2.6, cx: 9, cy: 8.5, r: 5 }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M5 18h11.4' }],
+  ['path', 'p', { d: 'M21.5 18l-5.1-3.4v6.8z' }],
+])
+
 /** The `font` icon, in the text category. */
 export const FontIcon = /* #__PURE__ */ createIcon('font', [
   ['path', 'pk', { strokeWidth: 2.6, d: 'M3.5 19.5h4.5M16 19.5h4.5' }],
   ['path', 'pk', { strokeWidth: 2.8, d: 'M5.8 19.5 12 4.5l6.2 15M8.3 14h7.4' }],
+])
+
+/** The `footnote` icon, in the text category. */
+export const FootnoteIcon = /* #__PURE__ */ createIcon('footnote', [
+  ['rect', 's', { x: 3, y: 4, width: 11, height: 3, rx: 1.5 }],
+  ['rect', 's', { x: 3, y: 10.5, width: 18, height: 3, rx: 1.5 }],
+  ['path', 'pk', { strokeWidth: 2.4, d: 'M17.5 4l2-1.5v6' }],
+  ['circle', 'p', { cx: 4.5, cy: 19, r: 1.8 }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M9 19h11.5' }],
+])
+
+/** The `format-painter` icon, in the text category. */
+export const FormatPainterIcon = /* #__PURE__ */ createIcon('format-painter', [
+  ['rect', 's', { x: 9, y: 14, width: 4, height: 7.5, rx: 1.5 }],
+  ['rect', 'p', { x: 3, y: 3, width: 14, height: 5.5, rx: 1.5 }],
+  ['path', 'pk', { strokeWidth: 2.4, d: 'M17 5.8h2.5V11H11v3' }],
 ])
 
 /** The `heading` icon, in the text category. */
@@ -6562,11 +6602,37 @@ export const Heading3Icon = /* #__PURE__ */ createIcon('heading-3', [
   ['path', 'pk', { strokeWidth: 2.6, d: 'M15.2 6h5l-2.8 4.6c2 0 3.2 1.3 3.2 3.4a3 3 0 0 1-5.6 1.6' }],
 ])
 
+/** The `heading-4` icon, in the text category. */
+export const Heading4Icon = /* #__PURE__ */ createIcon('heading-4', [
+  ['path', 'pk', { strokeWidth: 2.8, d: 'M3.5 6v12M11.5 6v12M3.5 12h8' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M19.4 18V6l-4.2 8.4h5.6' }],
+])
+
+/** The `heading-5` icon, in the text category. */
+export const Heading5Icon = /* #__PURE__ */ createIcon('heading-5', [
+  ['path', 'pk', { strokeWidth: 2.8, d: 'M3.5 6v12M11.5 6v12M3.5 12h8' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M20.4 6h-4.8l-.6 5.2c.8-.6 1.6-.8 2.4-.8a3.4 3.4 0 0 1 0 6.8 3.2 3.2 0 0 1-2.6-1.4' }],
+])
+
+/** The `heading-6` icon, in the text category. */
+export const Heading6Icon = /* #__PURE__ */ createIcon('heading-6', [
+  ['path', 'pk', { strokeWidth: 2.8, d: 'M3.5 6v12M11.5 6v12M3.5 12h8' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M19.8 6c-3 .4-5.1 3.6-5.1 8.6' }],
+  ['circle', 'pk', { strokeWidth: 2.6, cx: 17.9, cy: 14.6, r: 3.2 }],
+])
+
 /** The `highlight` icon, in the text category. */
 export const HighlightIcon = /* #__PURE__ */ createIcon('highlight', [
   ['rect', 's', { x: 10.5, y: 18.5, width: 10.5, height: 3, rx: 1.5 }],
   ['path', 'p', { d: 'M15.6 2.9a1.5 1.5 0 0 1 2.1 0l3.4 3.4a1.5 1.5 0 0 1 0 2.1L12.5 17 7 11.5z' }],
   ['path', 'p', { d: 'M6 13.4 10.6 18l-2 1.4H5.2a.6.6 0 0 1-.6-.6v-3.4z' }],
+])
+
+/** The `horizontal-rule` icon, in the text category. */
+export const HorizontalRuleIcon = /* #__PURE__ */ createIcon('horizontal-rule', [
+  ['rect', 's', { x: 3.5, y: 4.5, width: 17, height: 3, rx: 1.5 }],
+  ['rect', 's', { x: 3.5, y: 16.5, width: 11, height: 3, rx: 1.5 }],
+  ['path', 'pk', { strokeWidth: 3, d: 'M3.5 12h17' }],
 ])
 
 /** The `indent` icon, in the text category. */
@@ -6658,6 +6724,14 @@ export const ListTreeIcon = /* #__PURE__ */ createIcon('list-tree', [
   ['path', 'pk', { strokeWidth: 2.6, d: 'M5 7v11h4.2M5 12h4.2' }],
 ])
 
+/** The `markdown` icon, in the text category. */
+export const MarkdownIcon = /* #__PURE__ */ createIcon('markdown', [
+  ['rect', 's', { x: 2.5, y: 5, width: 19, height: 14, rx: 2.5 }],
+  ['path', 'pk', { strokeWidth: 2.4, d: 'M6 15.5v-7l3 3.5 3-3.5v7' }],
+  ['path', 'pk', { strokeWidth: 2.4, d: 'M17 8.5v3.5' }],
+  ['path', 'p', { d: 'M17 16.4l-2.8-3.8h5.6z' }],
+])
+
 /** The `outdent` icon, in the text category. */
 export const OutdentIcon = /* #__PURE__ */ createIcon('outdent', [
   ['rect', 's', { x: 3, y: 3.5, width: 18, height: 3, rx: 1.5 }],
@@ -6665,6 +6739,13 @@ export const OutdentIcon = /* #__PURE__ */ createIcon('outdent', [
   ['rect', 's', { x: 11, y: 12.8, width: 10, height: 3, rx: 1.5 }],
   ['rect', 's', { x: 3, y: 17.5, width: 18, height: 3, rx: 1.5 }],
   ['path', 'p', { d: 'M3.4 12 8.6 8.4v7.2z' }],
+])
+
+/** The `page-break` icon, in the text category. */
+export const PageBreakIcon = /* #__PURE__ */ createIcon('page-break', [
+  ['path', 's', { d: 'M7 2.5h10a2 2 0 0 1 2 2v5H5v-5a2 2 0 0 1 2-2z' }],
+  ['path', 's', { d: 'M5 14.5h14v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M3 12h2.4M10.8 12h2.4M18.6 12h2.4' }],
 ])
 
 /** The `paragraph` icon, in the text category. */
@@ -6713,6 +6794,82 @@ export const SuperscriptIcon = /* #__PURE__ */ createIcon('superscript', [
   ['path', 'pk', { strokeWidth: 2.2, d: 'M15.2 4.6a1.9 1.9 0 0 1 3.7.6c0 1.5-3.7 2.4-3.7 4.2h4' }],
 ])
 
+/** The `table-cells-merge` icon, in the text category. */
+export const TableCellsMergeIcon = /* #__PURE__ */ createIcon('table-cells-merge', [
+  ['rect', 's', { x: 2.5, y: 3.5, width: 19, height: 17, rx: 2.5 }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M5.5 12h2.3M18.5 12h-2.3' }],
+  ['path', 'p', { d: 'M11 12 7.6 9.4v5.2zM13 12l3.4-2.6v5.2z' }],
+])
+
+/** The `table-cells-split` icon, in the text category. */
+export const TableCellsSplitIcon = /* #__PURE__ */ createIcon('table-cells-split', [
+  ['rect', 's', { x: 2.5, y: 3.5, width: 19, height: 17, rx: 2.5 }],
+  ['path', 'sk', { strokeWidth: 2, d: 'M12 6v12' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M7.9 12H9M16.1 12H15' }],
+  ['path', 'p', { d: 'M4.5 12l3.4-2.6v5.2zM19.5 12l-3.4-2.6v5.2z' }],
+])
+
+/** The `table-column-delete` icon, in the text category. */
+export const TableColumnDeleteIcon = /* #__PURE__ */ createIcon('table-column-delete', [
+  ['rect', 's', { x: 2.5, y: 3.5, width: 12.5, height: 12.5, rx: 2.2 }],
+  ['rect', 'p', { x: 6.55, y: 3.5, width: 4.4, height: 12.5 }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M16.3 16.3l4.2 4.2M20.5 16.3l-4.2 4.2' }],
+])
+
+/** The `table-column-insert-left` icon, in the text category. */
+export const TableColumnInsertLeftIcon = /* #__PURE__ */ createIcon('table-column-insert-left', [
+  ['rect', 's', { x: 10, y: 2.5, width: 11.5, height: 19, rx: 2.5 }],
+  ['path', 'p', { d: 'M12.5 2.5H14v19h-1.5a2.5 2.5 0 0 1-2.5-2.5V5a2.5 2.5 0 0 1 2.5-2.5z' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M4.5 9.5v5M2 12h5' }],
+])
+
+/** The `table-column-insert-right` icon, in the text category. */
+export const TableColumnInsertRightIcon = /* #__PURE__ */ createIcon('table-column-insert-right', [
+  ['rect', 's', { x: 2.5, y: 2.5, width: 11.5, height: 19, rx: 2.5 }],
+  ['path', 'p', { d: 'M10 2.5h1.5A2.5 2.5 0 0 1 14 5v14a2.5 2.5 0 0 1-2.5 2.5H10z' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M19.5 9.5v5M17 12h5' }],
+])
+
+/** The `table-delete` icon, in the text category. */
+export const TableDeleteIcon = /* #__PURE__ */ createIcon('table-delete', [
+  ['rect', 's', { x: 2.5, y: 3.5, width: 12.5, height: 12.5, rx: 2.2 }],
+  ['path', 'p', { d: 'M4.7 3.5h8.1a2.2 2.2 0 0 1 2.2 2.2v2.8H2.5V5.7a2.2 2.2 0 0 1 2.2-2.2z' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M16.3 16.3l4.2 4.2M20.5 16.3l-4.2 4.2' }],
+])
+
+/** The `table-header-column` icon, in the text category. */
+export const TableHeaderColumnIcon = /* #__PURE__ */ createIcon('table-header-column', [
+  ['rect', 's', { x: 2.5, y: 3.5, width: 19, height: 17, rx: 2.5 }],
+  ['path', 'p', { d: 'M5 3.5h3.5v17H5A2.5 2.5 0 0 1 2.5 18V6A2.5 2.5 0 0 1 5 3.5z' }],
+])
+
+/** The `table-header-row` icon, in the text category. */
+export const TableHeaderRowIcon = /* #__PURE__ */ createIcon('table-header-row', [
+  ['rect', 's', { x: 2.5, y: 3.5, width: 19, height: 17, rx: 2.5 }],
+  ['path', 'p', { d: 'M5 3.5h14a2.5 2.5 0 0 1 2.5 2.5v3.5h-19V6A2.5 2.5 0 0 1 5 3.5z' }],
+])
+
+/** The `table-row-delete` icon, in the text category. */
+export const TableRowDeleteIcon = /* #__PURE__ */ createIcon('table-row-delete', [
+  ['rect', 's', { x: 2.5, y: 3.5, width: 12.5, height: 12.5, rx: 2.2 }],
+  ['rect', 'p', { x: 2.5, y: 7.6, width: 12.5, height: 4.4 }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M16.3 16.3l4.2 4.2M20.5 16.3l-4.2 4.2' }],
+])
+
+/** The `table-row-insert-above` icon, in the text category. */
+export const TableRowInsertAboveIcon = /* #__PURE__ */ createIcon('table-row-insert-above', [
+  ['rect', 's', { x: 2.5, y: 10, width: 19, height: 10.5, rx: 2.5 }],
+  ['path', 'p', { d: 'M5 10h14a2.5 2.5 0 0 1 2.5 2.5V14h-19v-1.5A2.5 2.5 0 0 1 5 10z' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M12 2v5M9.5 4.5h5' }],
+])
+
+/** The `table-row-insert-below` icon, in the text category. */
+export const TableRowInsertBelowIcon = /* #__PURE__ */ createIcon('table-row-insert-below', [
+  ['rect', 's', { x: 2.5, y: 3.5, width: 19, height: 10.5, rx: 2.5 }],
+  ['path', 'p', { d: 'M2.5 10h19v1.5a2.5 2.5 0 0 1-2.5 2.5H5a2.5 2.5 0 0 1-2.5-2.5z' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M12 17v5M9.5 19.5h5' }],
+])
+
 /** The `text-box` icon, in the text category. */
 export const TextBoxIcon = /* #__PURE__ */ createIcon('text-box', [
   ['rect', 's', { x: 3.5, y: 3.5, width: 17, height: 17, rx: 1.5 }],
@@ -6723,9 +6880,31 @@ export const TextBoxIcon = /* #__PURE__ */ createIcon('text-box', [
   ['path', 'pk', { strokeWidth: 2.6, d: 'M8.5 9h7M12 9v7' }],
 ])
 
+/** The `text-color` icon, in the text category. */
+export const TextColorIcon = /* #__PURE__ */ createIcon('text-color', [
+  ['rect', 's', { x: 3, y: 18, width: 18, height: 3.5, rx: 1.5 }],
+  ['path', 'pk', { strokeWidth: 2.8, d: 'M6.5 15.5 12 6l5.5 9.5M8.4 12.3h7.2' }],
+])
+
 /** The `text-cursor` icon, in the text category. */
 export const TextCursorIcon = /* #__PURE__ */ createIcon('text-cursor', [
   ['path', 'pk', { strokeWidth: 2.8, d: 'M8.5 4h2a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-2M15.5 4h-2A1.5 1.5 0 0 0 12 5.5M12 18.5a1.5 1.5 0 0 0 1.5 1.5h2M9.5 12h5' }],
+])
+
+/** The `text-direction-ltr` icon, in the text category. */
+export const TextDirectionLtrIcon = /* #__PURE__ */ createIcon('text-direction-ltr', [
+  ['path', 's', { d: 'M10 3H8.5a3.2 3.2 0 0 0 0 6.4H10z' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M8.5 3H16M10 3v9M14 3v9' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M4 18.5h11.1' }],
+  ['path', 'p', { d: 'M20.5 18.5l-5.4-3.6v7.2z' }],
+])
+
+/** The `text-direction-rtl` icon, in the text category. */
+export const TextDirectionRtlIcon = /* #__PURE__ */ createIcon('text-direction-rtl', [
+  ['path', 's', { d: 'M10 3H8.5a3.2 3.2 0 0 0 0 6.4H10z' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M8.5 3H16M10 3v9M14 3v9' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M8.9 18.5H20' }],
+  ['path', 'p', { d: 'M3.5 18.5l5.4-3.6v7.2z' }],
 ])
 
 /** The `text-search` icon, in the text category. */
@@ -6760,6 +6939,13 @@ export const TextWrapIcon = /* #__PURE__ */ createIcon('text-wrap', [
   ['path', 'p', { d: 'M9 17.6 13.8 14.2v6.8z' }],
 ])
 
+/** The `toggle-block` icon, in the text category. */
+export const ToggleBlockIcon = /* #__PURE__ */ createIcon('toggle-block', [
+  ['rect', 's', { x: 8, y: 12.5, width: 13, height: 8, rx: 2 }],
+  ['path', 'p', { d: 'M8.5 7.5 4 4.3v6.4z' }],
+  ['path', 'pk', { strokeWidth: 2.8, d: 'M12 7.5h8.5' }],
+])
+
 /** The `type` icon, in the text category. */
 export const TypeIcon = /* #__PURE__ */ createIcon('type', [
   ['rect', 's', { x: 3, y: 3, width: 18, height: 18, rx: 2.5 }],
@@ -6770,6 +6956,12 @@ export const TypeIcon = /* #__PURE__ */ createIcon('type', [
 export const UnderlineIcon = /* #__PURE__ */ createIcon('underline', [
   ['path', 'pk', { strokeWidth: 3, d: 'M7 3.5v6.8a5 5 0 0 0 10 0V3.5' }],
   ['rect', 'p', { x: 5, y: 18.5, width: 14, height: 2.8, rx: 1.4 }],
+])
+
+/** The `wiki-link` icon, in the text category. */
+export const WikiLinkIcon = /* #__PURE__ */ createIcon('wiki-link', [
+  ['path', 'sk', { strokeWidth: 2.6, d: 'M7 4.5H4v15h3M17 4.5h3v15h-3' }],
+  ['path', 'pk', { strokeWidth: 2.6, d: 'M10.5 7.5H8v9h2.5M13.5 7.5H16v9h-2.5' }],
 ])
 
 /** The `word-count` icon, in the text category. */
