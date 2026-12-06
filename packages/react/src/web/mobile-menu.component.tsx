@@ -3,6 +3,15 @@ import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 
 import { cn } from '../class-names'
 import { Button, MenuIcon } from '../ui'
 
+/** The layer behind the open menu: it blurs and washes out the page. */
+const backdropClassName = [
+  'fixed inset-0 z-50',
+  // The wash: lighter in the light theme, darker in the dark theme.
+  'backdrop-blur-[5px] backdrop-contrast-[.5] backdrop-saturate-[.3] backdrop-brightness-[1.3] dark:backdrop-brightness-[.7]',
+  // Motion: it fades in with the menu and out a little faster.
+  'data-[state=open]:animate-fade-in data-[state=open]:[animation-duration:420ms] data-[state=closed]:animate-fade-out data-[state=closed]:[animation-duration:340ms]',
+].join(' ')
+
 /** A link of the {@link MobileMenu}. */
 export interface MobileMenuLink {
   label: string
@@ -87,7 +96,7 @@ export function MobileMenu ({ links, actions, label = 'Main', className }: Mobil
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay
           data-slot='mobile-menu-backdrop'
-          className='fixed inset-0 z-50 backdrop-blur-[5px] backdrop-contrast-[.5] backdrop-saturate-[.3] backdrop-brightness-[1.3] dark:backdrop-brightness-[.7] data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in data-[state=closed]:[animation-duration:340ms] data-[state=open]:[animation-duration:420ms]'
+          className={backdropClassName}
         />
         <DialogPrimitive.Content
           data-slot='mobile-menu'

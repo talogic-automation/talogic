@@ -16,6 +16,9 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Component rules too complex for utility classes. */
+@import "./components.css";
+
 /* Family palette: 12 hues x 11 steps with the same OKLCH lightness per step. Replaces the default Tailwind colours. */
 @theme static {
   --color-*: initial;

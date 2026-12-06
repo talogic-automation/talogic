@@ -122,7 +122,7 @@ const indicatorVariantClassName: Record<TabsVariant, string> = {
     'bg-brand group-data-[orientation=horizontal]/tabs-list:top-auto group-data-[orientation=horizontal]/tabs-list:-bottom-px group-data-[orientation=horizontal]/tabs-list:h-0.5',
     'group-data-[orientation=vertical]/tabs-list:left-auto group-data-[orientation=vertical]/tabs-list:-end-px group-data-[orientation=vertical]/tabs-list:w-0.5',
   ].join(' '),
-  // Each outline tab draws its own card (see outlineTabClassName), so the list has no sliding indicator.
+  // Each outline tab draws its own card (see tokens/components.css), so the list has no sliding indicator.
   outline: 'hidden',
 }
 
@@ -156,32 +156,6 @@ export function TabsList ({ className, variant = 'pill', fitted = false, flap = 
     </TabsPrimitive.List>
   )
 }
-
-/**
- * The card of an `outline` tab, drawn by its `before` element. The active card grows out of the panel's top line
- * (or start line, in a vertical list); its corners round as it grows, and its brand accent fades in.
- * The card that loses the selection does the same in reverse and sinks back into the line. The card covers the
- * line under the tab by 1 px, so the tab joins the panel. An outline tab has no focus ring: keyboard focus fades
- * the card from the accent at its cap into the card colour.
- */
-const outlineTabClassName = [
-  'isolate before:absolute before:-z-10 before:rounded-none before:border before:border-border before:bg-background',
-  'before:transition-[top,inset-inline-start,border-width,transform,border-radius,border-top-color,border-inline-start-color,bottom,inset-inline-end] before:duration-250 motion-reduce:before:transition-none',
-  // The card covers the line under the tab from the first frame of its rise to the last frame of its fall.
-  'before:[transition-timing-function:var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),step-end,step-end]',
-  'data-[state=active]:before:[transition-timing-function:var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),var(--ease-emphasised),step-start,step-start]',
-  'data-[orientation=horizontal]:before:inset-x-0 data-[orientation=horizontal]:before:bottom-0 data-[orientation=horizontal]:before:top-full data-[orientation=horizontal]:before:border-y-0',
-  'data-[orientation=horizontal]:data-[state=active]:before:top-0 data-[orientation=horizontal]:data-[state=active]:before:-bottom-px data-[orientation=horizontal]:data-[state=active]:before:border-t-2 data-[orientation=horizontal]:data-[state=active]:before:rounded-t-md data-[orientation=horizontal]:data-[state=active]:before:border-t-brand',
-  'data-[orientation=vertical]:before:inset-y-0 data-[orientation=vertical]:before:end-0 data-[orientation=vertical]:before:start-full data-[orientation=vertical]:before:border-x-0',
-  'data-[orientation=vertical]:data-[state=active]:before:start-0 data-[orientation=vertical]:data-[state=active]:before:-end-px data-[orientation=vertical]:data-[state=active]:before:border-s-2 data-[orientation=vertical]:data-[state=active]:before:rounded-s-md data-[orientation=vertical]:data-[state=active]:before:border-s-brand',
-  // With `flap`, a horizontal card folds up from the line, with perspective, instead of growing.
-  'data-[orientation=horizontal]:[perspective:300px] data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:top-0! data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:bottom-0! data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:data-[state=active]:before:-bottom-px! data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:border-t-2! data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:origin-bottom',
-  'data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:before:[transform:rotateX(90deg)] data-[orientation=horizontal]:group-data-[motion=flap]/tabs-list:data-[state=active]:before:[transform:rotateX(0deg)]',
-  // Keyboard focus fades the card from the accent at its brand cap into the card colour.
-  'data-[orientation=horizontal]:focus-visible:before:bg-linear-to-b data-[orientation=vertical]:focus-visible:before:bg-linear-to-r rtl:data-[orientation=vertical]:focus-visible:before:bg-linear-to-l focus-visible:before:from-brand/25 focus-visible:before:to-background',
-  // A tab on the panel's rounded corner continues that corner, so its outer corner is round from the start.
-  'data-[edge=start]:before:rounded-ss-md data-[edge=end]:data-[orientation=horizontal]:before:rounded-se-md data-[edge=end]:data-[orientation=vertical]:before:rounded-es-md',
-].join(' ')
 
 /** Props of {@link TabsTrigger}. */
 export interface TabsTriggerProps extends ComponentProps<typeof TabsPrimitive.Trigger> {
@@ -254,7 +228,6 @@ export function TabsTrigger ({ className, count, onClose, closeLabel = 'Close ta
         'group-data-[variant=underline]/tabs-list:rounded-sm group-data-[variant=underline]/tabs-list:py-2.5 group-data-[variant=underline]/tabs-list:text-sm',
         'group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:justify-start group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:px-3 group-data-[variant=underline]/tabs-list:data-[orientation=vertical]:py-2',
         'group-data-[variant=outline]/tabs-list:h-(--control-h) group-data-[variant=outline]/tabs-list:rounded-t-md group-data-[variant=outline]/tabs-list:px-3.5 group-data-[variant=outline]/tabs-list:text-sm group-data-[variant=outline]/tabs-list:data-[orientation=vertical]:justify-start',
-        variant === 'outline' && outlineTabClassName,
         className,
       )}
       {...props}

@@ -15,11 +15,22 @@ export function NavigationMenu ({ className, children, ...props }: ComponentProp
     <NavigationMenuPrimitive.Root data-slot='navigation-menu' className={cn('relative flex items-center', className)} {...props}>
       {children}
       <div className='absolute start-0 top-full flex justify-center'>
-        <NavigationMenuPrimitive.Viewport className='relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full origin-top overflow-hidden rounded-xl border bg-popover text-popover-foreground transition-[width,height] duration-200 motion-reduce:transition-none shadow-lg md:w-(--radix-navigation-menu-viewport-width) data-[state=open]:animate-drop-in data-[state=closed]:animate-drop-out motion-reduce:data-[state=open]:animate-fade-in motion-reduce:data-[state=closed]:animate-fade-out' />
+        <NavigationMenuPrimitive.Viewport className={viewportClassName} />
       </div>
     </NavigationMenuPrimitive.Root>
   )
 }
+
+/** The panel that holds the open entry's content. */
+const viewportClassName = [
+  // Layout: Radix measures the open content and sets the viewport size.
+  'relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full overflow-hidden md:w-(--radix-navigation-menu-viewport-width)',
+  // Colour and elevation.
+  'rounded-xl border bg-popover text-popover-foreground shadow-lg',
+  // Motion: the size follows the content, and the panel drops in from the top.
+  'origin-top transition-[width,height] duration-200 data-[state=open]:animate-drop-in data-[state=closed]:animate-drop-out',
+  'motion-reduce:transition-none motion-reduce:data-[state=open]:animate-fade-in motion-reduce:data-[state=closed]:animate-fade-out',
+].join(' ')
 
 /**
  * The list of a {@link NavigationMenu}.
@@ -34,7 +45,14 @@ export function NavigationMenuList ({ className, ...props }: ComponentProps<type
 /** One entry of a {@link NavigationMenuList}. */
 export const NavigationMenuItem = NavigationMenuPrimitive.Item
 
-const triggerClassName = 'inline-flex h-[calc(var(--control-h)-6px)] cursor-pointer items-center gap-1 rounded-md bg-transparent px-3 text-[15px] font-medium text-foreground no-underline outline-none transition-colors duration-150 motion-reduce:transition-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent'
+const triggerClassName = [
+  // Layout and type.
+  'inline-flex h-[calc(var(--control-h)-6px)] cursor-pointer items-center gap-1 rounded-md px-3 text-[15px] font-medium no-underline',
+  // Colour and states.
+  'bg-transparent text-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent',
+  // Motion.
+  'transition-colors duration-150 motion-reduce:transition-none',
+].join(' ')
 
 /**
  * A top-level entry that opens a panel.

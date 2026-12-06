@@ -15,4 +15,4 @@ export {
   DropdownMenuTrigger,
 } from './dropdown-menu.component'
 export type { DropdownMenuItemProps } from './dropdown-menu.component'
-export { menuItemClassName, menuSeparatorClassName, menuShortcutClassName } from './menu.recipe'
+export { menuContentClassName, menuItemClassName, menuSeparatorClassName, menuShortcutClassName } from './menu.recipe'

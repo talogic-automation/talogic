@@ -1,0 +1,120 @@
+/*
+ * Component styles that are too complex for utility classes: long chains of state, orientation and pseudo-element
+ * selectors. Each block names its component and keys on the component's data-slot. Utility classes still win over
+ * these rules, because this file is in the components layer.
+ */
+
+@layer components {
+  /*
+   * TabsList variant="outline": each tab draws its own card with its ::before element. The active card grows out of
+   * the panel's top line (or start line, in a vertical list). Its corners round as it grows, and its brand cap fades
+   * in. The card that loses the selection does the same in reverse and sinks back into the line. The card covers the
+   * line under the tab by 1 px, so the tab joins the panel. An outline tab has no focus ring: keyboard focus fades the
+   * card from the accent at its cap into the card colour.
+   */
+  [data-slot="tabs-list"][data-variant="outline"] [data-slot="tabs-trigger"] {
+    isolation: isolate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -10;
+      border: 1px solid var(--color-border);
+      border-radius: 0;
+      background-color: var(--color-background);
+      transition-property: top, inset-inline-start, border-width, transform, border-radius, border-top-color, border-inline-start-color, bottom, inset-inline-end;
+      transition-duration: 250ms;
+      /* The card covers the line under the tab from the first frame of its rise to the last frame of its fall. */
+      transition-timing-function: var(--ease-emphasised), var(--ease-emphasised), var(--ease-emphasised), var(--ease-emphasised), var(--ease-emphasised), var(--ease-emphasised), var(--ease-emphasised), step-end, step-end;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition-property: none;
+      }
+    }
+
+    &[data-state="active"]::before {
+      transition-timing-function: var(--ease-emphasised), var(--ease-emphasised), var(--ease-emphasised), var(--ease-emphasised), var(--ease-emphasised), var(--ease-emphasised), var(--ease-emphasised), step-start, step-start;
+    }
+
+    /* Horizontal: the card rises from the line under the tab, with a brand cap on top. */
+    &[data-orientation="horizontal"] {
+      perspective: 300px;
+
+      &::before {
+        inset-inline: 0;
+        top: 100%;
+        bottom: 0;
+        border-block-width: 0;
+      }
+
+      &[data-state="active"]::before {
+        top: 0;
+        bottom: -1px;
+        border-top-width: 2px;
+        border-top-color: var(--color-brand);
+        border-start-start-radius: var(--radius-md);
+        border-start-end-radius: var(--radius-md);
+      }
+
+      &:focus-visible::before {
+        background-image: linear-gradient(to bottom in oklab, color-mix(in oklab, var(--color-brand) 25%, transparent), var(--color-background));
+      }
+    }
+
+    /* Vertical: the card grows from the line at the end of the tab, with a brand cap at its start. */
+    &[data-orientation="vertical"] {
+      &::before {
+        inset-block: 0;
+        inset-inline-start: 100%;
+        inset-inline-end: 0;
+        border-inline-width: 0;
+      }
+
+      &[data-state="active"]::before {
+        inset-inline-start: 0;
+        inset-inline-end: -1px;
+        border-inline-start-width: 2px;
+        border-inline-start-color: var(--color-brand);
+        border-start-start-radius: var(--radius-md);
+        border-end-start-radius: var(--radius-md);
+      }
+
+      &:focus-visible::before {
+        background-image: linear-gradient(to right in oklab, color-mix(in oklab, var(--color-brand) 25%, transparent), var(--color-background));
+      }
+
+      &:focus-visible:dir(rtl)::before {
+        background-image: linear-gradient(to left in oklab, color-mix(in oklab, var(--color-brand) 25%, transparent), var(--color-background));
+      }
+    }
+
+    /* A tab on the panel's rounded corner continues that corner, so its outer corner is round from the start. */
+    &[data-edge="start"]::before {
+      border-start-start-radius: var(--radius-md);
+    }
+
+    &[data-edge="end"][data-orientation="horizontal"]::before {
+      border-start-end-radius: var(--radius-md);
+    }
+
+    &[data-edge="end"][data-orientation="vertical"]::before {
+      border-end-start-radius: var(--radius-md);
+    }
+  }
+
+  /* TabsList variant="outline" flap: a horizontal card folds up from the line, with perspective, instead of growing. */
+  [data-slot="tabs-list"][data-variant="outline"][data-motion="flap"] [data-slot="tabs-trigger"][data-orientation="horizontal"] {
+    &::before {
+      top: 0;
+      bottom: 0;
+      border-top-width: 2px;
+      transform-origin: bottom;
+      transform: rotateX(90deg);
+    }
+
+    &[data-state="active"]::before {
+      bottom: -1px;
+      transform: rotateX(0deg);
+    }
+  }
+}
