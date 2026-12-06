@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Button, Presence, type PresenceAnimation } from '@talogic/react'
+import { Button, Presence, type PresenceAnimation, PresenceGroup } from '@talogic/react'
 
 const meta = {
   title:      'Primitives/Presence',
@@ -32,6 +32,32 @@ export const Animations: Story = {
               {animation}
             </Presence>
           ))}
+        </div>
+      </div>
+    )
+  },
+}
+
+/** PresenceGroup around a list: an added field grows into place and pushes the fields under it down; a removed one shrinks away. The fields of the first render do not animate. */
+export const ListOfFields: Story = {
+  render: function ListOfFieldsStory () {
+    const [fields, setFields] = useState(['title', 'rate'])
+    const [next, setNext] = useState(1)
+
+    return (
+      <div className='flex w-96 flex-col gap-3'>
+        <Button className='w-fit' onClick={() => { setFields((current) => [...current, `field ${next}`]); setNext((value) => value + 1) }}>Add field</Button>
+        <div className='flex flex-col'>
+          <PresenceGroup>
+            {fields.map((field) => (
+              <div key={field} className='pb-3'>
+                <div className='flex items-center justify-between rounded-lg border border-border p-4'>
+                  <span className='font-medium'>{field}</span>
+                  <Button variant='ghost' size='sm' onClick={() => { setFields((current) => current.filter((name) => name !== field)) }}>Remove</Button>
+                </div>
+              </div>
+            ))}
+          </PresenceGroup>
         </div>
       </div>
     )

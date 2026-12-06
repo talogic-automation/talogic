@@ -1,3 +1,5 @@
+export { PresenceGroup } from './presence-group.component'
+export type { PresenceGroupProps } from './presence-group.component'
 export { Presence } from './presence.component'
 export type { PresenceProps } from './presence.component'
 export { presenceClassName } from './presence.recipe'

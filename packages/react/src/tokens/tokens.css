@@ -400,6 +400,8 @@
   --animate-drop-in: drop-in 200ms var(--ease-emphasised) both;
   --animate-drop-out: drop-out 140ms ease-in both;
   --animate-tab-in-z: tab-in-z 250ms var(--ease-emphasised) both;
+  --animate-expand-in: expand-in 240ms var(--ease-emphasised) backwards;
+  --animate-expand-out: expand-out 200ms var(--ease-emphasised) forwards;
 
   @keyframes fade-in {
     from { opacity: 0; }
@@ -422,6 +424,20 @@
   /* The content of a tab panel grows into focus in place, while the old content grows past it and blurs out. */
   @keyframes tab-in-z {
     from { opacity: 0; scale: 0.9; filter: blur(4px); }
+  }
+
+  /* A box added to a list grows to its own height (--presence-height, set by Presence) while it fades in, so the
+     boxes under it slide down. It clips its content only while it moves: after the end it keeps no fixed height. */
+  @keyframes expand-in {
+    from { height: 0; opacity: 0; overflow: clip; }
+    99% { overflow: clip; }
+    to { height: var(--presence-height); }
+  }
+
+  /* A box removed from a list shrinks to nothing while it fades out, so the boxes under it slide up. */
+  @keyframes expand-out {
+    from { height: var(--presence-height); overflow: clip; }
+    to { height: 0; opacity: 0; overflow: clip; }
   }
 
   /* Floating content (dialogs, popovers, tooltips, menus) grows from its anchor as it fades in, and shrinks back. */
