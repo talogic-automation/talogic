@@ -380,6 +380,8 @@
   --animate-fade-out: fade-out 160ms ease-in both;
   --animate-zoom-in: zoom-in 180ms var(--ease-emphasised) both;
   --animate-zoom-out: zoom-out 140ms ease-in both;
+  --animate-presence-scale-in: presence-scale-in 260ms cubic-bezier(0.3, 0, 0.2, 1) both;
+  --animate-presence-scale-out: presence-scale-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
   --animate-accordion-down: accordion-down 240ms var(--ease-emphasised) both;
   --animate-accordion-up: accordion-up 200ms var(--ease-emphasised) both;
   --animate-sidebar-label-in: sidebar-label-in 220ms ease-out 140ms both;
@@ -455,6 +457,22 @@
     to {
       opacity: 0;
       scale: 0.96;
+    }
+  }
+
+  /* Content that Presence shows in place grows from 85 %, so the change shows on small boxes too. The overlay zoom
+     (96 %) is too small to see there. The curve starts slowly, so the first frame is not already half visible. */
+  @keyframes presence-scale-in {
+    from {
+      opacity: 0;
+      scale: 0.85;
+    }
+  }
+
+  @keyframes presence-scale-out {
+    to {
+      opacity: 0;
+      scale: 0.85;
     }
   }
 
