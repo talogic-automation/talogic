@@ -380,17 +380,17 @@
   --animate-fade-out: fade-out 160ms ease-in both;
   --animate-zoom-in: zoom-in 180ms var(--ease-emphasised) both;
   --animate-zoom-out: zoom-out 140ms ease-in both;
-  /* Presence: content that appears in place moves slower than an overlay, so people see it change. */
-  --ease-presence-in: cubic-bezier(0.3, 0, 0.2, 1);
-  --ease-presence-out: cubic-bezier(0.4, 0, 1, 1);
-  --animate-presence-fade-in: fade-in 300ms var(--ease-presence-in) both;
-  --animate-presence-fade-out: fade-out 300ms var(--ease-presence-out) both;
-  --animate-presence-scale-in: presence-scale-in 300ms var(--ease-presence-in) both;
-  --animate-presence-scale-out: presence-scale-out 300ms var(--ease-presence-out) both;
-  --animate-presence-drop-in: drop-in 300ms var(--ease-presence-in) both;
-  --animate-presence-drop-out: drop-out 300ms var(--ease-presence-out) both;
-  --animate-presence-expand-in: expand-in 300ms var(--ease-presence-in) backwards;
-  --animate-presence-expand-out: expand-out 300ms var(--ease-presence-out) forwards;
+  /* Presence: content that appears in place moves slower than an overlay, so people see it change. It eases in and
+     out the same way. The fade and the scale also come into focus from an 8 px blur. */
+  --ease-presence: cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-presence-fade-in: presence-fade-in 300ms var(--ease-presence) both;
+  --animate-presence-fade-out: presence-fade-out 300ms var(--ease-presence) both;
+  --animate-presence-scale-in: presence-scale-in 300ms var(--ease-presence) both;
+  --animate-presence-scale-out: presence-scale-out 300ms var(--ease-presence) both;
+  --animate-presence-drop-in: drop-in 300ms var(--ease-presence) both;
+  --animate-presence-drop-out: drop-out 300ms var(--ease-presence) both;
+  --animate-presence-expand-in: expand-in 300ms var(--ease-presence) backwards;
+  --animate-presence-expand-out: expand-out 300ms var(--ease-presence) forwards;
   --animate-accordion-down: accordion-down 240ms var(--ease-emphasised) both;
   --animate-accordion-up: accordion-up 200ms var(--ease-emphasised) both;
   --animate-sidebar-label-in: sidebar-label-in 220ms ease-out 140ms both;
@@ -469,20 +469,22 @@
     }
   }
 
-  /* Content that Presence shows in place grows from 85 %, so the change shows on small boxes too. The overlay zoom
-     (96 %) is too small to see there. The curve starts slowly, so the first frame is not already half visible. */
+  /* Content that Presence shows in place comes into focus from an 8 px blur while it fades in, and blurs out. */
+  @keyframes presence-fade-in {
+    from { opacity: 0; filter: blur(8px); }
+  }
+
+  @keyframes presence-fade-out {
+    to { opacity: 0; filter: blur(8px); }
+  }
+
+  /* The scale grows from 85 %, so the change shows on small boxes too. The overlay zoom (96 %) is too small there. */
   @keyframes presence-scale-in {
-    from {
-      opacity: 0;
-      scale: 0.85;
-    }
+    from { opacity: 0; scale: 0.85; filter: blur(8px); }
   }
 
   @keyframes presence-scale-out {
-    to {
-      opacity: 0;
-      scale: 0.85;
-    }
+    to { opacity: 0; scale: 0.85; filter: blur(8px); }
   }
 
   /* An accordion answer uncovers to its own height (Radix measures it). */
