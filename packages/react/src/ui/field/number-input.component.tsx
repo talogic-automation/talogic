@@ -63,7 +63,7 @@ export function NumberInput ({ value, defaultValue = null, onValueChange, min = 
   const stepper = cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }), 'absolute top-1/2 -translate-y-1/2 text-muted-foreground')
 
   return (
-    <span data-slot='number-input' className='relative flex w-full items-center'>
+    <span data-slot='number-input' className='relative flex w-full min-w-[calc(var(--control-h)*2+2.5rem)] items-center'>
       <button type='button' tabIndex={-1} aria-label={decrementLabel} disabled={Boolean(disabled) || (current !== null && current <= min)} className={cn(stepper, 'start-0.5')} onClick={() => { nudge(-1) }}>
         <Minus />
       </button>
@@ -76,7 +76,7 @@ export function NumberInput ({ value, defaultValue = null, onValueChange, min = 
         aria-valuemin={Number.isFinite(min) ? min : undefined}
         aria-valuemax={Number.isFinite(max) ? max : undefined}
         disabled={disabled}
-        className={cn(controlClassName, 'h-(--control-h) px-(--control-h) text-center tabular-nums', className)}
+        className={cn(controlClassName, 'h-(--control-h) px-[calc(var(--control-h)-4px)] text-center tabular-nums', className)}
         value={draft ?? (current === null ? '' : String(current))}
         onChange={(event) => { setDraft(event.target.value) }}
         onBlur={(event) => { onBlur?.(event); if (draft !== null) commit(parseDraft(draft)) }}
