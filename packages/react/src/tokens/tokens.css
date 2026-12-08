@@ -9,7 +9,7 @@
  *
  * Switches, all on any element (usually <html>):
  *   .dark                         dark theme
- *   data-product="pargic"         the product's accent (talogic, pargic, daygic, ingic, loregic, loomgic)
+ *   data-product="pargic"         the product's accent (talogic, pargic, daygic, ingic, loregic, loomgic, ennegic, heagic)
  *   data-hue="pink"               any family hue; wins over data-product on the same element
  *   .d-web .d-app .d-desk .d-mob  control density for the surface
  */
@@ -777,6 +777,26 @@
   --hue-on-500: var(--color-on-blue-500);
   --hue-700: var(--color-blue-700);
   --hue-950: var(--color-blue-950);
+}
+[data-product="ennegic"] {
+  --hue-100: var(--color-teal-100);
+  --hue-300: var(--color-teal-300);
+  --hue-400: var(--color-teal-400);
+  --hue-500: var(--color-teal-500);
+  --hue-on-400: var(--color-on-teal-400);
+  --hue-on-500: var(--color-on-teal-500);
+  --hue-700: var(--color-teal-700);
+  --hue-950: var(--color-teal-950);
+}
+[data-product="heagic"] {
+  --hue-100: var(--color-sky-100);
+  --hue-300: var(--color-sky-300);
+  --hue-400: var(--color-sky-400);
+  --hue-500: var(--color-sky-500);
+  --hue-on-400: var(--color-on-sky-400);
+  --hue-on-500: var(--color-on-sky-500);
+  --hue-700: var(--color-sky-700);
+  --hue-950: var(--color-sky-950);
 }
 
 [data-hue="red"] {

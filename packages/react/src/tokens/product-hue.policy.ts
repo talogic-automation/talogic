@@ -11,10 +11,12 @@ export const PRODUCT_HUES: Readonly<Record<Product, Hue>> = {
   ingic:   'blue',
   loregic: 'green',
   loomgic: 'blue',
+  ennegic: 'teal',
+  heagic:  'sky',
 }
 
 /** Hues that no product uses yet. A new product takes one of these. */
-export const FREE_HUES: readonly Hue[] = ['lime', 'teal', 'cyan', 'sky', 'purple', 'pink']
+export const FREE_HUES: readonly Hue[] = ['lime', 'cyan', 'purple', 'pink']
 
 /**
  * Gives the hue that a product takes.
