@@ -22,4 +22,6 @@ export const PRODUCT_CATALOGUE: Readonly<Record<Product, ProductEntry>> = {
   ingic:   { name: 'ingic', tagline: 'Checks a returned scan against the PDF you sent, field by field.', stage: 'Preview', logoColor: '#3e63dd', logoAccents: ['#e5484d', '#979797'] },
   loregic: { name: 'loregic', tagline: 'Publishes repo Markdown to Confluence, Pages and wikis, with a plan first.', stage: 'Preview', logoColor: '#30a46c' },
   loomgic: { name: 'loomgic', tagline: 'Pulls speech, speakers, text and objects out of video and audio.', stage: 'Early', logoColor: '#3e63dd', logoAccents: ['#e5484d', '#30a46c'] },
+  ennegic: { name: 'ennegic', tagline: 'Logs your energy through the day, with the context daygic keeps.', stage: 'Concept', logoColor: '#20b6a4', logoAccents: ['#058393'] },
+  heagic:  { name: 'heagic', tagline: 'A journal for your days, with the context daygic keeps.', stage: 'Concept', logoColor: '#3aabdc', logoAccents: ['#017db2'] },
 }

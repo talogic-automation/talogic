@@ -2,6 +2,8 @@ import type { ComponentProps } from 'react'
 import { cn } from '../class-names'
 import type { Product } from '../tokens'
 import daygic from './logos/daygic.svg'
+import ennegic from './logos/ennegic.svg'
+import heagic from './logos/heagic.svg'
 import ingic from './logos/ingic.svg'
 import loomgicDark from './logos/loomgic-dark.svg'
 import loomgic from './logos/loomgic.svg'
@@ -18,6 +20,8 @@ const LOGOS: Record<Product, { light: string, dark?: string }> = {
   ingic:   { light: ingic },
   loregic: { light: loregic, dark: loregicDark },
   loomgic: { light: loomgic, dark: loomgicDark },
+  ennegic: { light: ennegic },
+  heagic:  { light: heagic },
 }
 
 /** Props of {@link ProductLogo}. */
