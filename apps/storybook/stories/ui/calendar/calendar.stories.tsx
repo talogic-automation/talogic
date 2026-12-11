@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import type { DateRange } from 'react-day-picker'
 import { ptBR } from 'react-day-picker/locale'
-import { Calendar, Card, DatePicker, DateRangePicker, Field } from '@talogic/react'
+import { Calendar, Card, DatePicker, DateRangePicker, Field } from '@verogic/react'
 
 const meta = {
   title: 'Primitives/Calendar',

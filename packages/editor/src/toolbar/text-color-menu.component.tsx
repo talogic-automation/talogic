@@ -1,11 +1,11 @@
-import { TextColorIcon } from '@talogic/icons'
-import { cn, Popover, PopoverContent, PopoverTrigger } from '@talogic/react'
+import { TextColorIcon } from '@verogic/icons'
+import { cn, Popover, PopoverContent, PopoverTrigger } from '@verogic/react'
 import type { Editor } from '@tiptap/react'
 import { useState } from 'react'
 import type { RichTextLabels } from './rich-text-labels.content'
 import { ToolbarButton } from './toolbar-button.component'
 
-/** The text colours: talogic palette tokens, so they follow the light and dark themes. */
+/** The text colours: verogic palette tokens, so they follow the light and dark themes. */
 const COLORS: readonly string[] = ['red', 'orange', 'amber', 'green', 'teal', 'blue', 'violet', 'pink'].map((hue) => `var(--color-${hue}-600)`)
 
 /** Props of {@link TextColorMenu}. */

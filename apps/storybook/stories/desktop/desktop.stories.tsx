@@ -27,12 +27,12 @@ import {
   SelectValue,
   Slider,
   Switch,
-} from '@talogic/react'
-import { FlowNode } from '@talogic/react'
-import { Inspector } from '@talogic/react'
-import { StatusBar } from '@talogic/react'
-import { type TimelineLane, TimelineLanes } from '@talogic/react'
-import { TitleBar } from '@talogic/react'
+} from '@verogic/react'
+import { FlowNode } from '@verogic/react'
+import { Inspector } from '@verogic/react'
+import { StatusBar } from '@verogic/react'
+import { type TimelineLane, TimelineLanes } from '@verogic/react'
+import { TitleBar } from '@verogic/react'
 
 const meta = {
   title:      'Desktop/Patterns',

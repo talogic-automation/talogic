@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Field, TagsInput } from '@talogic/react'
+import { Field, TagsInput } from '@verogic/react'
 
 const meta = {
   title:      'Primitives/Tags input',

@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { PRODUCTS, type Product } from '@talogic/react'
-import { PRODUCT_CATALOGUE } from '@talogic/react'
-import { ProductLogo } from '@talogic/react'
-import { ProductSwitcher } from '@talogic/react'
+import { PRODUCTS, type Product } from '@verogic/react'
+import { PRODUCT_CATALOGUE } from '@verogic/react'
+import { ProductLogo } from '@verogic/react'
+import { ProductSwitcher } from '@verogic/react'
 
 const meta = {
   title: 'Shared/Product',

@@ -7,7 +7,7 @@ import { Meta } from '@storybook/addon-docs/blocks'
 ## Install
 
 ```sh
-npm install @talogic/react @talogic/icons @talogic/i18n
+npm install @verogic/react @verogic/icons @verogic/i18n
 ```
 
 `react` and `react-dom` 19 are peer dependencies.
@@ -18,16 +18,16 @@ With Tailwind CSS v4 in the app:
 
 ```css
 @import "tailwindcss";
-@import "@talogic/react/tokens.css";
-@import "@talogic/react/fonts.css";
-@source "../node_modules/@talogic/react";
+@import "@verogic/react/tokens.css";
+@import "@verogic/react/fonts.css";
+@source "../node_modules/@verogic/react";
 ```
 
 Without Tailwind, import the compiled stylesheet and the fonts:
 
 ```ts
-import '@talogic/react/styles.css'
-import '@talogic/react/fonts.css'
+import '@verogic/react/styles.css'
+import '@verogic/react/fonts.css'
 ```
 
 ## Set the theme
@@ -35,7 +35,7 @@ import '@talogic/react/fonts.css'
 `ThemeRoot` sets the product, the colour scheme and the density on the page:
 
 ```tsx
-import { ThemeRoot } from '@talogic/react'
+import { ThemeRoot } from '@verogic/react'
 
 <ThemeRoot product='daygic' scheme='dark' density='mob'>
   <App />
@@ -45,8 +45,8 @@ import { ThemeRoot } from '@talogic/react'
 ## Build a page
 
 ```tsx
-import { AppShell, AppShellBody, AppShellHeader, PageHeader } from '@talogic/react'
-import { CalendarIcon } from '@talogic/icons'
+import { AppShell, AppShellBody, AppShellHeader, PageHeader } from '@verogic/react'
+import { CalendarIcon } from '@verogic/icons'
 
 <AppShell product='daygic' brand='logo' nav={[{ label: 'Today', href: '/', icon: <CalendarIcon />, current: true }]}>
   <AppShellHeader><PageHeader title='Today' /></AppShellHeader>

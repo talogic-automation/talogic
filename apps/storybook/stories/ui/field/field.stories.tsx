@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Copy, Search, X } from 'lucide-react'
-import { Field } from '@talogic/react'
-import { Input } from '@talogic/react'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@talogic/react'
-import { Textarea } from '@talogic/react'
-import { NumberInput, PasswordInput, PasswordStrength, type PasswordScore } from '@talogic/react'
-import { Button, Editable, InputAddon, InputGroup, PinInput, TimeInput } from '@talogic/react'
+import { Field } from '@verogic/react'
+import { Input } from '@verogic/react'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@verogic/react'
+import { Textarea } from '@verogic/react'
+import { NumberInput, PasswordInput, PasswordStrength, type PasswordScore } from '@verogic/react'
+import { Button, Editable, InputAddon, InputGroup, PinInput, TimeInput } from '@verogic/react'
 import { useState } from 'react'
 
 const meta = {

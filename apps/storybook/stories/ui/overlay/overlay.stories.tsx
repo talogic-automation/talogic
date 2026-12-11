@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Copy } from 'lucide-react'
-import { Button } from '@talogic/react'
-import { Field, Input } from '@talogic/react'
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger } from '@talogic/react'
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@talogic/react'
-import { Drawer, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from '@talogic/react'
-import { Avatar, AvatarFallback, HoverCard, HoverCardContent, HoverCardTrigger } from '@talogic/react'
-import { Popover, PopoverContent, PopoverTrigger } from '@talogic/react'
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@talogic/react'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@talogic/react'
+import { Button } from '@verogic/react'
+import { Field, Input } from '@verogic/react'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger } from '@verogic/react'
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@verogic/react'
+import { Drawer, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from '@verogic/react'
+import { Avatar, AvatarFallback, HoverCard, HoverCardContent, HoverCardTrigger } from '@verogic/react'
+import { Popover, PopoverContent, PopoverTrigger } from '@verogic/react'
+import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@verogic/react'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@verogic/react'
 
 const meta = {
   title: 'Primitives/Overlay',

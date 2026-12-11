@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Avatar, AvatarFallback, AvatarGroup } from '@talogic/react'
+import { Avatar, AvatarFallback, AvatarGroup } from '@verogic/react'
 
 const meta = {
   title:     'Primitives/Avatar',

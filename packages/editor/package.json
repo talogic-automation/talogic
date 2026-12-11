@@ -1,7 +1,7 @@
 {
-  "name": "@talogic/editor",
+  "name": "@verogic/editor",
   "version": "0.0.0",
-  "description": "The talogic rich-text editor for React: TipTap with a toolbar you choose tool by tool, talogic icons and Markdown or HTML in and out.",
+  "description": "The verogic rich-text editor for React: TipTap with a toolbar you choose tool by tool, verogic icons and Markdown or HTML in and out.",
   "license": "MIT",
   "type": "module",
   "smith": {
@@ -46,7 +46,7 @@
     "@tiptap/starter-kit": "^3.35.1"
   },
   "keywords": [
-    "talogic",
+    "verogic",
     "editor",
     "rich-text",
     "tiptap",
@@ -56,8 +56,8 @@
   "sideEffects": false,
   "module": "./dist/index.js",
   "peerDependencies": {
-    "@talogic/icons": "*",
-    "@talogic/react": "*",
+    "@verogic/icons": "*",
+    "@verogic/react": "*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -74,12 +74,12 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "vite": "^8.4.0",
-    "@talogic/icons": "*",
-    "@talogic/react": "*"
+    "@verogic/icons": "*",
+    "@verogic/react": "*"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/talogic-automation/talogic.git",
+    "url": "git+https://github.com/verogic/verogic.git",
     "directory": "packages/editor"
   }
 }

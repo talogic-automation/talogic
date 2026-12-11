@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Label } from '@talogic/react'
-import { Checkbox } from '@talogic/react'
-import { RadioGroup, RadioGroupItem } from '@talogic/react'
-import { SegmentedControl, SegmentedControlItem, Slider } from '@talogic/react'
-import { Switch } from '@talogic/react'
-import { ToggleGroup, ToggleGroupItem } from '@talogic/react'
+import { Label } from '@verogic/react'
+import { Checkbox } from '@verogic/react'
+import { RadioGroup, RadioGroupItem } from '@verogic/react'
+import { SegmentedControl, SegmentedControlItem, Slider } from '@verogic/react'
+import { Switch } from '@verogic/react'
+import { ToggleGroup, ToggleGroupItem } from '@verogic/react'
 
 const meta = {
   title: 'Primitives/Choice',

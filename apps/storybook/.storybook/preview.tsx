@@ -1,6 +1,6 @@
 import './preview.css'
 import type { Decorator, Preview } from '@storybook/react-vite'
-import { DENSITIES, type Density, HUES, PRODUCTS, themeAttributes, type ThemeSettings } from '@talogic/react'
+import { DENSITIES, type Density, HUES, PRODUCTS, themeAttributes, type ThemeSettings } from '@verogic/react'
 
 /** The toolbar value that leaves a switch to the story: no hue override, or the density the story asks for. */
 const AUTO = 'auto'
@@ -26,7 +26,7 @@ function applyToDocument (settings: ThemeSettings): void {
  * Themes every story from the toolbar: product, hue, theme and density. A story's `parameters.density` is the
  * density used when the toolbar says Auto, so a web story is 44 px and a desktop story 28 px by default.
  */
-const withTalogicTheme: Decorator = (Story, context) => {
+const withVerogicTheme: Decorator = (Story, context) => {
   const { product, hue, theme, density } = context.globals as Record<string, string>
   const storyDensity = (context.parameters.density as Density | undefined) ?? 'app'
   applyToDocument({
@@ -45,7 +45,7 @@ const withTalogicTheme: Decorator = (Story, context) => {
 
 const preview: Preview = {
   tags:        ['autodocs'],
-  decorators:  [withTalogicTheme],
+  decorators:  [withVerogicTheme],
   globalTypes: {
     product: {
       description: 'Product accent (data-product)',
@@ -75,7 +75,7 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { product: 'talogic', hue: AUTO, theme: 'light', density: AUTO },
+  initialGlobals: { product: 'verogic', hue: AUTO, theme: 'light', density: AUTO },
   parameters:     {
     layout:   'padded',
     controls: { expanded: true },

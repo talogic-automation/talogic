@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { AlignCenter, AlignLeft, AlignRight, Play, Plus } from 'lucide-react'
-import { Button, ButtonGroup, CopyButton, DropdownMenuItem, DropdownMenuSeparator, Input, SplitButton } from '@talogic/react'
+import { Button, ButtonGroup, CopyButton, DropdownMenuItem, DropdownMenuSeparator, Input, SplitButton } from '@verogic/react'
 
 const meta = {
   title:     'Primitives/Button',
@@ -98,7 +98,7 @@ export const Copy: Story = {
         <Input readOnly value='run_01HX4Z8K2Q' aria-label='Run id' className='font-mono' />
         <CopyButton value='run_01HX4Z8K2Q' label='Copy run id' />
       </div>
-      <CopyButton value='https://talogic.app/share/42' variant='outline'>Copy link</CopyButton>
+      <CopyButton value='https://verogic.app/share/42' variant='outline'>Copy link</CopyButton>
     </div>
   ),
 }

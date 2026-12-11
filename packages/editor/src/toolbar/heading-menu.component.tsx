@@ -1,5 +1,5 @@
-import { Heading1Icon, Heading2Icon, Heading3Icon, Heading4Icon, Heading5Icon, Heading6Icon, ParagraphIcon } from '@talogic/icons'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@talogic/react'
+import { Heading1Icon, Heading2Icon, Heading3Icon, Heading4Icon, Heading5Icon, Heading6Icon, ParagraphIcon } from '@verogic/icons'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@verogic/react'
 import type { Editor } from '@tiptap/react'
 import type { ReactNode } from 'react'
 import type { RichTextLabels } from './rich-text-labels.content'

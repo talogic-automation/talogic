@@ -1,13 +1,13 @@
 import { addons } from 'storybook/manager-api'
 import { create } from 'storybook/theming'
 
-/** The Storybook frame in the talogic identity: the talogic logo, the family violet and Inter. */
+/** The Storybook frame in the verogic identity: the verogic logo, the family violet and Inter. */
 addons.setConfig({
   theme: create({
     base:              'light',
-    brandTitle:        'talogic design system',
+    brandTitle:        'verogic design system',
     brandImage:        './verogic-logo.svg',
-    brandUrl:          'https://github.com/talogic-automation/talogic',
+    brandUrl:          'https://github.com/verogic/verogic',
     colorPrimary:      '#7840de',
     colorSecondary:    '#7840de',
     fontBase:          'Inter, system-ui, sans-serif',

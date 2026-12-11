@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Bell, Calendar, CircleHelp, CreditCard, Download, FileText, LayoutGrid, Link2, List, Play, Shield, Users } from 'lucide-react'
 import { useState } from 'react'
-import { type RunStatus, StatusBadge } from '@talogic/react'
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, Button, DropdownMenuItem, Field, Input, Pagination, Progress, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Switch, Tabs, TabsList, TabsTrigger, Label, ToggleGroup, ToggleGroupItem } from '@talogic/react'
-import { AppShell, AppShellBody, AppShellHeader, Badge, SplitView, type AppNavItem } from '@talogic/react'
-import { FilterBar, FilterChip } from '@talogic/react'
-import { FormSection } from '@talogic/react'
-import { PageHeader } from '@talogic/react'
-import { type RecordsColumn, type RecordsSort, RecordsTable } from '@talogic/react'
-import { StatCard } from '@talogic/react'
+import { type RunStatus, StatusBadge } from '@verogic/react'
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, Button, DropdownMenuItem, Field, Input, Pagination, Progress, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Switch, Tabs, TabsList, TabsTrigger, Label, ToggleGroup, ToggleGroupItem } from '@verogic/react'
+import { AppShell, AppShellBody, AppShellHeader, Badge, SplitView, type AppNavItem } from '@verogic/react'
+import { FilterBar, FilterChip } from '@verogic/react'
+import { FormSection } from '@verogic/react'
+import { PageHeader } from '@verogic/react'
+import { type RecordsColumn, type RecordsSort, RecordsTable } from '@verogic/react'
+import { StatCard } from '@verogic/react'
 
 const meta = {
   title:      'App/Patterns',

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Button, FileDropOverlay, FileList, type FileListItem, usePageDrop } from '@talogic/react'
+import { Button, FileDropOverlay, FileList, type FileListItem, usePageDrop } from '@verogic/react'
 
 const meta = {
   title:      'Primitives/File drop',

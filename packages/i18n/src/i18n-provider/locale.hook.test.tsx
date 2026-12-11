@@ -39,7 +39,7 @@ describe('useLocale', () => {
     await act(async () => { await result.current.setLocale('ar') })
     expect(result.current.locale).toBe('ar-EG')
     expect(result.current.dir).toBe('rtl')
-    expect(localStorage.getItem('talogic.locale')).toBe('ar-EG')
+    expect(localStorage.getItem('verogic.locale')).toBe('ar-EG')
   })
 
   it('keeps the choice under a custom storage key', async () => {

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Archive, Trash2 } from 'lucide-react'
 import { useState } from 'react'
-import { Badge, Button, SelectableList, SelectableRow, SelectionHeader, useSelection } from '@talogic/react'
+import { Badge, Button, SelectableList, SelectableRow, SelectionHeader, useSelection } from '@verogic/react'
 
 const meta = {
   title: 'Primitives/Selectable list',

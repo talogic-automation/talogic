@@ -20,7 +20,7 @@ const APCA = {
   lowClip:     0.1,
 } as const
 
-/** The two label colours of the theme: the talogic ink and white. */
+/** The two label colours of the theme: the verogic ink and white. */
 export const LABEL_COLORS = ['#14121a', '#ffffff'] as const
 
 /** A label colour of the theme. */
@@ -82,7 +82,7 @@ export function apcaContrast (text: string, background: string): number {
  * Chooses the label colour that reads best on a background: the candidate with the highest APCA |Lc|.
  *
  * @param background - The background colour as `#rgb` or `#rrggbb`.
- * @param candidates - The label colours to choose from. Default the talogic ink and white.
+ * @param candidates - The label colours to choose from. Default the verogic ink and white.
  * @returns The candidate with the most contrast; the first one on a tie.
  * @throws RangeError when a colour is not a hex colour.
  */

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RICH_TEXT_PRESETS, RichTextEditor } from '@talogic/editor'
+import { RICH_TEXT_PRESETS, RichTextEditor } from '@verogic/editor'
 import {
   AppleIcon,
   ArrowDownIcon,
@@ -22,7 +22,7 @@ import {
   SearchIcon,
   SettingsIcon,
   TrashIcon,
-} from '@talogic/icons'
+} from '@verogic/icons'
 import {
   Alert,
   AlertDialog,
@@ -58,13 +58,13 @@ import {
   SidebarItem,
   type TreeNode,
   TreeView,
-} from '@talogic/react'
+} from '@verogic/react'
 import { type ReactNode, useEffect, useState } from 'react'
 
 const meta = {
   title:      'Apps/Heagic',
   parameters: { density: 'app', layout: 'centered' },
-  globals:    { product: 'talogic' },
+  globals:    { product: 'verogic' },
 } satisfies Meta
 
 export default meta

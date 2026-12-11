@@ -1,21 +1,21 @@
-# @talogic/react
+# @verogic/react
 
-The talogic design system in React: design tokens for Tailwind CSS v4 and shadcn/ui, the shadcn/ui primitives
+The verogic design system in React: design tokens for Tailwind CSS v4 and shadcn/ui, the shadcn/ui primitives
 drawn with those tokens, and patterns for each surface of the product family. The source design is the approved
-"talogic Component System" canvas.
+"verogic Component System" canvas.
 
 **[Read the usage guide](docs/usage.md)** for the install, the setup of a product, and how to
-replace Chakra UI. The Storybook, with every component, is at https://talogic-automation.github.io/talogic/.
+replace Chakra UI. The Storybook, with every component, is at https://verogic.github.io/verogic/.
 
 ## Install and set up
 
 The package is public on the npm registry:
 
 ```sh
-npm install @talogic/react
+npm install @verogic/react
 ```
 
-Until the first release, link a sibling checkout with `"@talogic/react": "file:../talogic/packages/react"`.
+Until the first release, link a sibling checkout with `"@verogic/react": "file:../verogic/packages/react"`.
 
 ## Releases
 
@@ -30,16 +30,16 @@ With Tailwind CSS v4 in the consuming app:
 
 ```css
 @import "tailwindcss";
-@import "@talogic/react/tokens.css";
-@import "@talogic/react/fonts.css";
-@source "../node_modules/@talogic/react";
+@import "@verogic/react/tokens.css";
+@import "@verogic/react/fonts.css";
+@source "../node_modules/@verogic/react";
 ```
 
 Without Tailwind, import the compiled stylesheet and the fonts:
 
 ```ts
-import '@talogic/react/styles.css'
-import '@talogic/react/fonts.css'
+import '@verogic/react/styles.css'
+import '@verogic/react/fonts.css'
 ```
 
 ## Theme switches
@@ -49,7 +49,7 @@ Every switch is an attribute or a class, on `<html>` for a whole app or on any e
 
 | Switch | Values | Effect |
 |---|---|---|
-| `data-product` | `talogic`, `pargic`, `daygic`, `ingic`, `loregic`, `loomgic`, `ennegic`, `heagic` | The product accent: `--brand`, `--primary`, `--ring`, `--brand-text`, `--brand-soft` |
+| `data-product` | `verogic`, `pargic`, `daygic`, `ingic`, `loregic`, `loomgic`, `ennegic`, `heagic` | The product accent: `--brand`, `--primary`, `--ring`, `--brand-text`, `--brand-soft` |
 | `data-hue` | the 12 family hues | An accent for a product with no name yet. It wins over `data-product` on the same element |
 | `.dark` | present or not | The dark theme |
 | `.d-web`, `.d-app`, `.d-desk`, `.d-mob` | one per surface | Control height 44, 36, 28 or 48 px, read by every component recipe |
@@ -61,7 +61,7 @@ Every switch is an attribute or a class, on `<html>` for a whole app or on any e
 Menus, dialogs and toasts render in a portal under `<body>`, so they follow the switches on `<html>`.
 
 Tokens use the shadcn/ui variable names (`--background`, `--primary`, `--muted-foreground`, `--sidebar-*`,
-`--chart-1` to `--chart-5`) plus talogic roles (`--brand`, `--brand-text`, `--brand-soft`, `--canvas`, the status
+`--chart-1` to `--chart-5`) plus verogic roles (`--brand`, `--brand-text`, `--brand-soft`, `--canvas`, the status
 colours and their `-soft` backgrounds). The family palette replaces the default Tailwind colours, so `bg-pink-500`
 and `text-orange-700` are family steps. Fonts: DM Sans for headlines (`font-display`, `type-display`, `type-h1`,
 `type-h2`), Inter for content (`font-sans`), Fira Code for code (`font-mono`).

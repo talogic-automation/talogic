@@ -4,7 +4,7 @@
 schema = 1
 
 [workspace]
-name = "talogic"
+name = "verogic"
 # The defaults vintage this workspace was made with; a newer smith keeps it
 # until smith upgrade --defaults adopts a newer one.
 defaults = "2026.11"
@@ -12,9 +12,9 @@ defaults = "2026.11"
 # Acme.Core). Default: the workspace name. The scope and module_prefix derive from it.
 # namespace = "adopt"
 # npm scope for Node packages. Default: @ and the namespace.
-scope = "@talogic"
+scope = "@verogic"
 # Go module path prefix for Go projects
-module_prefix = "github.com/talogic-automation/talogic"
+module_prefix = "github.com/verogic/verogic"
 
 [ci]
 # Pipelines to generate: "github", "azure", "gitlab", "circleci", "bitbucket", or several.
@@ -66,4 +66,4 @@ github_releases = true
 # depends_on = ["^build", "codegen"]
 
 [cache]
-remote = "s3://smith-cache/talogic"
+remote = "s3://smith-cache/verogic"

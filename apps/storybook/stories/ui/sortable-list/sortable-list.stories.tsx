@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Card, SortableHandle, SortableList } from '@talogic/react'
+import { Card, SortableHandle, SortableList } from '@verogic/react'
 
 const meta = {
   title: 'Primitives/Sortable list',

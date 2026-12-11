@@ -18,7 +18,7 @@ describe('detectLocale', () => {
   afterEach(() => { jest.restoreAllMocks() })
 
   it('uses the stored choice first', async () => {
-    localStorage.setItem('talogic.locale', 'ar-EG')
+    localStorage.setItem('verogic.locale', 'ar-EG')
     browserLanguages(['pt-BR'])
     await expect(detectLocale({ supported, fallback, getOsLocale: async () => 'pt-BR' })).resolves.toBe('ar-EG')
   })
@@ -40,7 +40,7 @@ describe('detectLocale', () => {
   })
 
   it('ignores a stored locale that is not supported', async () => {
-    localStorage.setItem('talogic.locale', 'fr-FR')
+    localStorage.setItem('verogic.locale', 'fr-FR')
     browserLanguages(['ar'])
     await expect(detectLocale({ supported, fallback })).resolves.toBe('ar-EG')
   })

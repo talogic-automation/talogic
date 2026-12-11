@@ -1,4 +1,4 @@
-import { cn } from '@talogic/react'
+import { cn } from '@verogic/react'
 import { type Editor, EditorContent, type Extensions, useEditor } from '@tiptap/react'
 import { useEffect } from 'react'
 import { DEFAULT_RICH_TEXT_LABELS, EditorToolbar, RICH_TEXT_PRESETS, type RichTextLabels, type RichTextToolbarItem } from '../toolbar'
@@ -38,7 +38,7 @@ export interface RichTextEditorProps {
 }
 
 /**
- * The talogic rich-text editor, on TipTap: a toolbar with the tools you choose and the text under it. It reads and
+ * The verogic rich-text editor, on TipTap: a toolbar with the tools you choose and the text under it. It reads and
  * writes Markdown (default) or HTML. Every format the full toolbar offers is always loaded, so content keeps its
  * formats whatever tools show: pick tools for the task, not for the content.
  *

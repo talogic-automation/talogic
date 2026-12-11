@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RUN_STATUSES } from '@talogic/react'
-import { StatusBadge } from '@talogic/react'
+import { RUN_STATUSES } from '@verogic/react'
+import { StatusBadge } from '@verogic/react'
 
 const meta = {
   title:     'Shared/Status',

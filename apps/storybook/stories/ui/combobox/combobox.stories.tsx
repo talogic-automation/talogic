@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Avatar, AvatarFallback, Button, Combobox, type ComboboxOption, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Field, Input, Textarea } from '@talogic/react'
+import { Avatar, AvatarFallback, Button, Combobox, type ComboboxOption, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Field, Input, Textarea } from '@verogic/react'
 
 const meta = {
   title:      'Primitives/Combobox',
@@ -17,7 +17,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const products: ComboboxOption[] = [
-  { value: 'talogic', label: 'talogic', description: 'The family portal' },
+  { value: 'verogic', label: 'verogic', description: 'The family portal' },
   { value: 'pargic', label: 'pargic', description: 'Web automation' },
   { value: 'daygic', label: 'daygic', description: 'Day capture' },
   { value: 'ingic', label: 'ingic', description: 'Document intake' },
@@ -26,8 +26,8 @@ const products: ComboboxOption[] = [
 ]
 
 const people: [name: string, mail: string][] = [
-  ['Ana Souza', 'ana@pargic.com'], ['Bo Lind', 'bo@pargic.com'], ['Carla Mendes', 'carla@daygic.com'], ['Dev Patel', 'dev@talogic.com'],
-  ['Edu Russo', 'edu@talogic.com'], ['Fatima Khan', 'fatima@ingic.com'], ['Gus Weber', 'gus@loomgic.com'], ['Hana Sato', 'hana@loregic.com'],
+  ['Ana Souza', 'ana@pargic.com'], ['Bo Lind', 'bo@pargic.com'], ['Carla Mendes', 'carla@daygic.com'], ['Dev Patel', 'dev@verogic.com'],
+  ['Edu Russo', 'edu@verogic.com'], ['Fatima Khan', 'fatima@ingic.com'], ['Gus Weber', 'gus@loomgic.com'], ['Hana Sato', 'hana@loregic.com'],
 ]
 
 /** A pretend server search with 400 ms of latency. It fails for the query "error". */

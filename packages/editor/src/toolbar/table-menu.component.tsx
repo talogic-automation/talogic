@@ -1,5 +1,5 @@
-import { TableCellsMergeIcon, TableCellsSplitIcon, TableColumnDeleteIcon, TableColumnInsertLeftIcon, TableColumnInsertRightIcon, TableDeleteIcon, TableHeaderColumnIcon, TableHeaderRowIcon, TableIcon, TablePlusIcon, TableRowDeleteIcon, TableRowInsertAboveIcon, TableRowInsertBelowIcon } from '@talogic/icons'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@talogic/react'
+import { TableCellsMergeIcon, TableCellsSplitIcon, TableColumnDeleteIcon, TableColumnInsertLeftIcon, TableColumnInsertRightIcon, TableDeleteIcon, TableHeaderColumnIcon, TableHeaderRowIcon, TableIcon, TablePlusIcon, TableRowDeleteIcon, TableRowInsertAboveIcon, TableRowInsertBelowIcon } from '@verogic/icons'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@verogic/react'
 import type { ChainedCommands, Editor } from '@tiptap/react'
 import type { ReactNode } from 'react'
 import type { RichTextLabels } from './rich-text-labels.content'

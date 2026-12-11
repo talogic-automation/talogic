@@ -1,14 +1,14 @@
-# Use the talogic components in a product
+# Use the verogic components in a product
 
-This guide sets up a product (pargic, daygic, ingic, loregic, loomgic, ennegic, heagic or the website) to use the talogic design
+This guide sets up a product (pargic, daygic, ingic, loregic, loomgic, ennegic, heagic or the website) to use the verogic design
 system. The last part replaces Chakra UI in an app that uses it today, such as the pargic Studio and portal.
 
-The package is `@talogic/react`, public on the npm registry. It needs no token or registry setting.
+The package is `@verogic/react`, public on the npm registry. It needs no token or registry setting.
 
 ## 1. Install
 
 ```sh
-npm install @talogic/react
+npm install @verogic/react
 ```
 
 The package needs React 19 and React DOM 19 as peers.
@@ -17,14 +17,14 @@ The package needs React 19 and React DOM 19 as peers.
 
 ```jsonc
 // package.json of the product
-"@talogic/react": "file:../talogic/packages/react"
+"@verogic/react": "file:../verogic/packages/react"
 ```
 
 ```sh
-cd ../talogic && npm install && smith build -p react
+cd ../verogic && npm install && smith build -p react
 ```
 
-Run `smith build -p react` in the talogic repo again after each change you want the product to see.
+Run `smith build -p react` in the verogic repo again after each change you want the product to see.
 
 ## 2. Add the styles
 
@@ -49,11 +49,11 @@ Create the app stylesheet and import it once in `main.tsx`:
 ```css
 /* src/app.css */
 @import "tailwindcss";
-@import "@talogic/react/tokens.css";
-@import "@talogic/react/fonts.css";
+@import "@verogic/react/tokens.css";
+@import "@verogic/react/fonts.css";
 
 /* Tailwind generates only the classes it finds. This line makes it read the component library too. */
-@source "../node_modules/@talogic/react";
+@source "../node_modules/@verogic/react";
 ```
 
 ```ts
@@ -68,8 +68,8 @@ Now the product's own code can use the same classes: `bg-background`, `text-mute
 ### Without Tailwind
 
 ```ts
-import '@talogic/react/styles.css'
-import '@talogic/react/fonts.css'
+import '@verogic/react/styles.css'
+import '@verogic/react/fonts.css'
 ```
 
 The compiled stylesheet holds every class the components use, but no more. Product code then styles itself with
@@ -86,7 +86,7 @@ Set the switches on `<html>`, so menus, dialogs and toasts (which render in a po
 
 | Product | Surface | `<html>` |
 |---|---|---|
-| Website | web | `data-product="talogic" class="d-web"` |
+| Website | web | `data-product="verogic" class="d-web"` |
 | pargic portal and Studio | app | `data-product="pargic" class="d-app"` |
 | loomgic studio (Tauri) | desktop | `data-product="loomgic" class="d-desk dark"` |
 | daygic and ingic apps | mobile | `data-product="daygic" class="d-mob"` |
@@ -101,7 +101,7 @@ For one region with other settings, such as a light card in a dark page or a pro
 it in `ThemeRoot`:
 
 ```tsx
-import { ThemeRoot } from '@talogic/react'
+import { ThemeRoot } from '@verogic/react'
 
 <ThemeRoot product='ingic' scheme='light' density='app'>…</ThemeRoot>
 ```
@@ -109,7 +109,7 @@ import { ThemeRoot } from '@talogic/react'
 ## 4. Use the components
 
 ```tsx
-import { Button, Field, Input, PageHeader, StatusBadge } from '@talogic/react'
+import { Button, Field, Input, PageHeader, StatusBadge } from '@verogic/react'
 
 export function RecipeHeader () {
   return (
@@ -123,13 +123,13 @@ export function RecipeHeader () {
 ```
 
 Browse every component, its props and full example screens in the Storybook at
-<https://talogic-automation.github.io/talogic/>, or run it locally with `smith dev -p storybook` in
-the talogic repo. Each story has the code that renders it.
+<https://verogic.github.io/verogic/>, or run it locally with `smith dev -p storybook` in
+the verogic repo. Each story has the code that renders it.
 
 ## 5. Replace Chakra UI
 
 pargic Studio uses Chakra UI v3 in about 375 files, with its own theme in `src/shared/pargic-theme`. Replace it
-slice by slice, not in one change. Chakra and the talogic components can run side by side while you move.
+slice by slice, not in one change. Chakra and the verogic components can run side by side while you move.
 
 ### Step 1: run both side by side
 
@@ -141,9 +141,9 @@ slice by slice, not in one change. Chakra and the talogic components can run sid
    @layer theme, base, components, utilities;
    @import "tailwindcss/theme.css" layer(theme);
    @import "tailwindcss/utilities.css" layer(utilities);
-   @import "@talogic/react/tokens.css";
-   @import "@talogic/react/fonts.css";
-   @source "../node_modules/@talogic/react";
+   @import "@verogic/react/tokens.css";
+   @import "@verogic/react/fonts.css";
+   @source "../node_modules/@verogic/react";
    ```
 
 2. Set `data-product="pargic" class="d-app"` on `<html>`. Chakra already uses the `dark` class for its dark mode,
@@ -157,7 +157,7 @@ change only the imports and markup, and keep behaviour and tests the same. Testi
 label, so most tests stay as they are. Remove the `ChakraProvider` wrapper from a test once its subject has no
 Chakra left.
 
-| Chakra UI | talogic |
+| Chakra UI | verogic |
 |---|---|
 | `Box`, `Flex`, `Stack`, `HStack`, `VStack`, `Grid`, `SimpleGrid`, `Group`, `ButtonGroup` | A `div` (or a semantic element) with Tailwind classes: `flex gap-2`, `flex flex-col gap-4`, `grid grid-cols-3 gap-4` |
 | `Text`, `Heading`, `Code`, `List` | `p`, `span`, `h1` to `h4`, `code`, `ul` with `type-h1` to `type-h4`, `type-lead`, `text-[13px]`, `font-mono` |
@@ -176,9 +176,9 @@ Chakra left.
 | `TagsInput` | `TagsInput` (`validate`, `max`, `onReject`) |
 | `Combobox` | `Combobox` with `options` (eager) or `loadOptions` (lazy), `multiple` for tags, `createOption` for free text |
 | `FileUpload` dropzone over the page | `usePageDrop` and `FileDropOverlay` |
-| `FormatNumber`, `FormatByte`, `LocaleProvider` | `@talogic/i18n`: `FormatNumber`, `FormatDate`, `FormatRelativeTime`, `FormatList`, `I18nProvider` |
+| `FormatNumber`, `FormatByte`, `LocaleProvider` | `@verogic/i18n`: `FormatNumber`, `FormatDate`, `FormatRelativeTime`, `FormatList`, `I18nProvider` |
 | `For` | `array.map()` |
-| Icons from `react-icons` or `lucide-react` | `@talogic/icons` |
+| Icons from `react-icons` or `lucide-react` | `@verogic/icons` |
 | `Menu` | `DropdownMenu`; a right-click menu is `ContextMenu` |
 | `Popover` | `Popover` |
 | `Dialog` | `Dialog`; a confirmation that needs an answer is `AlertDialog` |
@@ -227,7 +227,7 @@ Example:
 
 ### Step 3: move the theme and the shell
 
-1. Replace the pargic theme tokens with the talogic tokens. pargic takes the family orange; `tokens.css` already
+1. Replace the pargic theme tokens with the verogic tokens. pargic takes the family orange; `tokens.css` already
    holds it, so `pargic-theme` has nothing left to own except Studio-only parts (such as the canvas colours).
    Keep those as a `.style.ts` file in the slice that draws the canvas.
 2. Replace the portal shell with `AppShell` and `ProductSwitcher`, and the Studio window chrome with `TitleBar`,
@@ -236,9 +236,9 @@ Example:
    product's symbol is the collapse button (a collapsed sidebar shows the symbol only). Put the app version in
    `sidebarNote`: it sits under the collapse button and slides away when the sidebar collapses.
 3. Replace the JetBrains Mono font with Fira Code: remove `@fontsource-variable/jetbrains-mono`, because
-   `@talogic/react/fonts.css` loads Inter, DM Sans and Fira Code.
+   `@verogic/react/fonts.css` loads Inter, DM Sans and Fira Code.
 4. In Storybook, replace the `withPargicTheme` decorator with one that sets `data-product`, `dark` and the density
-   class on `document.documentElement`. The decorator in the talogic repo's `apps/storybook/.storybook/preview.tsx` is a template.
+   class on `document.documentElement`. The decorator in the verogic repo's `apps/storybook/.storybook/preview.tsx` is a template.
 
 ### Step 4: remove Chakra
 
@@ -259,6 +259,6 @@ When a search for `@chakra-ui` in `src` finds nothing:
 ## 6. Get help from the source
 
 - Components and props: the Storybook, and the TSDoc on every export (your editor shows it on hover).
-- Tokens: `packages/react/src/tokens/tokens.css` in the talogic repo.
-- A component you need and do not find: add it to the talogic repo, in the slice it belongs to, with tests and a
+- Tokens: `packages/react/src/tokens/tokens.css` in the verogic repo.
+- A component you need and do not find: add it to the verogic repo, in the slice it belongs to, with tests and a
   story, and merge it with a `feat:` title. The merge releases a new version.

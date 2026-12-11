@@ -1,15 +1,15 @@
 /*
- * talogic design tokens for Tailwind CSS v4 and shadcn/ui.
+ * verogic design tokens for Tailwind CSS v4 and shadcn/ui.
  *
  * Consumers that run Tailwind import this file after Tailwind itself:
  *   @import "tailwindcss";
- *   @import "@talogic/react/tokens.css";
- *   @source "../node_modules/@talogic/react";
- * The fonts are a separate import, @talogic/react/fonts.css, resolved by the consumer's bundler.
+ *   @import "@verogic/react/tokens.css";
+ *   @source "../node_modules/@verogic/react";
+ * The fonts are a separate import, @verogic/react/fonts.css, resolved by the consumer's bundler.
  *
  * Switches, all on any element (usually <html>):
  *   .dark                         dark theme
- *   data-product="pargic"         the product's accent (talogic, pargic, daygic, ingic, loregic, loomgic, ennegic, heagic)
+ *   data-product="pargic"         the product's accent (verogic, pargic, daygic, ingic, loregic, loomgic, ennegic, heagic)
  *   data-hue="pink"               any family hue; wins over data-product on the same element
  *   .d-web .d-app .d-desk .d-mob  control density for the surface
  */
@@ -605,7 +605,7 @@
   }
 }
 
-/* Light theme. Neutrals lean slightly toward the talogic violet. */
+/* Light theme. Neutrals lean slightly toward the verogic violet. */
 :root {
   --background: #ffffff;
   --foreground: #14121a;
@@ -656,7 +656,7 @@
   --control-px: 14px;
   --control-fs: 14px;
 
-  /* The accent hue: talogic violet unless data-product or data-hue says otherwise. */
+  /* The accent hue: verogic violet unless data-product or data-hue says otherwise. */
   --hue-100: var(--color-violet-100);
   --hue-300: var(--color-violet-300);
   --hue-400: var(--color-violet-400);
@@ -718,7 +718,7 @@
  * Product accents. Each product takes one family hue. The data-hue rules come after
  * the data-product rules, so an explicit hue wins on the same element.
  */
-[data-product="talogic"] {
+[data-product="verogic"] {
   --hue-100: var(--color-violet-100);
   --hue-300: var(--color-violet-300);
   --hue-400: var(--color-violet-400);

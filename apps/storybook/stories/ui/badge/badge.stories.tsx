@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Bell, Mail } from 'lucide-react'
-import { Avatar, AvatarFallback, Badge, Button, NotificationBadge } from '@talogic/react'
+import { Avatar, AvatarFallback, Badge, Button, NotificationBadge } from '@verogic/react'
 
 const meta = {
   title:     'Primitives/Badge',

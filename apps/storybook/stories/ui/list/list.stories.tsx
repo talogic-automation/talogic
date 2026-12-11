@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-has-content -- with asChild, ListItem fills each link with the row content. */
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Bell, ChevronRight, Lock, Palette } from 'lucide-react'
-import { Avatar, AvatarFallback, Badge, List, ListItem } from '@talogic/react'
+import { Avatar, AvatarFallback, Badge, List, ListItem } from '@verogic/react'
 
 const meta = {
   title:     'Primitives/List',

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Card, CardContent, ColorModeToggle, type ColourScheme, ThemeRoot } from '@talogic/react'
+import { Card, CardContent, ColorModeToggle, type ColourScheme, ThemeRoot } from '@verogic/react'
 import { useState } from 'react'
 
 const meta = {

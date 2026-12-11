@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Check, Play, TriangleAlert, Upload } from 'lucide-react'
-import { Timeline, TimelineItem } from '@talogic/react'
+import { Timeline, TimelineItem } from '@verogic/react'
 
 const meta = {
   title:     'Primitives/Timeline',

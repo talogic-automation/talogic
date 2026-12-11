@@ -1,6 +1,6 @@
-# @talogic/i18n
+# @verogic/i18n
 
-The standard way for every talogic web app and Tauri app to translate text and to format numbers,
+The standard way for every verogic web app and Tauri app to translate text and to format numbers,
 dates, relative times and lists. It uses [i18next](https://www.i18next.com) and
 [react-i18next](https://react.i18next.com) with the native i18next JSON v4 plurals. The fallback locale
 is `en-GB`.
@@ -8,7 +8,7 @@ is `en-GB`.
 ## Install
 
 ```sh
-npm install @talogic/i18n
+npm install @verogic/i18n
 ```
 
 The package needs `react` and `react-dom` 19. It brings `i18next` and `react-i18next` with it.
@@ -55,7 +55,7 @@ Create the instance before the first render. Bundle the start namespace and load
 when a component first asks for them.
 
 ```tsx
-import { createI18n, I18nProvider } from '@talogic/i18n'
+import { createI18n, I18nProvider } from '@verogic/i18n'
 import { Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './app.component'
@@ -86,7 +86,7 @@ createRoot(document.getElementById('root')!).render(
 | `namespaces` | The namespaces to load before the first render. |
 | `supportedLocales` | The locales of the app, in order of preference. Include the fallback locale. |
 | `fallbackLocale` | The locale for missing keys and for no detected locale. Default: `en-GB`. |
-| `detect` | `storageKey` (default `talogic.locale`) and `getOsLocale`. |
+| `detect` | `storageKey` (default `verogic.locale`) and `getOsLocale`. |
 
 A namespace that is not loaded makes the component suspend. Put a `Suspense` boundary above it.
 
@@ -97,7 +97,7 @@ A Tauri app gives the operating system locale to the detection. Pass `locale` fr
 
 ```tsx
 import { locale } from '@tauri-apps/plugin-os'
-import { createI18n } from '@talogic/i18n'
+import { createI18n } from '@verogic/i18n'
 
 const i18n = await createI18n({
   defaultNamespace: 'common',
@@ -123,7 +123,7 @@ the first supported locale of the same language: `pt` and `pt-PT` match `pt-BR`.
 ## Translate
 
 ```tsx
-import { Trans, useLocale, useT } from '@talogic/i18n'
+import { Trans, useLocale, useT } from '@verogic/i18n'
 
 export function RunSummary ({ files }: { files: number }) {
   const t = useT('runs')
@@ -209,7 +209,7 @@ const label = formatNumber(0.425, { style: 'percent', maximumFractionDigits: 1 }
 - `detectLocale(options)` finds a locale without an i18next instance.
 - `matchLocale(tag, supported)` gives the supported locale that matches a tag, or `undefined`.
 - `textDirection(locale)` gives `ltr` or `rtl`.
-- `DEFAULT_LOCALE_STORAGE_KEY` is `talogic.locale`.
+- `DEFAULT_LOCALE_STORAGE_KEY` is `verogic.locale`.
 
 ## Releases
 

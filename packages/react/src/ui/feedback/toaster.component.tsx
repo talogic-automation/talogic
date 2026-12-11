@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 import { Toaster as Sonner } from 'sonner'
 
 /**
- * The shadcn/ui Toaster (Sonner), drawn with the talogic tokens: popover colours, large elevation, 10 px radius.
+ * The shadcn/ui Toaster (Sonner), drawn with the verogic tokens: popover colours, large elevation, 10 px radius.
  * Mount one per app, then call `toast()` from `sonner`.
  *
  * @param props - Sonner Toaster props.

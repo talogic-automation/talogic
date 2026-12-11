@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { RICH_TEXT_PRESETS, RichTextEditor } from '@talogic/editor'
+import { RICH_TEXT_PRESETS, RichTextEditor } from '@verogic/editor'
 
 const meta = {
   title:     'Editor/Rich text editor',

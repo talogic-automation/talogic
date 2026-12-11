@@ -5,7 +5,7 @@ import type { Hue, Product } from './theme.contract'
  * share blue: their logos tell them apart. Red is for errors and delete only, so no product takes it.
  */
 export const PRODUCT_HUES: Readonly<Record<Product, Hue>> = {
-  talogic: 'violet',
+  verogic: 'violet',
   pargic:  'orange',
   daygic:  'amber',
   ingic:   'blue',
