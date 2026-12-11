@@ -10,7 +10,7 @@ import loomgic from './logos/loomgic.svg'
 import loregicDark from './logos/loregic-dark.svg'
 import loregic from './logos/loregic.svg'
 import pargic from './logos/pargic.svg'
-import talogic from './logos/talogic.svg'
+import talogic from './logos/verogic.svg'
 import { PRODUCT_CATALOGUE } from './product-catalogue.content'
 
 const LOGOS: Record<Product, { light: string, dark?: string }> = {

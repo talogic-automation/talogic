@@ -6,7 +6,7 @@ addons.setConfig({
   theme: create({
     base:              'light',
     brandTitle:        'talogic design system',
-    brandImage:        './talogic-logo.svg',
+    brandImage:        './verogic-logo.svg',
     brandUrl:          'https://github.com/talogic-automation/talogic',
     colorPrimary:      '#7840de',
     colorSecondary:    '#7840de',
