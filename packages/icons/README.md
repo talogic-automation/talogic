@@ -1,11 +1,11 @@
-# @talogic/icons
+# @verogic/icons
 
-talogic duotone icons for React. Each icon is one component. Bundlers keep only the icons that you import.
+verogic duotone icons for React. Each icon is one component. Bundlers keep only the icons that you import.
 
 ## Install
 
 ```sh
-npm install @talogic/icons
+npm install @verogic/icons
 ```
 
 The package needs React 19 (a peer dependency). It needs no stylesheet.
@@ -13,7 +13,7 @@ The package needs React 19 (a peer dependency). It needs no stylesheet.
 ## Use
 
 ```tsx
-import { ArrowRightIcon, SettingsIcon } from '@talogic/icons'
+import { ArrowRightIcon, SettingsIcon } from '@verogic/icons'
 
 <ArrowRightIcon />
 <SettingsIcon size={16} tone='current' title='Settings' />
@@ -65,12 +65,12 @@ and a stylesheet can change all icons with two variables.
 
 ## The catalogue entry
 
-`@talogic/icons/catalogue` holds every icon in one module. Use it for pickers and galleries, where the icon
+`@verogic/icons/catalogue` holds every icon in one module. Use it for pickers and galleries, where the icon
 name is data, for example the pargic project-icon picker. It adds every icon to the bundle, so do not use it
 for icons that you know at build time.
 
 ```tsx
-import { DynamicIcon, ICON_CATEGORIES, ICONS, isIconName } from '@talogic/icons/catalogue'
+import { DynamicIcon, ICON_CATEGORIES, ICONS, isIconName } from '@verogic/icons/catalogue'
 
 <DynamicIcon name={project.icon} size={20} />
 ```
@@ -112,9 +112,9 @@ Do not edit the generated files. Run `npm run icons` instead.
 
 - Path: `src/catalogue.ts`.
 - Rule waived: only `index.ts` and `main.ts` sit at the root of `src` (`vertical-slices/file-role`).
-- Constraint: the file is the second package entry, `@talogic/icons/catalogue`. The package export map and
+- Constraint: the file is the second package entry, `@verogic/icons/catalogue`. The package export map and
   the Storybook alias name this path. It only re-exports the `icon-catalogue` slice.
-- Owner: the talogic design system. Permanent while the package has two entries.
+- Owner: the verogic design system. Permanent while the package has two entries.
 
 ## License
 

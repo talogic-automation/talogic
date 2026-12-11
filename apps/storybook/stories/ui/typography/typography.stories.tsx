@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Blockquote, Code, Heading, Text } from '@talogic/react'
+import { Blockquote, Code, Heading, Text } from '@verogic/react'
 
 const meta = {
   title: 'Primitives/Typography',

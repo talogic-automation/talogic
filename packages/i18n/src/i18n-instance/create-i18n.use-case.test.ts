@@ -11,7 +11,7 @@ describe('createI18n', () => {
   beforeEach(() => { localStorage.clear() })
 
   it('starts in the detected locale with JSON v4 plurals', async () => {
-    localStorage.setItem('talogic.locale', 'pt-BR')
+    localStorage.setItem('verogic.locale', 'pt-BR')
     const i18n = await createI18n({ resources, defaultNamespace: 'common', namespaces: [], supportedLocales: ['en-GB', 'pt-BR'] })
     expect(i18n.language).toBe('pt-BR')
     expect(i18n.t('files', { count: 1 })).toBe('1 arquivo')
@@ -19,7 +19,7 @@ describe('createI18n', () => {
   })
 
   it('falls back to en-GB for a missing key', async () => {
-    localStorage.setItem('talogic.locale', 'pt-BR')
+    localStorage.setItem('verogic.locale', 'pt-BR')
     const i18n = await createI18n({ resources, defaultNamespace: 'common', namespaces: [], supportedLocales: ['en-GB', 'pt-BR'] })
     expect(i18n.t('hello')).toBe('Hello')
   })
@@ -30,7 +30,7 @@ describe('createI18n', () => {
   })
 
   it('loads the start namespaces at once and other namespaces on demand', async () => {
-    localStorage.setItem('talogic.locale', 'pt-BR')
+    localStorage.setItem('verogic.locale', 'pt-BR')
     const loadNamespace = jest.fn(async (locale: string, namespace: string) => ({ title: `${namespace} in ${locale}` }))
     const i18n = await createI18n({ loadNamespace, defaultNamespace: 'common', namespaces: ['common'], supportedLocales: ['en-GB', 'pt-BR'] })
 

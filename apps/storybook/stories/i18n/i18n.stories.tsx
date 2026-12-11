@@ -9,8 +9,8 @@ import {
   I18nProvider,
   useLocale,
   useT,
-} from '@talogic/i18n'
-import { Button } from '@talogic/react'
+} from '@verogic/i18n'
+import { Button } from '@verogic/react'
 import { useState } from 'react'
 
 /** The story's translations, in the i18next JSON v4 plural form. Arabic has six plural categories. */
@@ -99,7 +99,7 @@ const meta = {
       defaultNamespace: 'demo',
       namespaces:       ['demo'],
       supportedLocales: ['en-GB', 'pt-BR', 'de-DE', 'ar-EG'],
-      detect:           { storageKey: 'talogic.storybook.locale' },
+      detect:           { storageKey: 'verogic.storybook.locale' },
     }),
   })],
 } satisfies Meta

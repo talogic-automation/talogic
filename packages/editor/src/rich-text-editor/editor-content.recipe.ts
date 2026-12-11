@@ -1,6 +1,6 @@
 /**
  * The look of the text inside the editor: headings, lists, check lists, quotes, code, tables, links and the
- * placeholder, from the talogic tokens. ProseMirror renders plain elements, so the classes target them from the
+ * placeholder, from the verogic tokens. ProseMirror renders plain elements, so the classes target them from the
  * content box.
  */
 export const editorContentClassName = [

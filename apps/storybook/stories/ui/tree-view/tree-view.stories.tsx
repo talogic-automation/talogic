@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { FileTextIcon, FolderIcon } from '@talogic/icons'
-import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger, TreeView, type TreeNode } from '@talogic/react'
+import { FileTextIcon, FolderIcon } from '@verogic/icons'
+import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger, TreeView, type TreeNode } from '@verogic/react'
 import { MoreHorizontal } from 'lucide-react'
 
 const meta = {

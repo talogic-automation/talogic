@@ -1,4 +1,4 @@
-import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@talogic/react'
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@verogic/react'
 import type { ComponentProps, ReactNode } from 'react'
 
 /** Props of {@link ToolbarButton}. */

@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@talogic/react'
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@talogic/react'
-import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger, Container } from '@talogic/react'
-import { Kbd } from '@talogic/react'
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@talogic/react'
-import { ScrollArea } from '@talogic/react'
-import { Separator } from '@talogic/react'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@talogic/react'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@verogic/react'
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@verogic/react'
+import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger, Container } from '@verogic/react'
+import { Kbd } from '@verogic/react'
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@verogic/react'
+import { ScrollArea } from '@verogic/react'
+import { Separator } from '@verogic/react'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@verogic/react'
 
 const meta = {
   title: 'Primitives/Layout',
@@ -46,7 +46,7 @@ export const Tables: Story = {
 export const Accordions: Story = {
   render: () => (
     <Accordion type='single' collapsible defaultValue='data' className='max-w-md'>
-      <AccordionItem value='data'><AccordionTrigger>Where does my data live?</AccordionTrigger><AccordionContent>In your own storage. talogic products write to your bucket or database.</AccordionContent></AccordionItem>
+      <AccordionItem value='data'><AccordionTrigger>Where does my data live?</AccordionTrigger><AccordionContent>In your own storage. verogic products write to your bucket or database.</AccordionContent></AccordionItem>
       <AccordionItem value='onprem'><AccordionTrigger>Can I run it on-premises?</AccordionTrigger><AccordionContent>Yes. Every engine runs in Docker.</AccordionContent></AccordionItem>
     </Accordion>
   ),

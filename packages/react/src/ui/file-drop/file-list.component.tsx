@@ -40,7 +40,7 @@ const rowClassName = [
 /**
  * The files someone chose to upload: the name, the size, a progress bar while the file uploads, the error of a
  * failed file, and a remove button. A file that joins or leaves the list expands in or collapses out, like the other
- * talogic lists. The list is a `div` with the list role, because each row sits in the box that animates it.
+ * verogic lists. The list is a `div` with the list role, because each row sits in the box that animates it.
  *
  * @param props - `files`, `onRemove`, `removeLabel`, `locale` and any `div` props.
  * @returns The file list.

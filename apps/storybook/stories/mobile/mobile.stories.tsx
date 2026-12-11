@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Clock, House, ListTodo, Settings2 } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
-import { ProductLogo } from '@talogic/react'
-import { ThemeRoot } from '@talogic/react'
-import { Avatar, AvatarFallback, Badge, Button, Checkbox, Label } from '@talogic/react'
-import { BottomNav, type BottomNavItem } from '@talogic/react'
-import { CaptureFrame } from '@talogic/react'
-import { RecordButton, type RecordingState } from '@talogic/react'
+import { ProductLogo } from '@verogic/react'
+import { ThemeRoot } from '@verogic/react'
+import { Avatar, AvatarFallback, Badge, Button, Checkbox, Label } from '@verogic/react'
+import { BottomNav, type BottomNavItem } from '@verogic/react'
+import { CaptureFrame } from '@verogic/react'
+import { RecordButton, type RecordingState } from '@verogic/react'
 
 const meta = {
   title:      'Mobile/Patterns',

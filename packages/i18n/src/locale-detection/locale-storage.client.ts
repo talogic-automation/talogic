@@ -1,5 +1,5 @@
 /** The `localStorage` key that keeps the locale the user chose, when the app gives no other key. */
-export const DEFAULT_LOCALE_STORAGE_KEY = 'talogic.locale'
+export const DEFAULT_LOCALE_STORAGE_KEY = 'verogic.locale'
 
 /**
  * Reads the locale the user chose before.

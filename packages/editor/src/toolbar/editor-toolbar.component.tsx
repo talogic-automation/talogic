@@ -1,4 +1,4 @@
-import { Separator } from '@talogic/react'
+import { Separator } from '@verogic/react'
 import { type Editor, useEditorState } from '@tiptap/react'
 import type { KeyboardEvent } from 'react'
 import { BUTTON_TOOLS, type MenuTool } from './button-tools.config'

@@ -1,7 +1,7 @@
 {
-  "name": "@talogic/react",
+  "name": "@verogic/react",
   "version": "0.1.0",
-  "description": "talogic design system: tokens, shadcn/ui primitives and surface patterns for web, app, desktop and mobile.",
+  "description": "verogic design system: tokens, shadcn/ui primitives and surface patterns for web, app, desktop and mobile.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
@@ -18,14 +18,14 @@
     },
     "./tokens.css": "./dist/tokens.css",
     "./fonts.css": "./dist/fonts.css",
-    "./styles.css": "./dist/talogic-react.css"
+    "./styles.css": "./dist/verogic-react.css"
   },
   "files": [
     "dist"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && vite build && npm run build:css",
-    "build:css": "tailwindcss -i src/tokens/styles.css -o dist/talogic-react.css --minify && node tools/copy-styles.mjs",
+    "build:css": "tailwindcss -i src/tokens/styles.css -o dist/verogic-react.css --minify && node tools/copy-styles.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint . --cache",
     "format": "eslint . --fix --cache",
@@ -74,7 +74,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/talogic-automation/talogic.git"
+    "url": "git+https://github.com/verogic/verogic.git"
   },
   "publishConfig": {
     "access": "public"

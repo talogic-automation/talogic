@@ -1,6 +1,6 @@
 /** How {@link detectLocale} finds the locale. `createI18n` takes the same options without the locale lists. */
 export interface DetectOptions {
-  /** The `localStorage` key of the locale the user chose. Default: `talogic.locale`. */
+  /** The `localStorage` key of the locale the user chose. Default: `verogic.locale`. */
   storageKey?:  string
   /**
    * Gives the operating system locale. A Tauri app passes `locale` from `@tauri-apps/plugin-os`.

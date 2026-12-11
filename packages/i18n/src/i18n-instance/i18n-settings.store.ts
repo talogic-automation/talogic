@@ -1,7 +1,7 @@
 import type { i18n as I18n } from 'i18next'
 import { DEFAULT_LOCALE_STORAGE_KEY } from '../locale-detection/index.ts'
 
-/** The talogic settings of an i18next instance that i18next itself does not keep. */
+/** The verogic settings of an i18next instance that i18next itself does not keep. */
 export interface I18nSettings {
   /** The locales the app supports, in order of preference. */
   supportedLocales: readonly string[]

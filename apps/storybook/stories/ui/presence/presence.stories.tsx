@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Button, Presence, type PresenceAnimation, PresenceGroup, SegmentedControl, SegmentedControlItem, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@talogic/react'
+import { Button, Presence, type PresenceAnimation, PresenceGroup, SegmentedControl, SegmentedControlItem, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@verogic/react'
 
 const meta = {
   title:      'Primitives/Presence',

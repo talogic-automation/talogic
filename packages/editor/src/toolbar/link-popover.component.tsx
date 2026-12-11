@@ -1,5 +1,5 @@
-import { LinkIcon } from '@talogic/icons'
-import { Button, Input, Popover, PopoverContent, PopoverTrigger } from '@talogic/react'
+import { LinkIcon } from '@verogic/icons'
+import { Button, Input, Popover, PopoverContent, PopoverTrigger } from '@verogic/react'
 import type { Editor } from '@tiptap/react'
 import { type FormEvent, useState } from 'react'
 import type { RichTextLabels } from './rich-text-labels.content'

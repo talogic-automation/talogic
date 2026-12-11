@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState, type CSSProperties, type ReactElement } from 'react'
-import type { IconTone } from '@talogic/icons'
-import { DynamicIcon, ICON_CATEGORIES, ICON_NAMES, ICONS, type IconName } from '@talogic/icons/catalogue'
+import type { IconTone } from '@verogic/icons'
+import { DynamicIcon, ICON_CATEGORIES, ICON_NAMES, ICONS, type IconName } from '@verogic/icons/catalogue'
 
 const meta = {
   title:      'Foundations/Icons',
@@ -34,7 +34,7 @@ function Gallery (): ReactElement {
   const shown = names.filter((name) => name.includes(words))
 
   const copy = (name: IconName): void => {
-    const line = `import { ${ICONS[name].displayName ?? ''} } from '@talogic/icons'`
+    const line = `import { ${ICONS[name].displayName ?? ''} } from '@verogic/icons'`
     void navigator.clipboard.writeText(line).then(() => {
       setCopied(line)
     })

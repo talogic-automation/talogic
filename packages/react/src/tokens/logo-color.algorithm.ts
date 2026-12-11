@@ -2,7 +2,7 @@ import { FAMILY_PALETTE } from './palette.style'
 import type { Hue } from './theme.contract'
 
 /**
- * The rule behind the talogic logo colours. The talogic, pargic, ingic and loomgic logos are HSL saturation 70 %,
+ * The rule behind the verogic logo colours. The verogic, pargic, ingic and loomgic logos are HSL saturation 70 %,
  * lightness 55 % (#753edd, #dd773e, #3e63dd). On yellow and green hues that pair is too bright, so the daygic and
  * loregic logos are darker: no logo is lighter than OKLCH lightness 0.70.
  */
@@ -68,7 +68,7 @@ function oklchLightness (hex: string): number {
 }
 
 /**
- * Gives the logo colour of a family hue by the talogic logo rule: HSL saturation 70 % and lightness 55 % at the hue
+ * Gives the logo colour of a family hue by the verogic logo rule: HSL saturation 70 % and lightness 55 % at the hue
  * of the palette's step 500, made darker in half-percent steps until its OKLCH lightness is 0.70 or less. Use it for
  * the logo of a new product; the existing logos keep the exact colours of their files.
  *

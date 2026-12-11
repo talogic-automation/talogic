@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { MoreVertical, RefreshCw, X } from 'lucide-react'
-import { Button, Checkbox, Tabs, TabsList, TabsTrigger } from '@talogic/react'
+import { Button, Checkbox, Tabs, TabsList, TabsTrigger } from '@verogic/react'
 
 const meta = {
   title: 'Foundations/Focus',

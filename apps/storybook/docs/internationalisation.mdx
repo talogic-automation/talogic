@@ -4,11 +4,11 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Internationalisation
 
-`@talogic/i18n` is the one way to translate and format text in every talogic web and Tauri app. It wraps i18next
+`@verogic/i18n` is the one way to translate and format text in every verogic web and Tauri app. It wraps i18next
 and react-i18next and uses the `Intl` formatters of the browser. The fallback locale is `en-GB`.
 
 ```tsx
-import { createI18n, FormatNumber, I18nProvider, useT } from '@talogic/i18n'
+import { createI18n, FormatNumber, I18nProvider, useT } from '@verogic/i18n'
 
 const i18n = await createI18n({
   supportedLocales: ['en-GB', 'pt-BR'],

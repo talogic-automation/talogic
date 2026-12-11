@@ -30,8 +30,8 @@ export function SiteFooter ({ tagline, columns, legal, className }: SiteFooterPr
       <div className='mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-8 px-6'>
         <div className='col-span-2 flex flex-col gap-3'>
           <span className='flex items-center gap-2'>
-            <ProductLogo product='talogic' alt='' className='size-7' />
-            <span className='font-display text-xl font-extrabold tracking-tight'>talogic</span>
+            <ProductLogo product='verogic' alt='' className='size-7' />
+            <span className='font-display text-xl font-extrabold tracking-tight'>verogic</span>
           </span>
           {tagline && <p className='m-0 max-w-[300px] text-[13px] text-muted-foreground'>{tagline}</p>}
         </div>

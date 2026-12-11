@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button, VisuallyHidden } from '@talogic/react'
+import { Button, VisuallyHidden } from '@verogic/react'
 import { Trash2 } from 'lucide-react'
 
 const meta = {

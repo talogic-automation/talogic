@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { toast } from 'sonner'
-import { Button } from '@talogic/react'
-import { Alert, Banner, Presence, ProgressCircle } from '@talogic/react'
+import { Button } from '@verogic/react'
+import { Alert, Banner, Presence, ProgressCircle } from '@verogic/react'
 import { useEffect, useState } from 'react'
-import { EmptyState } from '@talogic/react'
-import { Progress } from '@talogic/react'
-import { Skeleton } from '@talogic/react'
-import { Spinner } from '@talogic/react'
-import { Toaster } from '@talogic/react'
-import { SaveStatus } from '@talogic/react'
+import { EmptyState } from '@verogic/react'
+import { Progress } from '@verogic/react'
+import { Skeleton } from '@verogic/react'
+import { Spinner } from '@verogic/react'
+import { Toaster } from '@verogic/react'
+import { SaveStatus } from '@verogic/react'
 
 const meta = {
   title: 'Primitives/Feedback',

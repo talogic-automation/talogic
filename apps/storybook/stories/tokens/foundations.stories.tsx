@@ -12,7 +12,7 @@ import {
   PRODUCTS,
   readableLabel,
   ThemeRoot,
-} from '@talogic/react'
+} from '@verogic/react'
 
 const meta = {
   title:      'Foundations/Tokens',
@@ -92,7 +92,7 @@ export const LogoColours: Story = {
       <div className='flex flex-col gap-2 text-[13px]'>
         <h2 className='m-0 type-h3'>The logo rule</h2>
         <p className='m-0'>
-          The talogic, pargic, ingic and loomgic logos are HSL saturation 70 % and lightness 55 %. On yellow and green
+          The verogic, pargic, ingic and loomgic logos are HSL saturation 70 % and lightness 55 %. On yellow and green
           that pair is too bright, so daygic and loregic are darker: no logo is lighter than OKLCH lightness 0.70.
         </p>
         <p className='m-0'>

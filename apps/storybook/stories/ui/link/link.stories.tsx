@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Link, Text } from '@talogic/react'
+import { Link, Text } from '@verogic/react'
 
 const meta = {
   title: 'Primitives/Link',
@@ -17,7 +17,7 @@ export const Variants: Story = {
     <div className='flex max-w-md flex-col gap-3'>
       <Text>Read the <Link href='#guide'>setup guide</Link> before you add a recipe.</Text>
       <Link href='#records' variant='standalone'>Open all records</Link>
-      <Text size='sm' tone='muted'>© talogic · <Link href='#privacy' variant='muted'>Privacy</Link></Text>
+      <Text size='sm' tone='muted'>© verogic · <Link href='#privacy' variant='muted'>Privacy</Link></Text>
       <Link href='https://tailwindcss.com' external>Tailwind CSS documentation</Link>
     </div>
   ),

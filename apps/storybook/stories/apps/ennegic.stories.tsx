@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, FileTextIcon, GaugeIcon, ImageIcon, InfoIcon, LogOutIcon, PlusIcon, SettingsIcon, ShareIcon, ShieldCheckIcon, SparklesIcon, TableIcon, TrashIcon } from '@talogic/icons'
+import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, FileTextIcon, GaugeIcon, ImageIcon, InfoIcon, LogOutIcon, PlusIcon, SettingsIcon, ShareIcon, ShieldCheckIcon, SparklesIcon, TableIcon, TrashIcon } from '@verogic/icons'
 import { Triangle, Type } from 'lucide-react'
 import { type ReactNode, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -8,18 +8,18 @@ import {
   Avatar, AvatarFallback, Badge, Button, Calendar, Card, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger,
   Field, Input, Label, NumberInput, SaveStatus, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Separator, Slider,
   PresenceGroup, SortableHandle, SortableList, Textarea, Toaster, ToggleGroup, ToggleGroupItem,
-} from '@talogic/react'
-import { cn } from '@talogic/react'
+} from '@verogic/react'
+import { cn } from '@verogic/react'
 
 /**
  * Ennegic (today Spoony) is a daily energy tracker built on Spoon Theory: people note the spoons they woke up with,
  * plan and record the spoons each activity takes or gives, rate scales such as pain, and write notes. These stories
- * rebuild its screens with talogic components only, on a phone, with the data of one day.
+ * rebuild its screens with verogic components only, on a phone, with the data of one day.
  */
 const meta = {
   title:      'Apps/Ennegic',
   parameters: { density: 'mob', layout: 'centered' },
-  globals:    { product: 'talogic' },
+  globals:    { product: 'verogic' },
 } satisfies Meta
 
 export default meta

@@ -1,4 +1,4 @@
-import { AlignCenterIcon, AlignJustifyIcon, AlignLeftIcon, AlignRightIcon, BlockquoteIcon, BoldIcon, ClearFormattingIcon, CodeBlockIcon, CodeInlineIcon, HighlightIcon, HorizontalRuleIcon, IndentIcon, ItalicIcon, ListChecksIcon, ListIcon, ListOrderedIcon, OutdentIcon, RedoIcon, StrikethroughIcon, SubscriptIcon, SuperscriptIcon, UnderlineIcon, UndoIcon } from '@talogic/icons'
+import { AlignCenterIcon, AlignJustifyIcon, AlignLeftIcon, AlignRightIcon, BlockquoteIcon, BoldIcon, ClearFormattingIcon, CodeBlockIcon, CodeInlineIcon, HighlightIcon, HorizontalRuleIcon, IndentIcon, ItalicIcon, ListChecksIcon, ListIcon, ListOrderedIcon, OutdentIcon, RedoIcon, StrikethroughIcon, SubscriptIcon, SuperscriptIcon, UnderlineIcon, UndoIcon } from '@verogic/icons'
 import type { Editor } from '@tiptap/react'
 import type { ReactNode } from 'react'
 import type { RichTextTool } from './rich-text-tool.contract'

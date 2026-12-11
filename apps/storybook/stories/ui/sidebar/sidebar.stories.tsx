@@ -17,7 +17,7 @@ import {
   SidebarNote,
   SidebarSheet,
   fadingLabelClassName,
-} from '@talogic/react'
+} from '@verogic/react'
 import { Calendar, FileText, FolderKanban, LayoutGrid, Link2, List, Play, Settings, Shield, Star, Users, Workflow } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 

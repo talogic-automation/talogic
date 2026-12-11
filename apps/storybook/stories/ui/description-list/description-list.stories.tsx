@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Badge, DescriptionItem, DescriptionList } from '@talogic/react'
+import { Badge, DescriptionItem, DescriptionList } from '@verogic/react'
 
 const meta = {
   title:     'Primitives/Description list',

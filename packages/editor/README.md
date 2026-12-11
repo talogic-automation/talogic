@@ -1,27 +1,27 @@
-# @talogic/editor
+# @verogic/editor
 
-The talogic rich-text editor for React. It is TipTap 3 with a toolbar that you choose tool by tool. The toolbar
-uses talogic icons and talogic components. The editor reads and writes Markdown (the default) or HTML.
+The verogic rich-text editor for React. It is TipTap 3 with a toolbar that you choose tool by tool. The toolbar
+uses verogic icons and verogic components. The editor reads and writes Markdown (the default) or HTML.
 
 ## Install
 
 ```sh
-npm install @talogic/editor @talogic/react @talogic/icons
+npm install @verogic/editor @verogic/react @verogic/icons
 ```
 
-The editor uses the classes of `@talogic/react`, so let Tailwind scan it next to `@talogic/react`:
+The editor uses the classes of `@verogic/react`, so let Tailwind scan it next to `@verogic/react`:
 
 ```css
 @import "tailwindcss";
-@import "@talogic/react/tokens.css";
-@source "../node_modules/@talogic/react";
-@source "../node_modules/@talogic/editor";
+@import "@verogic/react/tokens.css";
+@source "../node_modules/@verogic/react";
+@source "../node_modules/@verogic/editor";
 ```
 
 ## Use
 
 ```tsx
-import { RICH_TEXT_PRESETS, RichTextEditor } from '@talogic/editor'
+import { RICH_TEXT_PRESETS, RichTextEditor } from '@verogic/editor'
 
 <RichTextEditor
   aria-label='Note'
