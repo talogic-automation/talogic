@@ -402,8 +402,8 @@
   --animate-sheet-out-top: sheet-out-top 240ms ease-in both;
   --animate-sheet-in-bottom: sheet-in-bottom 320ms var(--ease-emphasised) both;
   --animate-sheet-out-bottom: sheet-out-bottom 240ms ease-in both;
-  --animate-menu-reveal: menu-reveal 560ms cubic-bezier(0.65, 0, 0.35, 1) both;
-  --animate-menu-conceal: menu-conceal 380ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-menu-reveal: menu-reveal 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-menu-conceal: menu-conceal 360ms cubic-bezier(0.2, 0, 0.6, 0.6) both;
   --animate-menu-item-in: menu-item-in 360ms var(--ease-emphasised) both;
   --animate-menu-line-top-open: menu-line-top-open 460ms var(--ease-overshoot) both;
   --animate-menu-line-top-close: menu-line-top-close 400ms var(--ease-emphasised) both;
@@ -550,14 +550,17 @@
     to { opacity: 1; }
   }
 
-  /* The panel grows out of the toggle as a circle centred on it. Nothing else moves, so the circle starts exactly at the toggle. */
+  /* The panel grows out of the toggle as a circle centred on it. Nothing else moves, so the circle starts exactly at the toggle.
+     The circle ends at the panel's far corner (--menu-radius, which MobileMenu measures), so no part of the motion
+     happens off the panel. It opens fast and settles (ease-out), and closes with a gentle ease-in, so the panel moves
+     from the first frame both ways. */
   @keyframes menu-reveal {
     from { clip-path: circle(0 at var(--menu-origin-x, 100%) var(--menu-origin-y, 0)); }
-    to { clip-path: circle(110vmax at var(--menu-origin-x, 100%) var(--menu-origin-y, 0)); }
+    to { clip-path: circle(var(--menu-radius, 110vmax) at var(--menu-origin-x, 100%) var(--menu-origin-y, 0)); }
   }
 
   @keyframes menu-conceal {
-    from { clip-path: circle(110vmax at var(--menu-origin-x, 100%) var(--menu-origin-y, 0)); }
+    from { clip-path: circle(var(--menu-radius, 110vmax) at var(--menu-origin-x, 100%) var(--menu-origin-y, 0)); }
     to { clip-path: circle(0 at var(--menu-origin-x, 100%) var(--menu-origin-y, 0)); }
   }
 
