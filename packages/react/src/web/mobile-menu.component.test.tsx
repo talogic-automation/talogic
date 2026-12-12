@@ -28,6 +28,17 @@ describe('MobileMenu', () => {
     expect(menu.style.getPropertyValue('--menu-origin-y')).toMatch(/px$/)
   })
 
+  it('ends the reveal circle at the far corner of the panel and its shadow', async () => {
+    Object.assign(globalThis, { innerWidth: 400, innerHeight: 800 })
+    render(<MobileMenu links={links} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Open menu' }))
+
+    // jsdom puts the toggle at 0,0. The panel is 340 px wide plus a 64 px shadow, so the far corner is the bottom right one, (400, 800).
+    const radius = screen.getByRole('dialog', { name: 'Menu' }).style.getPropertyValue('--menu-radius')
+
+    expect(radius).toBe(`${Math.ceil(Math.hypot(400, 800))}px`)
+  })
+
   it('closes from the X, from Escape and from a link', async () => {
     render(<MobileMenu links={links} />)
     const toggle = screen.getByRole('button', { name: 'Open menu' })

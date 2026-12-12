@@ -32,6 +32,13 @@ export interface MobileMenuProps {
 /** How long the menu takes to close: the hold animation of its content (menu-hold, 400 ms). */
 const CLOSE_MS = 400
 
+/** The panel's widest size: the w-[min(340px,86vw)] class of the panel. */
+const PANEL_MAX_PX = 340
+const PANEL_MAX_VW = 0.86
+
+/** How far the panel's shadow reaches past its edge, so the reveal circle does not cut it off. */
+const SHADOW_PX = 64
+
 /** Where the toggle is on screen when the menu opens. */
 interface ToggleBox {
   left:   number
@@ -84,9 +91,7 @@ export function MobileMenu ({ links, actions, label = 'Main', className }: Mobil
     setOpen(next)
   }
 
-  const origin = toggle
-    ? { '--menu-origin-x': `${toggle.left + toggle.width / 2}px`, '--menu-origin-y': `${toggle.top + toggle.height / 2}px` } as CSSProperties
-    : undefined
+  const origin = toggle ? revealStyle(toggle) : undefined
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={changeOpen}>
@@ -105,32 +110,29 @@ export function MobileMenu ({ links, actions, label = 'Main', className }: Mobil
           className='group/menu d-mob pointer-events-none fixed inset-0 z-50 outline-none data-[state=closed]:animate-[menu-hold_400ms_both]'
         >
           <DialogPrimitive.Title className='sr-only'>Menu</DialogPrimitive.Title>
-          {/* The shadow sits on a wrapper: a drop-shadow filter follows the clipped circle, a box-shadow would be clipped. */}
-          <div className='fixed inset-0 [filter:drop-shadow(0_0_1px_rgb(20_18_26/0.4))_drop-shadow(-12px_16px_36px_rgb(20_18_26/0.4))] dark:[filter:drop-shadow(0_0_1px_rgb(255_255_255/0.45))_drop-shadow(-12px_16px_36px_rgb(0_0_0/0.7))]'>
-            <div
-              className={cn(
-                'fixed inset-0 animate-menu-reveal group-data-[state=closed]/menu:animate-menu-conceal',
-                'motion-reduce:animate-fade-in motion-reduce:group-data-[state=closed]/menu:animate-fade-out',
+          <div
+            className={cn(
+              'fixed inset-0 animate-menu-reveal group-data-[state=closed]/menu:animate-menu-conceal',
+              'motion-reduce:animate-fade-in motion-reduce:group-data-[state=closed]/menu:animate-fade-out',
+            )}
+          >
+            <div className='pointer-events-auto absolute inset-y-0 end-0 flex w-[min(340px,86vw)] flex-col gap-1 border-s bg-popover px-5 pt-21 pb-8 text-popover-foreground shadow-[0_0_1px_rgb(20_18_26/0.4),-12px_16px_36px_rgb(20_18_26/0.4)] dark:shadow-[0_0_1px_rgb(255_255_255/0.45),-12px_16px_36px_rgb(0_0_0/0.7)]'>
+              <nav aria-label={label} className='flex flex-col gap-1'>
+                {links.map((link, index) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => changeOpen(false)}
+                    style={{ animationDelay: `${120 + index * 45}ms` }}
+                    className='animate-menu-item-in rounded-md px-2 py-3 text-base font-medium text-foreground no-underline outline-none transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring motion-reduce:animate-fade-in'
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+              {actions && (
+                <div className='mt-auto flex animate-menu-item-in flex-col gap-2 [animation-delay:320ms] motion-reduce:animate-fade-in'>{actions}</div>
               )}
-            >
-              <div className='pointer-events-auto absolute inset-y-0 end-0 flex w-[min(340px,86vw)] flex-col gap-1 border-s bg-popover px-5 pt-21 pb-8 text-popover-foreground'>
-                <nav aria-label={label} className='flex flex-col gap-1'>
-                  {links.map((link, index) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => changeOpen(false)}
-                      style={{ animationDelay: `${120 + index * 45}ms` }}
-                      className='animate-menu-item-in rounded-md px-2 py-3 text-base font-medium text-foreground no-underline outline-none transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring motion-reduce:animate-fade-in'
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </nav>
-                {actions && (
-                  <div className='mt-auto flex animate-menu-item-in flex-col gap-2 [animation-delay:320ms] motion-reduce:animate-fade-in'>{actions}</div>
-                )}
-              </div>
             </div>
           </div>
           <DialogPrimitive.Close asChild>
@@ -148,4 +150,22 @@ export function MobileMenu ({ links, actions, label = 'Main', className }: Mobil
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>
   )
+}
+
+/**
+ * The reveal's centre (the toggle's centre) and radius (the distance to the panel's farthest corner, its shadow
+ * included). The panel's own box-shadow shows from the first frame, because the circle never cuts it off.
+ *
+ * @param toggle - Where the toggle is on screen.
+ * @returns The --menu-origin-x, --menu-origin-y and --menu-radius custom properties.
+ */
+function revealStyle (toggle: ToggleBox): CSSProperties {
+  const x = toggle.left + toggle.width / 2
+  const y = toggle.top + toggle.height / 2
+  const width = window.innerWidth
+  const height = window.innerHeight
+  const left = width - Math.min(PANEL_MAX_PX, width * PANEL_MAX_VW) - SHADOW_PX
+  const radius = Math.max(...[left, width].flatMap((cornerX) => [0, height].map((cornerY) => Math.hypot(cornerX - x, cornerY - y))))
+
+  return { '--menu-origin-x': `${x}px`, '--menu-origin-y': `${y}px`, '--menu-radius': `${Math.ceil(radius)}px` } as CSSProperties
 }
