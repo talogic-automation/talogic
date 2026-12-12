@@ -161,7 +161,7 @@ Chakra left.
 |---|---|
 | `Box`, `Flex`, `Stack`, `HStack`, `VStack`, `Grid`, `SimpleGrid`, `Group`, `ButtonGroup` | A `div` (or a semantic element) with Tailwind classes: `flex gap-2`, `flex flex-col gap-4`, `grid grid-cols-3 gap-4` |
 | `Text`, `Heading`, `Code`, `List` | `p`, `span`, `h1` to `h4`, `code`, `ul` with `type-h1` to `type-h4`, `type-lead`, `text-[13px]`, `font-mono` |
-| `Button` | `Button` (variants `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`) |
+| `Button` | `Button` (variants `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`; sizes `xs`, `sm`, `default`, `lg`, `icon-xs`, `icon-sm`, `icon`; Chakra `2xs` and `xs` map to `xs`) |
 | `IconButton` | `Button size='icon'` with `aria-label` |
 | `CloseButton` | `Button variant='ghost' size='icon-sm' aria-label='Close'` with the lucide `X` icon |
 | `Badge`, `Tag` | `Badge` (variants `brand`, `success`, `warning`, `danger`, `info`, `outline`, `secondary`); for a run status, `StatusBadge` |

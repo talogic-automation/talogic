@@ -2,7 +2,8 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 /**
  * The Button recipe. Sizes read the surface density (`--control-h`, `--control-px`, `--control-fs`), so the same
- * button is 44 px on the web, 36 px in an app, 28 px on desktop and 48 px on mobile.
+ * button is 44 px on the web, 36 px in an app, 28 px on desktop and 48 px on mobile. `xs` and `icon-xs` are for dense
+ * panels and toolbars: 10 px below the control height, and never below 20 px.
  *
  * Hover, focus and press show a state layer instead of a ring: a tint of the label colour (8 %, 12 %, 16 %) that grows
  * in over the button. Keyboard focus adds a mark where the tint alone is weak: a thin outline on borderless buttons,
@@ -30,10 +31,12 @@ export const buttonVariants = cva(
       },
       size: {
         'default': 'h-(--control-h) px-(--control-px) text-(length:--control-fs)',
+        'xs':      'h-[max(20px,calc(var(--control-h)-10px))] gap-1 rounded-sm px-[max(6px,calc(var(--control-px)-6px))] text-xs [&_svg]:size-3.5',
         'sm':      'h-[calc(var(--control-h)-6px)] px-[calc(var(--control-px)-4px)] text-[13px]',
         'lg':      'h-[calc(var(--control-h)+8px)] px-[calc(var(--control-px)+6px)] text-base',
         'icon':    'size-(--control-h)',
         'icon-sm': 'size-[calc(var(--control-h)-6px)]',
+        'icon-xs': 'size-[max(20px,calc(var(--control-h)-10px))] rounded-sm [&_svg]:size-3.5',
       },
     },
     compoundVariants: [{ variant: 'link', class: 'h-auto px-0' }],

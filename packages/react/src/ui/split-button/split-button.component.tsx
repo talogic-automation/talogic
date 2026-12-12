@@ -24,7 +24,7 @@ export interface SplitButtonProps extends ButtonVariants {
 }
 
 /** The icon size that matches each button size, so both halves have the same height. */
-const triggerSize = { 'default': 'icon', 'sm': 'icon-sm', 'lg': 'icon', 'icon': 'icon', 'icon-sm': 'icon-sm' } as const
+const triggerSize = { 'default': 'icon', 'xs': 'icon-xs', 'sm': 'icon-sm', 'lg': 'icon', 'icon': 'icon', 'icon-sm': 'icon-sm', 'icon-xs': 'icon-xs' } as const
 
 /**
  * A main action with a menu of related actions beside it, such as "Save" with "Save as draft" and "Save a copy".
