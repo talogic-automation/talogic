@@ -8,7 +8,7 @@ const meta = {
   args:      { children: 'Run now', variant: 'default', size: 'default', loading: false, disabled: false },
   argTypes:  {
     variant: { control: 'select', options: ['default', 'secondary', 'outline', 'ghost', 'destructive', 'link'] },
-    size:    { control: 'select', options: ['default', 'sm', 'lg', 'icon', 'icon-sm'] },
+    size:    { control: 'select', options: ['default', 'xs', 'sm', 'lg', 'icon', 'icon-sm', 'icon-xs'] },
   },
 } satisfies Meta<typeof Button>
 
@@ -36,9 +36,11 @@ export const Variants: Story = {
 export const SizesAndStates: Story = {
   render: () => (
     <div className='flex flex-wrap items-center gap-2'>
+      <Button size='xs'>Extra small</Button>
       <Button size='sm'>Small</Button>
       <Button size='lg'>Large</Button>
       <Button size='icon' variant='outline' aria-label='Add'><Plus /></Button>
+      <Button size='icon-xs' variant='ghost' aria-label='Add a row'><Plus /></Button>
       <Button><Play />Run flow</Button>
       <Button disabled>Disabled</Button>
       <Button loading>Running sample</Button>

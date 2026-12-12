@@ -39,4 +39,11 @@ describe('Button', () => {
     expect(screen.getByRole('button')).toHaveClass('h-auto', 'px-0')
     expect(screen.getByRole('button')).not.toHaveClass('h-(--control-h)')
   })
+
+  it('takes the extra-small sizes for dense panels', () => {
+    render(<><Button size='xs'>Retry</Button><Button size='icon-xs' aria-label='Remove'>×</Button></>)
+
+    expect(screen.getByRole('button', { name: 'Retry' }).className).toContain('h-[max(20px,calc(var(--control-h)-10px))]')
+    expect(screen.getByRole('button', { name: 'Remove' }).className).toContain('size-[max(20px,calc(var(--control-h)-10px))]')
+  })
 })
